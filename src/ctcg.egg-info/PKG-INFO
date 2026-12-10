@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: ctcg
+Version: 0.1.0
+Summary: Cyberpunk TCG deck-building, simulation and optimisation platform
+Requires-Python: >=3.11
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Provides-Extra: learn
+Requires-Dist: numpy; extra == "learn"
+Requires-Dist: scipy; extra == "learn"
+Requires-Dist: scikit-learn; extra == "learn"
