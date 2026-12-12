@@ -1,133 +1,133 @@
-card_name,card_type,image_id,image_file,sell_tag,cost_eddies,ram_value,power,ram_colour,current_traits,current_keywords,current_rules_text,,,,,
-6th Street Recruits,Unit,image_58,../../raw/card_images/image_58.png,FALSE,4,1,6,Red,6th Street; Ganger,,"When a friendly Unit steals a Gig, increase a Gig by up to 6.",,,,,Not verified
-Adam Smasher - Metal Over Meat,Unit,image_532,../../raw/card_images/image_532.png,FALSE,9,6,15,Yellow,Arasaka; Merc,Play,PLAY Defeat all other units.,,,,,Not verified
-Alt Cunningham - Mother of Daemons,Unit,image_530,../../raw/card_images/image_530.png,FALSE,7,3,8,Yellow,"Merc, Netrunner",,"When a friendly equipped Unit or Legend is spent, draw 1.
+card_name,card_type,image_id,image_file,eddie_symbol,sell_tag,cost_eddies,ram_value,power,ram_colour,current_traits,current_keywords,current_rules_text,,,,
+6th Street Recruits,Unit,image_58,../../raw/card_images/image_58.png,FALSE,FALSE,4,1,6,Red,6th Street; Ganger,,"When a friendly Unit steals a Gig, increase a Gig by up to 6.",,,,Not verified
+Adam Smasher - Metal Over Meat,Unit,image_532,../../raw/card_images/image_532.png,FALSE,FALSE,9,6,15,Yellow,Arasaka; Merc,Play,PLAY Defeat all other units.,,,,Not verified
+Alt Cunningham - Mother of Daemons,Unit,image_530,../../raw/card_images/image_530.png,FALSE,FALSE,7,3,8,Yellow,"Merc, Netrunner",,"When a friendly equipped Unit or Legend is spent, draw 1.
 
-When a rival Unit would steal a Gig, you may discard 1 with cost equal to that Gig's value. If you do, the Gig isn't stolen.",,,,,Not verified
-Animals Wrecker,Unit,image_88,../../raw/card_images/image_88.png,FALSE,6,3,10,Red,Animal; Ganger,,,,,,,Not verified
-Augmented Negotiators,Unit,image_468,../../raw/card_images/image_468.png,FALSE,3,1,2,Yellow,Arasaka; Corpo,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
+When a rival Unit would steal a Gig, you may discard 1 with cost equal to that Gig's value. If you do, the Gig isn't stolen.",,,,Not verified
+Animals Wrecker,Unit,image_88,../../raw/card_images/image_88.png,FALSE,FALSE,6,3,10,Red,Animal; Ganger,,,,,,Not verified
+Augmented Negotiators,Unit,image_468,../../raw/card_images/image_468.png,FALSE,FALSE,3,1,2,Yellow,Arasaka; Corpo,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
 
-When this Unit uses BLOCKER, a Rival discards 1.",,,,,Not verified
-Caliber - Totentanz's Top Dog,Unit,image_498,../../raw/card_images/image_498.png,FALSE,5,2,5,Yellow,Ganger; Maelstrom,Play; Defeated,"PLAY Defeat a rival Unit with cost 2 or less.
+When this Unit uses BLOCKER, a Rival discards 1.",,,,Not verified
+Caliber - Totentanz's Top Dog,Unit,image_498,../../raw/card_images/image_498.png,FALSE,FALSE,5,2,5,Yellow,Ganger; Maelstrom,Play; Defeated,"PLAY Defeat a rival Unit with cost 2 or less.
 
-DEFEATED A Rival discards 1. If the card's cost equals the value of a friendly Gig, that Rival discards 1 more.",,,,,Not verified
-Chrome Fang,Unit,image_64,../../raw/card_images/image_64.png,FALSE,5,1,6,Red,Ganger; Netrunner; Tyger Claws,Play,"PLAY Until your next turn, rival Units can't steal friendly Gigs with value higher than their power.",,,,,Not verified
-Corpo Security,Unit,image_316,../../raw/card_images/image_316.png,FALSE,2,1,2,Green,Corpo,Blocker,"This Unit can't attack.
+DEFEATED A Rival discards 1. If the card's cost equals the value of a friendly Gig, that Rival discards 1 more.",,,,Not verified
+Chrome Fang,Unit,image_64,../../raw/card_images/image_64.png,FALSE,FALSE,5,1,6,Red,Ganger; Netrunner; Tyger Claws,Play,"PLAY Until your next turn, rival Units can't steal friendly Gigs with value higher than their power.",,,,Not verified
+Corpo Security,Unit,image_316,../../raw/card_images/image_316.png,FALSE,FALSE,2,1,2,Green,Corpo,Blocker,"This Unit can't attack.
 
 BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
-",,,,,Not verified
-Delamain - Rideshare AI,Unit,image_188,../../raw/card_images/image_188.png,FALSE,3,3,0,Blue,AI,Play,"PLAY Draw 2. 
+",,,,Not verified
+Delamain - Rideshare AI,Unit,image_188,../../raw/card_images/image_188.png,FALSE,FALSE,3,3,0,Blue,AI,Play,"PLAY Draw 2. 
 
-(Units with power 0 don't steal Gigs.)",,,,,Not verified
-Delamain Cab,Unit,image_208,../../raw/card_images/image_208.png,FALSE,4,2,4,Blue,Vehicle,,"At the end of your turn, if this Unit stole a Gig this turn, ready 1 Eddie.",,,,,Not verified
-Dexter DeShawn - One Last Chance,Unit,image_470,../../raw/card_images/image_470.png,FALSE,3,2,4,Yellow,Fixer,Play; Attack; Defeated,"PLAY ATTACK Adjust a Gig by up to 1.
+(Units with power 0 don't steal Gigs.)",,,,Not verified
+Delamain Cab,Unit,image_208,../../raw/card_images/image_208.png,FALSE,FALSE,4,2,4,Blue,Vehicle,,"At the end of your turn, if this Unit stole a Gig this turn, ready 1 Eddie.",,,,Not verified
+Dexter DeShawn - One Last Chance,Unit,image_470,../../raw/card_images/image_470.png,FALSE,FALSE,3,2,4,Yellow,Fixer,Play; Attack; Defeated,"PLAY ATTACK Adjust a Gig by up to 1.
 
-DEFEATED If your ★ (Street Cred) differs from a Rival's by 10+, draw 2.",,,,,Not verified
-El Sombrerón - La Venganza Lenta,Unit,image_66,../../raw/card_images/image_66.png,FALSE,5,4,4,Red,Ganger; Valentino,Attack,"ATTACK You may pay 2 Eddies. If you do, this Unit gains power equal to a friendly max Gig this turn.",,,,,Not verified
-Emergency Atlus,Unit,image_338,../../raw/card_images/image_338.png,FALSE,3,1,4,Green,Trauma Team; Vehicle; Zetatech,,,,,,,Not verified
-Evelyn Parker - Scheming Siren,Unit,image_184,../../raw/card_images/image_184.png,FALSE,2,3,0,Blue,Doll,Attack,"ATTACK Draw 1. Then, if you have more ★ (Street Cred) than a Rival, discard 1.
+DEFEATED If your ★ (Street Cred) differs from a Rival's by 10+, draw 2.",,,,Not verified
+El Sombrerón - La Venganza Lenta,Unit,image_66,../../raw/card_images/image_66.png,FALSE,FALSE,5,4,4,Red,Ganger; Valentino,Attack,"ATTACK You may pay 2 Eddies. If you do, this Unit gains power equal to a friendly max Gig this turn.",,,,Not verified
+Emergency Atlus,Unit,image_338,../../raw/card_images/image_338.png,FALSE,FALSE,3,1,4,Green,Trauma Team; Vehicle; Zetatech,,,,,,Not verified
+Evelyn Parker - Scheming Siren,Unit,image_184,../../raw/card_images/image_184.png,FALSE,FALSE,2,3,0,Blue,Doll,Attack,"ATTACK Draw 1. Then, if you have more ★ (Street Cred) than a Rival, discard 1.
 
-(Units with power 0 don't steal Gigs.)",,,,,Not verified
-Field Operator,Unit,image_340,../../raw/card_images/image_340.png,FALSE,3,2,2,Green,Arasaka; Corpo; Techie,Play,"PLAY If your ★ (Street Cred) is an even number, draw 1.",,,,,Not verified
-Gilded Matón,Unit,image_476,../../raw/card_images/image_476.png,FALSE,4,2,3,Yellow,Ganger; Valentino,Play,"PLAY You may defeat a friendly Gear. If you do, defeat a rival Unit with cost 3 or less.",,,,,Not verified
-Hacked Corpo,Unit,image_210,../../raw/card_images/image_210.png,FALSE,4,1,3,Blue,AI; Corpo,Play,PLAY Trash 3. Add a Program from among them to your hand.,,,,,Not verified
-Goro Takemura - Losing His Way,Unit,image_346,../../raw/card_images/image_346.png,FALSE,4,3,4,Green,Arasaka; Corpo,Attack,"ATTACK If all friendly Legends are face-up, this Unit has +5 power this turn.",,,,,Not verified
-Hanako Arasaka - In a Gilded Cage,Unit,image_478,../../raw/card_images/image_478.png,FALSE,4,2,1,Yellow,Arasaka; Corpo; Netrunner,Play,PLAY Search the top 4 cards of your deck. Reveal any number of cards with cost equal to any friendly Gig values and add them to your hand. Bottom-deck the rest.,,,,,Not verified
-Heywood Ripperdoc,Unit,image_506,../../raw/card_images/image_506.png,FALSE,6,1,8,Yellow,Ripperdoc,Play,"PLAY You may defeat a friendly Gear. If its cost equals the value of a friendly Gig, draw 1.",,,,,Not verified
-Jacked-In Voodoo Boy,Unit,image_186,../../raw/card_images/image_186.png,FALSE,2,2,2,Blue,Netrunner; Voodoo Boys,,This Unit can't attack unless you played a Program this turn.,,,,,Not verified
-Jackie Welles - Ride or Die Choom,Unit,image_508,../../raw/card_images/image_508.png,FALSE,6,2,8,Yellow,Merc; Valentino,Attack; Defeated,"ATTACK Give this Unit +2 power this turn for each friendly Gig with an even value.
+(Units with power 0 don't steal Gigs.)",,,,Not verified
+Field Operator,Unit,image_340,../../raw/card_images/image_340.png,FALSE,FALSE,3,2,2,Green,Arasaka; Corpo; Techie,Play,"PLAY If your ★ (Street Cred) is an even number, draw 1.",,,,Not verified
+Gilded Matón,Unit,image_476,../../raw/card_images/image_476.png,FALSE,FALSE,4,2,3,Yellow,Ganger; Valentino,Play,"PLAY You may defeat a friendly Gear. If you do, defeat a rival Unit with cost 3 or less.",,,,Not verified
+Hacked Corpo,Unit,image_210,../../raw/card_images/image_210.png,FALSE,FALSE,4,1,3,Blue,AI; Corpo,Play,PLAY Trash 3. Add a Program from among them to your hand.,,,,Not verified
+Goro Takemura - Losing His Way,Unit,image_346,../../raw/card_images/image_346.png,FALSE,FALSE,4,3,4,Green,Arasaka; Corpo,Attack,"ATTACK If all friendly Legends are face-up, this Unit has +5 power this turn.",,,,Not verified
+Hanako Arasaka - In a Gilded Cage,Unit,image_478,../../raw/card_images/image_478.png,FALSE,FALSE,4,2,1,Yellow,Arasaka; Corpo; Netrunner,Play,PLAY Search the top 4 cards of your deck. Reveal any number of cards with cost equal to any friendly Gig values and add them to your hand. Bottom-deck the rest.,,,,Not verified
+Heywood Ripperdoc,Unit,image_506,../../raw/card_images/image_506.png,FALSE,FALSE,6,1,8,Yellow,Ripperdoc,Play,"PLAY You may defeat a friendly Gear. If its cost equals the value of a friendly Gig, draw 1.",,,,Not verified
+Jacked-In Voodoo Boy,Unit,image_186,../../raw/card_images/image_186.png,FALSE,FALSE,2,2,2,Blue,Netrunner; Voodoo Boys,,This Unit can't attack unless you played a Program this turn.,,,,Not verified
+Jackie Welles - Ride or Die Choom,Unit,image_508,../../raw/card_images/image_508.png,FALSE,FALSE,6,2,8,Yellow,Merc; Valentino,Attack; Defeated,"ATTACK Give this Unit +2 power this turn for each friendly Gig with an even value.
 
-DEFEATED Draw 1 for each friendly Gig with an odd value.",,,,,Not verified
-Japantown Jonin,Unit,image_47,../../raw/card_images/image_47.png,FALSE,2,2,0,Red,Tyger Claws,Play,"PLAY Give a friendly Unit +2 power this turn.
+DEFEATED Draw 1 for each friendly Gig with an odd value.",,,,Not verified
+Japantown Jonin,Unit,image_47,../../raw/card_images/image_47.png,FALSE,FALSE,2,2,0,Red,Tyger Claws,Play,"PLAY Give a friendly Unit +2 power this turn.
 
-(Units with power 0 don't steal Gigs.)",,,,,Not verified
-Johnny Silverhand - Never Stop Fighting,Unit,image_90,../../raw/card_images/image_90.png,FALSE,6,2,8,Red,Merc; Rocker; Samurai,,"The first time this Unit wins a fight each turn, ready it.
+(Units with power 0 don't steal Gigs.)",,,,Not verified
+Johnny Silverhand - Never Stop Fighting,Unit,image_90,../../raw/card_images/image_90.png,FALSE,FALSE,6,2,8,Red,Merc; Rocker; Samurai,,"The first time this Unit wins a fight each turn, ready it.
 
-This Unit wins all fights against CORPO Units.",,,,,Not verified
-Judy Álvarez - Nothing to Doubt,Unit,image_228,../../raw/card_images/image_228.png,FALSE,6,5,6,Blue,Ganger; Mox; Techie,Spend,"Pay 1 Eddies, Spend: Reveal the top card of your deck. You may play it for free. Otherwise, add it to your hand.",,,,,Not verified
-Kerry Eurodyne - The Last Rockerboy,Unit,image_60,../../raw/card_images/image_60.png,FALSE,4,1,5,Red,Rocker; Samurai,Spend,"Spend: If you control a Gig with 8+ value, draw 2.",,,,,Not verified
-La Llorona - Ghost of the Past,Unit,image_51,../../raw/card_images/image_51.png,FALSE,3,1,3,Red,Ganger; Valentino,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
+This Unit wins all fights against CORPO Units.",,,,Not verified
+Judy Álvarez - Nothing to Doubt,Unit,image_228,../../raw/card_images/image_228.png,FALSE,FALSE,6,5,6,Blue,Ganger; Mox; Techie,Spend,"Pay 1 Eddies, Spend: Reveal the top card of your deck. You may play it for free. Otherwise, add it to your hand.",,,,Not verified
+Kerry Eurodyne - The Last Rockerboy,Unit,image_60,../../raw/card_images/image_60.png,FALSE,FALSE,4,1,5,Red,Rocker; Samurai,Spend,"Spend: If you control a Gig with 8+ value, draw 2.",,,,Not verified
+La Llorona - Ghost of the Past,Unit,image_51,../../raw/card_images/image_51.png,FALSE,FALSE,3,1,3,Red,Ganger; Valentino,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
 
-When this Unit uses BLOCKER, increase a Gig by up to 3.",,,,,Not verified
-Lizzy Wizzy - Delicate Weapon,Unit,image_218,../../raw/card_images/image_218.png,FALSE,5,2,2,Blue,Rocker,Play; Blocker,"PLAY You may play a Program with cost 3 or less from your hand or trash for free. Bottom-deck it after you play it.
+When this Unit uses BLOCKER, increase a Gig by up to 3.",,,,Not verified
+Lizzy Wizzy - Delicate Weapon,Unit,image_218,../../raw/card_images/image_218.png,FALSE,FALSE,5,2,2,Blue,Rocker,Play; Blocker,"PLAY You may play a Program with cost 3 or less from your hand or trash for free. Bottom-deck it after you play it.
 
-BLOCKER",,,,,Not verified
-Maelstrom Goons,Unit,image_472,../../raw/card_images/image_472.png,FALSE,3,2,3,Yellow,Ganger; Maelstrom,,"When this Unit steals a Gig, if it's equipped, a Rival discards 1.",,,,,Not verified
-Maelstrom Zealots,Unit,image_348,../../raw/card_images/image_348.png,FALSE,4,1,0,Green,Ganger; Maelstrom,,"When this Unit loses a fight, defeat the opposing rival Unit.
+BLOCKER",,,,Not verified
+Maelstrom Goons,Unit,image_472,../../raw/card_images/image_472.png,FALSE,FALSE,3,2,3,Yellow,Ganger; Maelstrom,,"When this Unit steals a Gig, if it's equipped, a Rival discards 1.",,,,Not verified
+Maelstrom Zealots,Unit,image_348,../../raw/card_images/image_348.png,FALSE,FALSE,4,1,0,Green,Ganger; Maelstrom,,"When this Unit loses a fight, defeat the opposing rival Unit.
 
-(Units with power 0 don't steal Gigs.)",,,,,Not verified
-Maman Brigitte - Spirit of Death,Unit,image_220,../../raw/card_images/image_220.png,FALSE,5,4,3,Blue,Mystic; Netrunner; Voodoo Boys,Play,"PLAY You may discard 2 Programs. If you do, bottom-deck a rival unequipped Unit.",,,,,Not verified
-MaxTac AV,Unit,image_368,../../raw/card_images/image_368.png,FALSE,5,2,8,Green,NCPD; Vehicle,Play,PLAY You may swap a friendly Gig with a rival Gig.,,,,,Not verified
-MaxTac Heavy,Unit,image_378,../../raw/card_images/image_378.png,FALSE,7,3,8,Green,NCPD,,"Play this Unit for -1 Eddies for each of a Rival's Units, to a minimum of 1 Eddies.",,,,,Not verified
-MaxTac Squadron,Unit,image_342,../../raw/card_images/image_342.png,FALSE,3,3,4,Green,NCPD,,"At the end of your turn, if this Unit is spent, ready a friendly face-up Legend.",,,,,Not verified
-MaxTac Suppression Team,Unit,image_500,../../raw/card_images/image_500.png,FALSE,5,1,7,Yellow,NCPD,,Rival Units can't attack the turn they're played.,,,,,Not verified
-Meredith Stout - Stone Cold Corpo,Unit,image_62,../../raw/card_images/image_62.png,FALSE,4,1,5,Red,Corpo; Militech,Blocker,"BLOCKER
+(Units with power 0 don't steal Gigs.)",,,,Not verified
+Maman Brigitte - Spirit of Death,Unit,image_220,../../raw/card_images/image_220.png,FALSE,FALSE,5,4,3,Blue,Mystic; Netrunner; Voodoo Boys,Play,"PLAY You may discard 2 Programs. If you do, bottom-deck a rival unequipped Unit.",,,,Not verified
+MaxTac AV,Unit,image_368,../../raw/card_images/image_368.png,FALSE,FALSE,5,2,8,Green,NCPD; Vehicle,Play,PLAY You may swap a friendly Gig with a rival Gig.,,,,Not verified
+MaxTac Heavy,Unit,image_378,../../raw/card_images/image_378.png,FALSE,FALSE,7,3,8,Green,NCPD,,"Play this Unit for -1 Eddies for each of a Rival's Units, to a minimum of 1 Eddies.",,,,Not verified
+MaxTac Squadron,Unit,image_342,../../raw/card_images/image_342.png,FALSE,FALSE,3,3,4,Green,NCPD,,"At the end of your turn, if this Unit is spent, ready a friendly face-up Legend.",,,,Not verified
+MaxTac Suppression Team,Unit,image_500,../../raw/card_images/image_500.png,FALSE,FALSE,5,1,7,Yellow,NCPD,,Rival Units can't attack the turn they're played.,,,,Not verified
+Meredith Stout - Stone Cold Corpo,Unit,image_62,../../raw/card_images/image_62.png,FALSE,FALSE,4,1,5,Red,Corpo; Militech,Blocker,"BLOCKER
 
 This Unit has +2 power while fighting.
 
-When a Rival adjust or swaps 1 or more friendly Gigs, you may add a card from your trash to your hand.",,,,,Not verified
-Minotaur,Unit,image_92,../../raw/card_images/image_92.png,FALSE,7,2,9,Red,Arasaka; Drone; Militech,Play,"PLAY If you have more ★ (Street Cred) than a Rival, defeat a rival Unit with power 5 or less.",,,,,Not verified
-Misty Olszewski - Mender of Broken Spirits,Unit,image_190,../../raw/card_images/image_190.png,FALSE,3,2,0,Blue,Mystic,,"This Unit can't attack.
+When a Rival adjust or swaps 1 or more friendly Gigs, you may add a card from your trash to your hand.",,,,Not verified
+Minotaur,Unit,image_92,../../raw/card_images/image_92.png,FALSE,FALSE,7,2,9,Red,Arasaka; Drone; Militech,Play,"PLAY If you have more ★ (Street Cred) than a Rival, defeat a rival Unit with power 5 or less.",,,,Not verified
+Misty Olszewski - Mender of Broken Spirits,Unit,image_190,../../raw/card_images/image_190.png,FALSE,FALSE,3,2,0,Blue,Mystic,,"This Unit can't attack.
 
 At the end of your turn, choose a card type. Then, reveal the top card of your deck. If it's the chosen type, add it to your hand and ready 1 Eddie. Otherwise, trash it.
 
-(Unit, Gear, and Program are card types.)",,,,,Not verified
-Modded Kusanagi,Unit,image_244,../../raw/card_images/image_244.png,FALSE,6,2,8,Blue,Tyger Claws; Vehicle,Adrenaline,"ADRENALINE (This Unit can attack the turn it's played.)
+(Unit, Gear, and Program are card types.)",,,,Not verified
+Modded Kusanagi,Unit,image_244,../../raw/card_images/image_244.png,FALSE,FALSE,6,2,8,Blue,Tyger Claws; Vehicle,Adrenaline,"ADRENALINE (This Unit can attack the turn it's played.)
 
-At the end of your turn, return this Unit to its owner's hand.",,,,,Not verified
-Modded Muramasa,Unit,image_222,../../raw/card_images/image_222.png,FALSE,5,2,4,Blue,Vehicle,,"At the end of your turn, if you have less ★ (Street Cred) than a Rival, ready this Unit.",,,,,Not verified
-Mox Inciters,Unit,image_206,../../raw/card_images/image_206.png,FALSE,3,2,2,Blue,Ganger; Mox,Play; Blocker,"PLAY A rival Unit must attack next turn if it can.
+At the end of your turn, return this Unit to its owner's hand.",,,,Not verified
+Modded Muramasa,Unit,image_222,../../raw/card_images/image_222.png,FALSE,FALSE,5,2,4,Blue,Vehicle,,"At the end of your turn, if you have less ★ (Street Cred) than a Rival, ready this Unit.",,,,Not verified
+Mox Inciters,Unit,image_206,../../raw/card_images/image_206.png,FALSE,FALSE,3,2,2,Blue,Ganger; Mox,Play; Blocker,"PLAY A rival Unit must attack next turn if it can.
 
-BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)",,,,,Not verified
-MT0D12 Flathead,Unit,image_224,../../raw/card_images/image_224.png,TRUE,5,3,7,Blue,Drone; Militech,,"If you have less ★ (Street Cred) than a Rival, this Unit can't be blocked.",,,,,Not verified
-Nadia - Fighting Through Grief,Unit,image_374,../../raw/card_images/image_374.png,FALSE,6,2,8,Green,Medtech; Trauma Team,,"If a Rival controls more Gigs than you, this Unit can attack their Gig area the turn it's played.",,,,,Not verified
-Octant,Unit,image_94,../../raw/card_images/image_94.png,FALSE,7,4,8,Red,Drone; Militech; Zetatech,,"Play this Unit for -1 Eddies for each friendly Gig with 8+ value, to a minimum of 1 Eddies.",,,,,Not verified
-Offduty Malfini,Unit,image_480,../../raw/card_images/image_480.png,FALSE,4,2,5,Yellow,Ganger; Voodoo Boys,Play,PLAY Spend this Unit and a rival Unit.,,,,,Not verified
-Pacifica Netrunner,Unit,image_350,../../raw/card_images/image_350.png,FALSE,4,2,1,Green,Netrunner,Play,"PLAY If your ★ (Street Cred) is an even number, a rival Unit can't ready until your next turn.",,,,,Not verified
-Panam Palmer - Strength Through Family,Unit,image_376,../../raw/card_images/image_376.png,FALSE,6,4,6,Green,Aldecaldo; Merc; Nomad,Attack,"During your turn, you may Call a Legend for free.
+BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)",,,,Not verified
+MT0D12 Flathead,Unit,image_224,../../raw/card_images/image_224.png,TRUE,TRUE,5,3,7,Blue,Drone; Militech,,"If you have less ★ (Street Cred) than a Rival, this Unit can't be blocked.",,,,Not verified
+Nadia - Fighting Through Grief,Unit,image_374,../../raw/card_images/image_374.png,FALSE,FALSE,6,2,8,Green,Medtech; Trauma Team,,"If a Rival controls more Gigs than you, this Unit can attack their Gig area the turn it's played.",,,,Not verified
+Octant,Unit,image_94,../../raw/card_images/image_94.png,FALSE,FALSE,7,4,8,Red,Drone; Militech; Zetatech,,"Play this Unit for -1 Eddies for each friendly Gig with 8+ value, to a minimum of 1 Eddies.",,,,Not verified
+Offduty Malfini,Unit,image_480,../../raw/card_images/image_480.png,FALSE,FALSE,4,2,5,Yellow,Ganger; Voodoo Boys,Play,PLAY Spend this Unit and a rival Unit.,,,,Not verified
+Pacifica Netrunner,Unit,image_350,../../raw/card_images/image_350.png,FALSE,FALSE,4,2,1,Green,Netrunner,Play,"PLAY If your ★ (Street Cred) is an even number, a rival Unit can't ready until your next turn.",,,,Not verified
+Panam Palmer - Strength Through Family,Unit,image_376,../../raw/card_images/image_376.png,FALSE,FALSE,6,4,6,Green,Aldecaldo; Merc; Nomad,Attack,"During your turn, you may Call a Legend for free.
 
-ATTACK Discard 1. If you do, draw 1 for each friendly face-up Legend.",,,,,Not verified
-Pepe Najarro - Working Doubles,Unit,image_352,../../raw/card_images/image_352.png,FALSE,4,2,6,Green,Valentino,Attack,"ATTACK If you control a value-pair of Gigs, ready up to 2 MERC Legends in your Legends area.",,,,,Not verified
-Placide - Voodoo Sentinel,Unit,image_246,../../raw/card_images/image_246.png,FALSE,8,2,10,Blue,Ganger; Netrunner; Voodoo Boys,Play; Attack,"PLAY ATTACK You may discard 1 Program. If you do, bottom-deck a rival Unit.",,,,,Not verified
-Psycho Squad,Unit,image_212,../../raw/card_images/image_212.png,FALSE,4,1,6,Blue,NCPD,,,,,,,Not verified
-Riding Nomad,Unit,image_370,../../raw/card_images/image_370.png,FALSE,5,4,4,Green,Nomad,Adrenaline,ADRENALINE (This Unit can attack the turn it's played.),,,,,Not verified
-Rita Wheeler - No Stupid Questions,Unit,image_214,../../raw/card_images/image_214.png,FALSE,4,2,4,Blue,Ganger; Mox,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
+ATTACK Discard 1. If you do, draw 1 for each friendly face-up Legend.",,,,Not verified
+Pepe Najarro - Working Doubles,Unit,image_352,../../raw/card_images/image_352.png,FALSE,FALSE,4,2,6,Green,Valentino,Attack,"ATTACK If you control a value-pair of Gigs, ready up to 2 MERC Legends in your Legends area.",,,,Not verified
+Placide - Voodoo Sentinel,Unit,image_246,../../raw/card_images/image_246.png,FALSE,FALSE,8,2,10,Blue,Ganger; Netrunner; Voodoo Boys,Play; Attack,"PLAY ATTACK You may discard 1 Program. If you do, bottom-deck a rival Unit.",,,,Not verified
+Psycho Squad,Unit,image_212,../../raw/card_images/image_212.png,FALSE,FALSE,4,1,6,Blue,NCPD,,,,,,Not verified
+Riding Nomad,Unit,image_370,../../raw/card_images/image_370.png,FALSE,FALSE,5,4,4,Green,Nomad,Adrenaline,ADRENALINE (This Unit can attack the turn it's played.),,,,Not verified
+Rita Wheeler - No Stupid Questions,Unit,image_214,../../raw/card_images/image_214.png,FALSE,FALSE,4,2,4,Blue,Ganger; Mox,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
 
-The first time this Unit is spent each turn, draw 1, then discard 1.",,,,,Not verified
-Rockn' Rockerboy,Unit,image_502,../../raw/card_images/image_502.png,FALSE,5,1,8,Yellow,Rocker,,,,,,,Not verified
-Rogue Amendiares - Queen of the Afterlife,Unit,image_226,../../raw/card_images/image_226.png,FALSE,5,2,4,Blue,Fixer; Merc,Quick,"The first time another friendly Unit steals a Gig with value less that its power each turn, ready 2 Eddies.
+The first time this Unit is spent each turn, draw 1, then discard 1.",,,,Not verified
+Rockn' Rockerboy,Unit,image_502,../../raw/card_images/image_502.png,FALSE,FALSE,5,1,8,Yellow,Rocker,,,,,,Not verified
+Rogue Amendiares - Queen of the Afterlife,Unit,image_226,../../raw/card_images/image_226.png,FALSE,FALSE,5,2,4,Blue,Fixer; Merc,Quick,"The first time another friendly Unit steals a Gig with value less that its power each turn, ready 2 Eddies.
 
-QUICK Pay 2 Eddies, Spend: A rival Unit loses power equal to this Unit's power this turn.",,,,,Not verified
-Royce - Don't Call Me Simon,Unit,image_82,../../raw/card_images/image_82.png,FALSE,5,2,4,Red,Ganger; Maelstrom,Play,"PLAY Defeat a rival Unit with power 2 or less. If you have more ★ (Street Cred) than a Rival, defeat a rival Unit with power 3 or less instead.",,,,,Not verified
-Ruthless Lowlife,Unit,image_49,../../raw/card_images/image_49.png,FALSE,2,1,4,Red,Ganger; Maelstrom,,This Unit can only attack rival Units. (It can't attack Gig areas.),,,,,Not verified
-Sandayu Oda - Hanako's Guardian,Unit,image_380,../../raw/card_images/image_380.png,FALSE,7,2,8,Green,Arasaka; Corpo,Play,"PLAY Spend a rival Unit for each friendly value-pair of Gigs.
+QUICK Pay 2 Eddies, Spend: A rival Unit loses power equal to this Unit's power this turn.",,,,Not verified
+Royce - Don't Call Me Simon,Unit,image_82,../../raw/card_images/image_82.png,FALSE,FALSE,5,2,4,Red,Ganger; Maelstrom,Play,"PLAY Defeat a rival Unit with power 2 or less. If you have more ★ (Street Cred) than a Rival, defeat a rival Unit with power 3 or less instead.",,,,Not verified
+Ruthless Lowlife,Unit,image_49,../../raw/card_images/image_49.png,FALSE,FALSE,2,1,4,Red,Ganger; Maelstrom,,This Unit can only attack rival Units. (It can't attack Gig areas.),,,,Not verified
+Sandayu Oda - Hanako's Guardian,Unit,image_380,../../raw/card_images/image_380.png,FALSE,FALSE,7,2,8,Green,Arasaka; Corpo,Play,"PLAY Spend a rival Unit for each friendly value-pair of Gigs.
 
-This Unit can attack rival Units the turn it's played.",,,,,Not verified
-Saul Bright - Stormrider,Unit,image_382,../../raw/card_images/image_382.png,FALSE,8,2,14,Green,Aldecaldo; Nomad,,"Other friendly Units have +2 power while attacking.
+This Unit can attack rival Units the turn it's played.",,,,Not verified
+Saul Bright - Stormrider,Unit,image_382,../../raw/card_images/image_382.png,FALSE,FALSE,8,2,14,Green,Aldecaldo; Nomad,,"Other friendly Units have +2 power while attacking.
 
-At the end of your turn, ready up to 3 friendly Units.",,,,,Not verified
-Screw - Lovelorn Fool,Unit,image_84,../../raw/card_images/image_84.png,FALSE,5,2,7,Red,Ganger; Maelstrom,Defeated,DEFEATED Add another Unit from your trash to your hand.,,,,,Not verified
-Secondhand Bombus,Unit,image_450,../../raw/card_images/image_450.png,FALSE,2,2,0,Yellow,Drone; Zetatech,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
+At the end of your turn, ready up to 3 friendly Units.",,,,Not verified
+Screw - Lovelorn Fool,Unit,image_84,../../raw/card_images/image_84.png,FALSE,FALSE,5,2,7,Red,Ganger; Maelstrom,Defeated,DEFEATED Add another Unit from your trash to your hand.,,,,Not verified
+Secondhand Bombus,Unit,image_450,../../raw/card_images/image_450.png,FALSE,FALSE,2,2,0,Yellow,Drone; Zetatech,Blocker,"BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
 
-(Units with power 0 don't steal Gigs.)",,,,,Not verified
-Sketchy Ripper,Unit,image_466,../../raw/card_images/image_466.png,FALSE,2,2,0,Yellow,Ganger; Ripperdoc; Scavenger,Attack,"ATTACK Search the top 3 cards of your deck. Reveal a Gear and add it to your hand. Bottom-deck the rest.
+(Units with power 0 don't steal Gigs.)",,,,Not verified
+Sketchy Ripper,Unit,image_466,../../raw/card_images/image_466.png,FALSE,FALSE,2,2,0,Yellow,Ganger; Ripperdoc; Scavenger,Attack,"ATTACK Search the top 3 cards of your deck. Reveal a Gear and add it to your hand. Bottom-deck the rest.
 
-(Units with power 0 don't steal Gigs.)",,,,,Not verified
-Swordwise Huscle,Unit,image_53,../../raw/card_images/image_53.png,FALSE,3,2,3,Red,Merc,Attack,"ATTACK If this Unit has power 5+, draw 1.",,,,,Not verified
-T-Bug - Amateur Philosopher,Unit,image_496,../../raw/card_images/image_496.png,FALSE,4,2,4,Yellow,Merc; Netrunner,Defeated,"DEFEATED Look at all friendly face-down Legends. Then, you may Call a Legend for free. (You can only Call a Legend once per turn.)",,,,,Not verified
-Trauma Team Operatives,Unit,image_510,../../raw/card_images/image_510.png,FALSE,6,2,7,Yellow,Medtech; Trauma Team,,"Play this Unit for -1 Eddies for each Unit in your trash, to a minimum of 1 Eddies.",,,,,Not verified
-Tyger's Whisper,Unit,image_318,../../raw/card_images/image_318.png,FALSE,2,1,0,Green,Fixer; Tyger Claws,Play,"PLAY You may Call a Legend for free. (You can only Call a Legend once per turn.)
+(Units with power 0 don't steal Gigs.)",,,,Not verified
+Swordwise Huscle,Unit,image_53,../../raw/card_images/image_53.png,FALSE,FALSE,3,2,3,Red,Merc,Attack,"ATTACK If this Unit has power 5+, draw 1.",,,,Not verified
+T-Bug - Amateur Philosopher,Unit,image_496,../../raw/card_images/image_496.png,FALSE,FALSE,4,2,4,Yellow,Merc; Netrunner,Defeated,"DEFEATED Look at all friendly face-down Legends. Then, you may Call a Legend for free. (You can only Call a Legend once per turn.)",,,,Not verified
+Trauma Team Operatives,Unit,image_510,../../raw/card_images/image_510.png,FALSE,FALSE,6,2,7,Yellow,Medtech; Trauma Team,,"Play this Unit for -1 Eddies for each Unit in your trash, to a minimum of 1 Eddies.",,,,Not verified
+Tyger's Whisper,Unit,image_318,../../raw/card_images/image_318.png,FALSE,FALSE,2,1,0,Green,Fixer; Tyger Claws,Play,"PLAY You may Call a Legend for free. (You can only Call a Legend once per turn.)
 
-(Units with power 0 don't steal Gigs)",,,,,Not verified
-V - Roamer of the Badlands,Unit,image_86,../../raw/card_images/image_86.png,FALSE,5,2,6,Red,Merc; Nomad,,"When this Unit steals a Gig, increase it by up to 5.
+(Units with power 0 don't steal Gigs)",,,,Not verified
+V - Roamer of the Badlands,Unit,image_86,../../raw/card_images/image_86.png,FALSE,FALSE,5,2,6,Red,Merc; Nomad,,"When this Unit steals a Gig, increase it by up to 5.
 
-At the end of your turn, if you control 2 or more Gigs with 8+ value, draw 1.",,,,,Not verified
-Valentino Guerrera,Unit,image_56,../../raw/card_images/image_56.png,FALSE,3,2,4,Red,Ganger; Valentino,,"If you have more ★ (Street Cred) than a Rival, this Unit can attack ready Units with BLOCKER.",,,,,Not verified
-Valentino Street Racer,Unit,image_344,../../raw/card_images/image_344.png,FALSE,3,2,3,Green,Valentino; Vehicle,Play; Adrenaline,PLAY Give another friendly Unit with cost 5 or less ADRENALINE this turn. (A Unit with Adrenaline can attack the turn it's played.),,,,,Not verified
-Viktor Vektor - Drop Your Illusions,Unit,image_504,../../raw/card_images/image_504.png,FALSE,5,2,5,Yellow,Ripperdoc,,"Play your first CYBERWARE Gear each turn for -3 Eddies, to a minimum of 1 Eddies.",,,,,Not verified
-Viktor Vektor - You Might Feel a Little Pinch,Unit,image_474,../../raw/card_images/image_474.png,FALSE,3,2,3,Yellow,Ripperdoc,Play,PLAY Play a CYBERWARE Gear with cost 2 or less from your trash for free. Equip it only to another friendly Unit.,,,,,Not verified
-Westbrook Netrunner,Unit,image_216,../../raw/card_images/image_216.png,FALSE,4,2,5,Blue,Netrunner,Play,"PLAY Until your next turn, rival Legends can't steal friendly Gigs with value less than their power.",,,,,Not verified
-Wraith Marauders,Unit,image_372,../../raw/card_images/image_372.png,FALSE,5,2,4,Green,Ganger; Nomad; Raffen Shiv,,"When this Unit steals a Gig, ready another friendly Unit with power equal to the Gig's value.",,,,,Not verified
-Yorinobu Arasaka - Steel Dragon,Unit,image_96,../../raw/card_images/image_96.png,FALSE,7,3,9,Red,Arasaka; Corpo,Play,"PLAY You may play a Unit with cost 4 or less from your hand or trash for free. It can attack rival Units this turn.
+At the end of your turn, if you control 2 or more Gigs with 8+ value, draw 1.",,,,Not verified
+Valentino Guerrera,Unit,image_56,../../raw/card_images/image_56.png,FALSE,FALSE,3,2,4,Red,Ganger; Valentino,,"If you have more ★ (Street Cred) than a Rival, this Unit can attack ready Units with BLOCKER.",,,,Not verified
+Valentino Street Racer,Unit,image_344,../../raw/card_images/image_344.png,FALSE,FALSE,3,2,3,Green,Valentino; Vehicle,Play; Adrenaline,PLAY Give another friendly Unit with cost 5 or less ADRENALINE this turn. (A Unit with Adrenaline can attack the turn it's played.),,,,Not verified
+Viktor Vektor - Drop Your Illusions,Unit,image_504,../../raw/card_images/image_504.png,FALSE,FALSE,5,2,5,Yellow,Ripperdoc,,"Play your first CYBERWARE Gear each turn for -3 Eddies, to a minimum of 1 Eddies.",,,,Not verified
+Viktor Vektor - You Might Feel a Little Pinch,Unit,image_474,../../raw/card_images/image_474.png,FALSE,FALSE,3,2,3,Yellow,Ripperdoc,Play,PLAY Play a CYBERWARE Gear with cost 2 or less from your trash for free. Equip it only to another friendly Unit.,,,,Not verified
+Westbrook Netrunner,Unit,image_216,../../raw/card_images/image_216.png,FALSE,FALSE,4,2,5,Blue,Netrunner,Play,"PLAY Until your next turn, rival Legends can't steal friendly Gigs with value less than their power.",,,,Not verified
+Wraith Marauders,Unit,image_372,../../raw/card_images/image_372.png,FALSE,FALSE,5,2,4,Green,Ganger; Nomad; Raffen Shiv,,"When this Unit steals a Gig, ready another friendly Unit with power equal to the Gig's value.",,,,Not verified
+Yorinobu Arasaka - Steel Dragon,Unit,image_96,../../raw/card_images/image_96.png,FALSE,FALSE,7,3,9,Red,Arasaka; Corpo,Play,"PLAY You may play a Unit with cost 4 or less from your hand or trash for free. It can attack rival Units this turn.
 
-The first time an ARASAKA Unit is defeated each turn, draw 1.",,,,,Not verified
+The first time an ARASAKA Unit is defeated each turn, draw 1.",,,,Not verified
