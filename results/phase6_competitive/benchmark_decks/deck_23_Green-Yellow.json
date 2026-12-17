@@ -1,0 +1,40 @@
+{
+  "legends": [
+    "Jackie Welles: Mama's Favorite",
+    "Muamar Reyes: El Capitán",
+    "River Ward: Detective on the Hunt"
+  ],
+  "main": {
+    "Adrenaline Converter": 3,
+    "Bootleg Black Sapphire Show": 3,
+    "Live with the Aftermath": 3,
+    "Mandibular Upgrade": 3,
+    "MaxTac AV": 3,
+    "Memory Relapse": 3,
+    "Riot Shield": 3,
+    "Saul Bright: Stormrider": 3,
+    "The Heist": 3,
+    "Zetatech Faceplate": 3,
+    "Gorilla Arms": 2,
+    "Nadia: Fighting Through Grief": 2,
+    "Safety Override": 2,
+    "Synapse Burnout": 2,
+    "Valentino Street Racer": 2,
+    "Secondhand Bombus": 1,
+    "Take Control": 1
+  },
+  "sideboard": {
+    "Caliber: Totentanz's Top Dog": 2,
+    "Take Control": 2,
+    "Nadia: Fighting Through Grief": 1
+  },
+  "_provenance": {
+    "submission_no": 23,
+    "phase": "6.2",
+    "colours": [
+      "Green",
+      "Yellow"
+    ],
+    "unresolved_names": []
+  }
+}

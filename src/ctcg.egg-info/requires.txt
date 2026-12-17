@@ -1,8 +1,0 @@
-
-[dev]
-pytest
-
-[learn]
-numpy
-scipy
-scikit-learn

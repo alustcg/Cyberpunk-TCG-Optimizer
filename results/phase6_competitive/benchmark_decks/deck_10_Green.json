@@ -1,0 +1,31 @@
+{
+  "legends": [
+    "Goro Takemura - Vengeful Bodyguard",
+    "Hanako Arasaka - Daughter of the Emperor",
+    "Padre - Man of the Cross"
+  ],
+  "main": {
+    "Corpo Security": 2,
+    "Tyger's Whisper": 3,
+    "Emergency Atlus": 2,
+    "Field Operator": 2,
+    "MaxTac Squadron": 3,
+    "Valentino Street Racer": 2,
+    "Goro Takemura - Losing His Way": 2,
+    "Maelstrom Zealots": 1,
+    "MaxTac AV": 2,
+    "Riding Nomad": 1,
+    "Nadia - Fighting Through Grief": 1,
+    "Riot Shield": 2,
+    "Sandevistan": 2,
+    "Overwatch - Panam's Gift": 1,
+    "Peace Offering": 3,
+    "Corporate Surveillance": 3,
+    "Fool on the Hill": 1,
+    "Take Control": 3,
+    "Memory Relapse": 2,
+    "We Gotta Live Together": 1,
+    "Wild in the Streets": 1
+  },
+  "sideboard": {}
+}

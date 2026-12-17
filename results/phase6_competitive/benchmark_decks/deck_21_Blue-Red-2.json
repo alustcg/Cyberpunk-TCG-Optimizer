@@ -1,0 +1,40 @@
+{
+  "legends": [
+    "Alt Cunningham: Soulkiller Architect",
+    "Jackie Welles: Pour One Out For Me",
+    "V: Streetkid"
+  ],
+  "main": {
+    "Chrome Reverie": 3,
+    "Floor It": 3,
+    "Jacked-In Voodoo Boy": 3,
+    "Les Élémens": 3,
+    "Mantis Blades": 3,
+    "Meredith Stout: Stone Cold Corpo": 3,
+    "MT0D12 Flathead": 3,
+    "Nocturne OP55 N1": 3,
+    "Pyramid Song": 3,
+    "Three Mouths, One Desire": 3,
+    "Towerfall": 3,
+    "Trust No One": 3,
+    "Lizzy Wizzy: Delicate Weapon": 2,
+    "Maman Brigitte: Spirit of Death": 2,
+    "Placide: Voodoo Sentinel": 2
+  },
+  "sideboard": {
+    "Detonate": 2,
+    "Royce: Don't Call Me Simon": 2,
+    "Modded Kusanagi": 1
+  },
+  "_provenance": {
+    "submission_no": 21,
+    "phase": "6.2",
+    "colours": [
+      "Blue",
+      "Red"
+    ],
+    "unresolved_names": [
+      "Jackie Welles: Pour One Out For Me"
+    ]
+  }
+}

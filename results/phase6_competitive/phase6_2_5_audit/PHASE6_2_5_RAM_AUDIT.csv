@@ -1,0 +1,25 @@
+deck_no,file,ram_status,red_ram,blue_ram,green_ram,yellow_ram,ram_issues,notes
+1,deck_01_Red-Yellow.json,LEGAL,2,0,0,4,,
+2,deck_02_Green-Red.json,LEGAL,2,0,4,0,,
+3,deck_03_Blue-Green.json,INDETERMINATE,0,2,2,0,card 'Maman Brigitte - Spirit of Death' requires 4 BLUE RAM but deck has only 2 (2× in main); card 'MT0D12 Flathead' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Pyramid Song' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Les Élémens' requires 4 BLUE RAM but deck has only 2 (3× in main),Legends unresolved (Jackie Welles) - RAM cannot be determined
+4,deck_04_Blue-Red.json,LEGAL,2,4,0,0,,
+5,deck_05_Blue-Yellow.json,INDETERMINATE,0,2,0,2,card 'Evelyn Parker - Scheming Siren' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'MT0D12 Flathead' requires 3 BLUE RAM but deck has only 2 (2× in main),Legends unresolved (Jackie Welles) - RAM cannot be determined
+6,deck_06_Yellow.json,LEGAL,0,0,0,6,,
+7,deck_07_Green-Yellow.json,LEGAL,0,0,2,4,,
+8,deck_08_Blue.json,LEGAL,0,6,0,0,,
+9,deck_09_Green-Red-Yellow.json,LEGAL,2,0,2,2,,
+10,deck_10_Green.json,LEGAL,0,0,6,0,,
+11,deck_11_Blue-Green-Red.json,LEGAL,2,2,2,0,,
+12,deck_12_Blue-Green-Yellow.json,ILLEGAL,0,2,2,2,card 'Zetatech Berserk' requires 4 GREEN RAM but deck has only 2 (3× in main),Genuine RAM violation: card 'Zetatech Berserk' requires 4 GREEN RAM but deck has only 2 (3× in main)
+13,deck_13_Blue-Red-Yellow.json,LEGAL,2,2,0,2,,
+14,deck_14_Green-Red.json,LEGAL,2,0,4,0,,
+15,deck_15_Blue-Green-1.json,INDETERMINATE,0,2,2,0,"card 'Les Élémens' requires 4 BLUE RAM but deck has only 2 (3× in main); card 'Pyramid Song' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Three Mouths, One Desire' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Maman Brigitte: Spirit of Death' requires 4 BLUE RAM but deck has only 2 (2× in main); card 'Towerfall' requires 4 BLUE RAM but deck has only 2 (2× in main)",Legends unresolved (Jackie Welles) - RAM cannot be determined
+16,deck_16_Red.json,LEGAL,6,0,0,0,,
+17,deck_17_Yellow.json,LEGAL,0,0,0,6,,
+18,deck_18_Blue-Yellow-1.json,LEGAL,0,2,0,4,,
+19,deck_19_Blue-Green-2.json,LEGAL,0,2,4,0,,
+20,deck_20_Blue-Red-1.json,LEGAL,4,2,0,0,,
+21,deck_21_Blue-Red-2.json,INDETERMINATE,2,2,0,0,"card 'Les Élémens' requires 4 BLUE RAM but deck has only 2 (3× in main); card 'MT0D12 Flathead' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Pyramid Song' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Three Mouths, One Desire' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Towerfall' requires 4 BLUE RAM but deck has only 2 (3× in main); card 'Maman Brigitte: Spirit of Death' requires 4 BLUE RAM but deck has only 2 (2× in main)",Legends unresolved (Jackie Welles) - RAM cannot be determined
+22,deck_22_Green.json,LEGAL,0,0,6,0,,
+23,deck_23_Green-Yellow.json,LEGAL,0,0,2,4,,
+24,deck_24_Blue-Yellow-2.json,INDETERMINATE,0,2,0,2,"card 'Evelyn Parker: Scheming Siren' requires 3 BLUE RAM but deck has only 2 (3× in main); card 'Les Élémens' requires 4 BLUE RAM but deck has only 2 (3× in main); card 'Pyramid Song' requires 3 BLUE RAM but deck has only 2 (2× in main); card 'Three Mouths, One Desire' requires 3 BLUE RAM but deck has only 2 (2× in main); card 'Towerfall' requires 4 BLUE RAM but deck has only 2 (2× in main)",Legends unresolved (Jackie Welles) - RAM cannot be determined

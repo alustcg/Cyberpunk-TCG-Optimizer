@@ -1,0 +1,685 @@
+  gen   1: best 0.750  mean 0.646  children beating parent 1/8  holdout 0.7083  (0.8s)
+  gen   2: best 0.667  mean 0.583  children beating parent 3/8  holdout 0.6354  (0.5s)
+  gen   3: best 0.750  mean 0.708  children beating parent 3/8  holdout -  (0.5s)
+  gen   4: best 0.750  mean 0.688  children beating parent 1/8  holdout 0.5938  (0.5s)
+  gen   5: best 0.708  mean 0.599  children beating parent 1/8  holdout -  (0.5s)
+  gen   6: best 0.708  mean 0.630  children beating parent 5/8  holdout 0.7292  (0.5s)
+  gen   7: best 0.792  mean 0.646  children beating parent 4/8  holdout -  (0.5s)
+  gen   8: best 0.667  mean 0.562  children beating parent 4/8  holdout 0.5729  (0.5s)
+  gen   9: best 0.792  mean 0.641  children beating parent 8/8  holdout -  (0.5s)
+  gen  10: best 0.708  mean 0.661  children beating parent 4/8  holdout 0.5312  (0.5s)
+  gen   1: best 0.750  mean 0.646  children beating parent 1/8  holdout 0.7083  (0.8s)
+  gen   2: best 0.708  mean 0.604  children beating parent 3/8  holdout 0.5625  (0.5s)
+  gen   3: best 0.750  mean 0.729  children beating parent 4/8  holdout -  (0.5s)
+  gen   4: best 0.750  mean 0.677  children beating parent 3/8  holdout 0.5938  (0.5s)
+  gen   5: best 0.667  mean 0.615  children beating parent 6/8  holdout -  (0.5s)
+  gen   6: best 0.750  mean 0.698  children beating parent 2/8  holdout 0.7396  (0.5s)
+  gen   7: best 0.750  mean 0.651  children beating parent 2/8  holdout -  (0.5s)
+  gen   8: best 0.708  mean 0.604  children beating parent 3/8  holdout 0.5833  (0.5s)
+  gen   9: best 0.750  mean 0.729  children beating parent 0/8  holdout -  (0.5s)
+  gen  10: best 0.792  mean 0.708  children beating parent 6/8  holdout 0.5208  (0.5s)
+  gen  11: best 0.708  mean 0.630  children beating parent 2/8  holdout -  (0.5s)
+  gen  12: best 0.708  mean 0.589  children beating parent 4/8  holdout 0.6354  (0.5s)
+  gen  13: best 0.625  mean 0.583  children beating parent 5/8  holdout -  (0.5s)
+  gen  14: best 0.708  mean 0.547  children beating parent 4/8  holdout 0.6146  (0.5s)
+  gen  15: best 0.667  mean 0.599  children beating parent 4/8  holdout -  (0.5s)
+  gen  16: best 0.875  mean 0.740  children beating parent 6/8  holdout 0.6979  (0.5s)
+  gen  17: best 0.708  mean 0.661  children beating parent 0/8  holdout -  (0.5s)
+  gen  18: best 0.667  mean 0.594  children beating parent 2/8  holdout 0.6667  (0.5s)
+  gen  19: best 0.833  mean 0.688  children beating parent 3/8  holdout -  (0.5s)
+  gen  20: best 0.750  mean 0.646  children beating parent 3/8  holdout 0.6562  (0.5s)
+  gen   1: best 0.750  mean 0.646  children beating parent 1/8  holdout 0.7083  (0.8s)
+  gen   2: best 0.708  mean 0.573  children beating parent 2/8  holdout 0.5729  (0.5s)
+  gen   3: best 0.792  mean 0.703  children beating parent 4/8  holdout -  (0.5s)
+  gen   4: best 0.708  mean 0.661  children beating parent 2/8  holdout 0.6354  (0.5s)
+  gen   1: best 0.750  mean 0.667  children beating parent 3/8  holdout 0.5417  (0.7s)
+  gen   2: best 0.667  mean 0.568  children beating parent 2/8  holdout 0.5729  (0.3s)
+  gen   3: best 0.708  mean 0.656  children beating parent 4/8  holdout -  (0.5s)
+  gen   4: best 0.667  mean 0.620  children beating parent 4/8  holdout 0.6146  (0.4s)
+  gen   5: best 0.708  mean 0.630  children beating parent 3/8  holdout -  (0.4s)
+  gen   6: best 0.792  mean 0.641  children beating parent 2/8  holdout 0.5417  (0.4s)
+  gen   7: best 0.667  mean 0.609  children beating parent 5/8  holdout -  (0.4s)
+  gen   8: best 0.583  mean 0.542  children beating parent 1/8  holdout 0.625  (0.4s)
+  gen   9: best 0.708  mean 0.594  children beating parent 4/8  holdout -  (0.3s)
+  gen  10: best 0.625  mean 0.557  children beating parent 3/8  holdout 0.5208  (0.3s)
+  gen  11: best 0.625  mean 0.510  children beating parent 4/8  holdout -  (0.4s)
+  gen  12: best 0.625  mean 0.536  children beating parent 3/8  holdout 0.6146  (0.6s)
+  gen  13: best 0.667  mean 0.599  children beating parent 5/8  holdout -  (0.4s)
+  gen  14: best 0.667  mean 0.599  children beating parent 2/8  holdout 0.4792  (0.4s)
+Process SpawnProcess-19:
+Process SpawnProcess-17:
+Process SpawnProcess-15:
+Process SpawnProcess-16:
+Process SpawnProcess-13:
+Process SpawnProcess-12:
+Process SpawnProcess-10:
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+Process SpawnProcess-9:
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process SpawnProcess-8:
+Process SpawnProcess-6:
+Process SpawnProcess-3:
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process SpawnProcess-4:
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+Process SpawnProcess-2:
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+Process SpawnProcess-1:
+Process SpawnProcess-7:
+Process SpawnProcess-5:
+KeyboardInterrupt
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+   File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 32  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+
+During handling of the above exception, another exception occurred:
+
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyboardInterrupt
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+Traceback (most recent call last):
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+Process SpawnProcess-18:
+Process SpawnProcess-11:
+Process SpawnProcess-20:
+Process SpawnProcess-14:
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+KeyboardInterrupt
+Traceback (most recent call last):
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, result=r,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 215, in _sendback_result
+    result_queue.put(_ResultItem(work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 exit_pid=exit_pid))
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt
+KeyboardInterrupt
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 211, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\multiprocessing\connection.py", line 304, in _send_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+        [ov.event], False, INFINITE)
+KeyboardInterrupt

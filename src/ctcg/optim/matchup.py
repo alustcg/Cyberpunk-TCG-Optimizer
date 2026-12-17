@@ -59,9 +59,22 @@ class MatchupTable:
 
 
 class NoSideboard:
-    """Never swaps: plays the registered main deck every time."""
-    def plan(self, db: CardDB, deck: Deck, opp_legends: list[str]) -> Deck:
+    """Never swaps: plays the registered main deck every time.
+
+    ``pick_first`` implements Tournament Rule 3.4.1 for a player with no strategy: the loser plays first
+    themselves (the historical default, preserved for backward compatibility).
+
+    ``plan`` optionally accepts a keyword-only ``match_state`` (a dict with the current game number and
+    scoreline). ``NoSideboard`` ignores it, so behaviour is identical for BO1 and every BO3 game — the
+    registered deck is always played.
+    """
+    def plan(self, db: CardDB, deck: Deck, opp_legends: list[str], *, match_state: dict | None = None) -> Deck:
         return deck
+
+    def pick_first(self, game_no: int, my_score: int, opp_score: int) -> int:
+        """The losing player (self) goes first in the next game."""
+        return 0  # 0 = "I (the loser) start"
+
 
 
 class TableSideboard:
@@ -79,7 +92,27 @@ class TableSideboard:
             del zone_from[name]
         zone_to[name] = zone_to.get(name, 0) + 1
 
-    def plan(self, db: CardDB, deck: Deck, opp_legends: list[str]) -> Deck:
+    def pick_first(self, game_no: int, my_score: int, opp_score: int) -> int:
+        """The losing player (self) goes first in the next game — the historical default.
+
+        A strategic policy could use the scoreline here (e.g. pick the side that has the
+        stronger opening on the matchup table) and return 0 for "I start" or 1 for
+        "opponent starts". This implementation deliberately does not, so the optimiser's
+        search is not biased by an unmodelled starting-player heuristic.
+        """
+        return 0  # 0 = "I (the loser) start"
+
+    def plan(self, db: CardDB, deck: Deck, opp_legends: list[str], *, match_state: dict | None = None) -> Deck:
+        """Choose the deck to play, from `deck`'s registered (original) list.
+
+        ``match_state`` (keyword-only, optional) carries the situation when it is given:
+        ``game_no`` (1-based), ``my_score``/``opp_score`` and ``opp_legends_known``. A policy called
+        the historical three-arg way (no ``match_state``) still works unchanged. The state does not
+        alter the table lookup itself (card-vs-Legend strength is the only signal this policy has);
+        it exists so a policy may *choose* to sideboard, which is what `match.py` gates on via
+        `sideboarding_problems`. The returned deck is always legal against `deck`'s registered list,
+        per Tournament Rule 3.4.4.
+        """
         if not deck.sideboard:
             return deck
         d = copy_deck(deck)

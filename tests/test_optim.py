@@ -34,7 +34,59 @@ def test_mutation_and_crossover_always_produce_legal_decks():
         other = random_deck(db, rng, 40, 7)
         cur = crossover(cur, other, db, rng) if i % 5 == 0 else mutate(cur, db, rng)
         assert validate_deck(cur, db) == []
-        assert 40 <= sum(cur.main.values()) <= 50 and sum(cur.sideboard.values()) == 7
+        assert 40 <= sum(cur.main.values()) <= 50 and 0 <= sum(cur.sideboard.values()) <= 7
+
+
+@pytest.mark.parametrize("side", list(range(0, 8)))
+def test_variable_sideboard_sizes_produce_legal_decks(side):
+    db = get_db()
+    rng = random.Random(100 + side)
+    d = random_deck(db, rng, 40, side)
+    assert sum(d.sideboard.values()) == side
+    assert validate_deck(d, db) == []
+
+
+def test_repair_preserves_variable_sideboard_size():
+    db = get_db()
+    rng = random.Random(11)
+    for target_side in range(0, 8):
+        d = random_deck(db, rng, 40, target_side)
+        # Break main deck legality (add an illegal card), then repair.
+        illegal = [c for c in db.cards.values() if c.card_type != CardType.LEGEND
+                   and c.ram_colour is not None and c.ram_value is not None
+                   and c.full_name not in d.main]
+        if not illegal:
+            continue
+        d.main[illegal[0].full_name] = 1
+        fixed = repair(d, db, rng)
+        assert validate_deck(fixed, db) == []
+        assert sum(fixed.sideboard.values()) == target_side, (
+            f"repair should preserve sideboard size {target_side}, got {sum(fixed.sideboard.values())}")
+
+
+def test_crossover_with_variable_sideboard_sizes_is_legal():
+    db = get_db()
+    rng = random.Random(12)
+    for sa in (0, 3, 7):
+        for sb in (0, 3, 7):
+            a = random_deck(db, rng, 40, sa)
+            b = random_deck(db, rng, 45, sb)
+            child = crossover(a, b, db, rng)
+            assert validate_deck(child, db) == []
+            assert 40 <= sum(child.main.values()) <= 50
+            assert 0 <= sum(child.sideboard.values()) <= 7
+
+
+def test_mutation_with_variable_sideboard_sizes_is_legal():
+    db = get_db()
+    rng = random.Random(13)
+    for side in (0, 2, 5, 7):
+        d = random_deck(db, rng, 40, side)
+        for i in range(30):
+            d = mutate(d, db, rng)
+            assert validate_deck(d, db) == []
+            assert 40 <= sum(d.main.values()) <= 50
+            assert 0 <= sum(d.sideboard.values()) <= 7
 
 
 def test_mutation_changes_the_deck_and_diff_reports_it():
@@ -283,3 +335,107 @@ def test_a_match_refuses_an_illegal_sideboard():
     a, b = decks(2, 23)
     with pytest.raises(IllegalSideboarding):
         play_match(get_db(), a, b, "bo1", "random", seed=1, policy0=Cheater())
+
+
+# ------------------------------------------------------------ Tournament Rule 3.4.1
+def test_default_policies_declare_pick_first():
+    """NoSideboard and TableSideboard both declare pick_first (no silent fallback)."""
+    from ctcg.optim.matchup import NoSideboard, TableSideboard
+    assert hasattr(NoSideboard, "pick_first")
+    assert hasattr(TableSideboard, "pick_first")
+    assert NoSideboard().pick_first(1, 0, 1) == 0
+    assert NoSideboard().pick_first(2, 1, 1) == 0
+    t = MatchupTable(prior=1)
+    assert TableSideboard(t).pick_first(1, 0, 1) == 0
+
+
+def test_nosideboard_pick_first_controls_g2_starter():
+    """NoSideboard.pick_first -> 0 means the G1 loser starts G2."""
+    a, b = decks(2, 24)
+    p0, p1 = NoSideboard(), NoSideboard()
+    for seed in range(20):
+        r = play_match(get_db(), a, b, "bo3", "random", seed=seed, policy0=p0, policy1=p1)
+        if len(r.records) >= 2:
+            break
+    else:
+        pytest.fail("no match reached game 2")
+    g1_winner = r.records[0]["winner"]
+    if g1_winner is None:
+        return
+    loser = 1 - g1_winner
+    assert r.records[1]["first"] == loser, (
+        f"G1 winner={g1_winner}, loser={loser}, but G2 first={r.records[1]['first']}")
+
+
+def test_policy_without_pick_first_falls_back_to_loser_starts():
+    """A policy without pick_first falls back to 'loser goes first' (historical default)."""
+    a, b = decks(2, 25)
+
+    class Bare:
+        """A minimal policy with no pick_first attribute."""
+        def plan(self, db, deck, opp_legends):
+            return deck
+
+    for seed in range(20):
+        r = play_match(get_db(), a, b, "bo3", "random", seed=seed,
+                       policy0=Bare(), policy1=Bare())
+        if len(r.records) >= 2:
+            break
+    else:
+        pytest.fail("no match reached game 2")
+    g1_winner = r.records[0]["winner"]
+    if g1_winner is None:
+        return
+    loser = 1 - g1_winner
+    assert r.records[1]["first"] == loser
+
+
+# ------------------------------------------------------------------------------ paired report (1B)
+def test_paired_report_is_bounded_deterministic_and_labeled():
+    from ctcg.optim import paired_report as pr
+
+    db = get_db()
+
+    # Bounded, documented sampling set.
+    assert pr.PAIRINGS == 6
+    assert pr.MATCHES_PER_PAIRING == 4
+    assert pr.TOTAL_ROUNDS == pr.PAIRINGS * pr.MATCHES_PER_PAIRING == 24
+    assert pr.BASE_SEED > 0
+    assert pr.BOOTSTRAP_ITERATIONS >= 1000
+
+    # Label is explicitly a sampled evaluation, not a population/tournament-wide claim.
+    assert "sampled evaluation" in pr._LABEL.lower()
+    assert "not a population" in pr._LABEL.lower()
+
+    # Deterministic: the same DB yields an identical report.
+    a = pr.run_paired_report(db)
+    b = pr.run_paired_report(db)
+    assert a == b
+
+    # Shape.
+    assert set(a) == {
+        "label", "method", "pairings", "matches_per_pairing", "total_rounds",
+        "base_seed", "bootstrap_iterations", "lift_mean", "ci95", "per_pairing",
+    }
+    assert a["total_rounds"] == pr.TOTAL_ROUNDS
+    assert isinstance(a["lift_mean"], float)
+    assert len(a["ci95"]) == 2
+    assert a["ci95"][0] <= a["ci95"][1]
+    assert a["label"] == pr._LABEL
+    assert len(a["per_pairing"]) == pr.PAIRINGS
+    for pp in a["per_pairing"]:
+        assert pp["rounds"] == pr.MATCHES_PER_PAIRING
+        assert isinstance(pp["lift_mean"], float)
+        assert len(pp["ci"]) == 2 and pp["ci"][0] <= pp["ci"][1]
+
+
+def test_paired_report_lands_in_optimiser_finish_output(tmp_path):
+    cfg = small_config(tmp_path, generations=1)
+    o = Optimiser(cfg)
+    o._init_population()
+    o.step()
+    rep = o.finish()
+    assert "sideboard_paired_report" in rep
+    from ctcg.optim import paired_report as pr
+    assert rep["sideboard_paired_report"]["label"] == pr._LABEL
+    assert rep["sideboard_paired_report"]["total_rounds"] == pr.TOTAL_ROUNDS

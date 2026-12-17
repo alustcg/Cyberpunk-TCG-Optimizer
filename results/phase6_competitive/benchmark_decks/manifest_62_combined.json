@@ -1,0 +1,524 @@
+{
+  "phase": "6.2 (combined pool: 6.1 originals + 6.2 new)",
+  "purpose": "Expanded validated benchmark pool (no evaluation)",
+  "provenance": "user-supplied current meta (not independently verified tournament results)",
+  "card_database": {
+    "source": "data/",
+    "card_count": 150,
+    "legend_count": 0
+  },
+  "original_pool": {
+    "submissions_total": 14,
+    "unique_decks": 13,
+    "deck_files": {
+      "1": "deck_01_Red-Yellow.json",
+      "2": "deck_02_Green-Red.json",
+      "3": "deck_03_Blue-Green.json",
+      "4": "deck_04_Blue-Red.json",
+      "5": "deck_05_Blue-Yellow.json",
+      "6": "deck_06_Yellow.json",
+      "7": "deck_07_Green-Yellow.json",
+      "8": "deck_08_Blue.json",
+      "9": "deck_09_Green-Red-Yellow.json",
+      "10": "deck_10_Green.json",
+      "11": "deck_11_Blue-Green-Red.json",
+      "12": "deck_12_Blue-Green-Yellow.json",
+      "13": "deck_13_Blue-Red-Yellow.json"
+    },
+    "manifest": "manifest.json (unchanged, Phase 6.1)",
+    "gate": "legality_gate_61.json (9 PASS / 4 FAIL)"
+  },
+  "new_pool": {
+    "submissions_total": 11,
+    "genuinely_new_decks": 11,
+    "new_vs_new_duplicate_groups": [],
+    "new_matching_original": {},
+    "deck_files": {
+      "14": "deck_14_Green-Red.json",
+      "15": "deck_15_Blue-Green-1.json",
+      "16": "deck_16_Red.json",
+      "17": "deck_17_Yellow.json",
+      "18": "deck_18_Blue-Yellow-1.json",
+      "19": "deck_19_Blue-Green-2.json",
+      "20": "deck_20_Blue-Red-1.json",
+      "21": "deck_21_Blue-Red-2.json",
+      "22": "deck_22_Green.json",
+      "23": "deck_23_Green-Yellow.json",
+      "24": "deck_24_Blue-Yellow-2.json"
+    },
+    "manifest": "manifest_62_combined.json (this file)",
+    "gate": "legality_gate_62.json"
+  },
+  "expanded_unique_decks": 24,
+  "submissions": [
+    {
+      "submission_no": 1,
+      "title": "Gears",
+      "colours": [
+        "Red",
+        "Yellow"
+      ],
+      "legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "River Ward - Detective on the Hunt",
+        "Royce - Psycho on the Edge"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 2,
+      "title": "Arasaka-ish",
+      "colours": [
+        "Green",
+        "Red"
+      ],
+      "legends": [
+        "Saburo Arasaka - Stubborn Patriarch",
+        "Yorinobu Arasaka - Embracing Destruction",
+        "Goro Takemura - Hands Unclean"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 3,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Green"
+      ],
+      "legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 4,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Red"
+      ],
+      "legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Streetkid"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 5,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Yellow"
+      ],
+      "legends": [
+        "Jackie Welles - Pour One Out For Me",
+        "Viktor Vektor - Sit Down and Relax",
+        "V - Corporate Exile"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 6,
+      "title": "Untitled",
+      "colours": [
+        "Yellow"
+      ],
+      "legends": [
+        "Muamar Reyes - El Capitán",
+        "River Ward - Detective on the Hunt",
+        "Rogue Amendiares - Preem Solo"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 7,
+      "title": "Untitled",
+      "colours": [
+        "Green",
+        "Yellow"
+      ],
+      "legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 8,
+      "title": "Evelyn / Judy / V",
+      "colours": [
+        "Blue"
+      ],
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Delamain: Rideshare AI"
+      ],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 9,
+      "title": "Untitled",
+      "colours": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "legends": [
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt",
+        "Adam Smasher - Ender of Legends"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 10,
+      "title": "Untitled",
+      "colours": [
+        "Green"
+      ],
+      "legends": [
+        "Goro Takemura - Vengeful Bodyguard",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Padre - Man of the Cross"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 11,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Green",
+        "Red"
+      ],
+      "legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Padre - Man of the Cross",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 12,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Goro Takemura - Vengeful Bodyguard",
+        "Muamar Reyes - El Capitán"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 13,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Red",
+        "Yellow"
+      ],
+      "legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Muamar Reyes - El Capitán",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 14,
+      "title": "Evelyn / Judy / V",
+      "colours": [
+        "Blue"
+      ],
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Delamain: Rideshare AI"
+      ],
+      "duplicate_of_submission": 8
+    },
+    {
+      "submission_no": 14,
+      "phase": "6.2",
+      "colours": [
+        "Green",
+        "Red"
+      ],
+      "legends": [
+        "Jackie Welles: Mama's Favorite",
+        "Padre: Man of the Cross",
+        "V: Streetkid"
+      ],
+      "main_card_count": 41,
+      "sideboard": "3 cards / 6 lines",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_14_Green-Red.json"
+    },
+    {
+      "submission_no": 15,
+      "phase": "6.2",
+      "colours": [
+        "Blue",
+        "Green"
+      ],
+      "legends": [
+        "Alt Cunningham: Soulkiller Architect",
+        "Hanako Arasaka: Daughter of the Emperor",
+        "Jackie Welles: Pour One Out For Me"
+      ],
+      "main_card_count": 42,
+      "sideboard": "5 cards / 5 lines",
+      "unresolved_names": [
+        "Jackie Welles: Pour One Out For Me"
+      ],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_15_Blue-Green-1.json"
+    },
+    {
+      "submission_no": 16,
+      "phase": "6.2",
+      "colours": [
+        "Red"
+      ],
+      "legends": [
+        "Adam Smasher: Ender of Legends",
+        "Dexter DeShawn: Off the Grid",
+        "V: Streetkid"
+      ],
+      "main_card_count": 40,
+      "sideboard": "empty (as supplied)",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_16_Red.json"
+    },
+    {
+      "submission_no": 17,
+      "phase": "6.2",
+      "colours": [
+        "Yellow"
+      ],
+      "legends": [
+        "Muamar Reyes: El Capitán",
+        "River Ward: Detective on the Hunt",
+        "Rogue Amendiares: Preem Solo"
+      ],
+      "main_card_count": 42,
+      "sideboard": "3 cards / 6 lines",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_17_Yellow.json"
+    },
+    {
+      "submission_no": 18,
+      "phase": "6.2",
+      "colours": [
+        "Blue",
+        "Yellow"
+      ],
+      "legends": [
+        "River Ward: Detective on the Hunt",
+        "Rogue Amendiares: Preem Solo",
+        "V: Corporate Exile"
+      ],
+      "main_card_count": 41,
+      "sideboard": "3 cards / 5 lines",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_18_Blue-Yellow-1.json"
+    },
+    {
+      "submission_no": 19,
+      "phase": "6.2",
+      "colours": [
+        "Blue",
+        "Green"
+      ],
+      "legends": [
+        "Hanako Arasaka: Daughter of the Emperor",
+        "Jackie Welles: Mama's Favorite",
+        "V: Corporate Exile"
+      ],
+      "main_card_count": 42,
+      "sideboard": "4 cards / 7 lines",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_19_Blue-Green-2.json"
+    },
+    {
+      "submission_no": 20,
+      "phase": "6.2",
+      "colours": [
+        "Blue",
+        "Red"
+      ],
+      "legends": [
+        "Dexter DeShawn: Off the Grid",
+        "Judy Álvarez: Braindance Maestro",
+        "V: Streetkid"
+      ],
+      "main_card_count": 41,
+      "sideboard": "3 cards / 6 lines",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_20_Blue-Red-1.json"
+    },
+    {
+      "submission_no": 21,
+      "phase": "6.2",
+      "colours": [
+        "Blue",
+        "Red"
+      ],
+      "legends": [
+        "Alt Cunningham: Soulkiller Architect",
+        "Jackie Welles: Pour One Out For Me",
+        "V: Streetkid"
+      ],
+      "main_card_count": 42,
+      "sideboard": "3 cards / 5 lines",
+      "unresolved_names": [
+        "Jackie Welles: Pour One Out For Me"
+      ],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_21_Blue-Red-2.json"
+    },
+    {
+      "submission_no": 22,
+      "phase": "6.2",
+      "colours": [
+        "Green"
+      ],
+      "legends": [
+        "Goro Takemura: Hands Unclean",
+        "Jackie Welles: Mama's Favorite",
+        "Panam Palmer: Nomad Cavalry"
+      ],
+      "main_card_count": 40,
+      "sideboard": "1 cards / 1 lines",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_22_Green.json"
+    },
+    {
+      "submission_no": 23,
+      "phase": "6.2",
+      "colours": [
+        "Green",
+        "Yellow"
+      ],
+      "legends": [
+        "Jackie Welles: Mama's Favorite",
+        "Muamar Reyes: El Capitán",
+        "River Ward: Detective on the Hunt"
+      ],
+      "main_card_count": 42,
+      "sideboard": "3 cards / 5 lines",
+      "unresolved_names": [],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_23_Green-Yellow.json"
+    },
+    {
+      "submission_no": 24,
+      "phase": "6.2",
+      "colours": [
+        "Blue",
+        "Yellow"
+      ],
+      "legends": [
+        "Jackie Welles: Pour One Out For Me",
+        "Rogue Amendiares: Preem Solo",
+        "V: Corporate Exile"
+      ],
+      "main_card_count": 40,
+      "sideboard": "2 cards / 4 lines",
+      "unresolved_names": [
+        "Jackie Welles: Pour One Out For Me"
+      ],
+      "duplicate_of_submission": null,
+      "duplicate_of_original_submission": null,
+      "duplicate_of_new_submission": null,
+      "deck_file": "deck_24_Blue-Yellow-2.json"
+    }
+  ]
+}

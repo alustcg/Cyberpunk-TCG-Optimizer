@@ -1,0 +1,286 @@
+{
+  "phase": "6.1",
+  "purpose": "Imported user-supplied current-meta Cyberpunk TCG decklists — validated benchmark pool (no evaluation)",
+  "provenance": "user-supplied current meta (not independently verified tournament results)",
+  "card_database": {
+    "source": "data/",
+    "card_count": 150,
+    "legend_count": 26
+  },
+  "submissions_total": 14,
+  "unique_decks": 13,
+  "duplicate_groups": [
+    [
+      8,
+      14
+    ]
+  ],
+  "sideboard_policy": "not provided by the user; empty in JSON, recorded as 'not provided' in manifest",
+  "unresolved_name_set": [
+    "Delamain: Rideshare AI",
+    "Jackie Welles - Pour One Out For Me"
+  ],
+  "deck_files": {
+    "1": "deck_01_Red-Yellow.json",
+    "2": "deck_02_Green-Red.json",
+    "3": "deck_03_Blue-Green.json",
+    "4": "deck_04_Blue-Red.json",
+    "5": "deck_05_Blue-Yellow.json",
+    "6": "deck_06_Yellow.json",
+    "7": "deck_07_Green-Yellow.json",
+    "8": "deck_08_Blue.json",
+    "9": "deck_09_Green-Red-Yellow.json",
+    "10": "deck_10_Green.json",
+    "11": "deck_11_Blue-Green-Red.json",
+    "12": "deck_12_Blue-Green-Yellow.json",
+    "13": "deck_13_Blue-Red-Yellow.json"
+  },
+  "submissions": [
+    {
+      "submission_no": 1,
+      "title": "Gears",
+      "colours": [
+        "Red",
+        "Yellow"
+      ],
+      "legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "River Ward - Detective on the Hunt",
+        "Royce - Psycho on the Edge"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 2,
+      "title": "Arasaka-ish",
+      "colours": [
+        "Green",
+        "Red"
+      ],
+      "legends": [
+        "Saburo Arasaka - Stubborn Patriarch",
+        "Yorinobu Arasaka - Embracing Destruction",
+        "Goro Takemura - Hands Unclean"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 3,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Green"
+      ],
+      "legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 4,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Red"
+      ],
+      "legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Streetkid"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 5,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Yellow"
+      ],
+      "legends": [
+        "Jackie Welles - Pour One Out For Me",
+        "Viktor Vektor - Sit Down and Relax",
+        "V - Corporate Exile"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 6,
+      "title": "Untitled",
+      "colours": [
+        "Yellow"
+      ],
+      "legends": [
+        "Muamar Reyes - El Capitán",
+        "River Ward - Detective on the Hunt",
+        "Rogue Amendiares - Preem Solo"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 7,
+      "title": "Untitled",
+      "colours": [
+        "Green",
+        "Yellow"
+      ],
+      "legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 8,
+      "title": "Evelyn / Judy / V",
+      "colours": [
+        "Blue"
+      ],
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Delamain: Rideshare AI"
+      ],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 9,
+      "title": "Untitled",
+      "colours": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "legends": [
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt",
+        "Adam Smasher - Ender of Legends"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 10,
+      "title": "Untitled",
+      "colours": [
+        "Green"
+      ],
+      "legends": [
+        "Goro Takemura - Vengeful Bodyguard",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Padre - Man of the Cross"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 11,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Green",
+        "Red"
+      ],
+      "legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Padre - Man of the Cross",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 12,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Goro Takemura - Vengeful Bodyguard",
+        "Muamar Reyes - El Capitán"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 13,
+      "title": "Untitled",
+      "colours": [
+        "Blue",
+        "Red",
+        "Yellow"
+      ],
+      "legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Muamar Reyes - El Capitán",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [],
+      "duplicate_of_submission": null
+    },
+    {
+      "submission_no": 14,
+      "title": "Evelyn / Judy / V",
+      "colours": [
+        "Blue"
+      ],
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "main_card_count": 40,
+      "sideboard": "not provided",
+      "unresolved_names": [
+        "Delamain: Rideshare AI"
+      ],
+      "duplicate_of_submission": 8
+    }
+  ]
+}

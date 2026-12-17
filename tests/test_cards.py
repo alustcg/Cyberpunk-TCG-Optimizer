@@ -54,6 +54,81 @@ def test_sell_tags_come_from_the_csv(db):
     assert all(c.can_pay_while_face_up for c in db.legends)          # spendable, though not sellable
 
 
+# --------------------------------------------------------------------------- sideboard sizes 0-7
+def _legal_deck_with_sideboard(db: "object", side_size: int) -> Deck:
+    """Build a minimal legal deck with exactly `side_size` sideboard cards."""
+    from ctcg.cards.deckgen import random_deck
+    import random
+    rng = random.Random(42)
+    return random_deck(db, rng, 40, side_size)
+
+
+def test_sideboard_size_zero_is_legal(db):
+    d = _legal_deck_with_sideboard(db, 0)
+    assert sum(d.sideboard.values()) == 0
+    assert validate_deck(d, db) == []
+
+
+def test_sideboard_sizes_1_to_6_are_legal(db):
+    for n in range(1, 7):
+        d = _legal_deck_with_sideboard(db, n)
+        assert sum(d.sideboard.values()) == n, f"sideboard should have {n} cards"
+        assert validate_deck(d, db) == [], f"sideboard size {n} must be legal"
+
+
+def test_sideboard_size_seven_is_legal(db):
+    d = _legal_deck_with_sideboard(db, 7)
+    assert sum(d.sideboard.values()) == 7
+    assert validate_deck(d, db) == []
+
+
+def test_sideboard_size_eight_is_rejected(db):
+    d = _legal_deck_with_sideboard(db, 7)
+    # Add one more card to push the sideboard to 8
+    pool = [c for c in db.cards.values() if c.card_type != CardType.LEGEND
+            and c.ram_colour is not None and c.ram_value is not None]
+    existing = set(d.sideboard.keys())
+    extra = next(c for c in pool if c.full_name not in existing)
+    d.sideboard[extra.full_name] = 1
+    codes = {i.code for i in validate_deck(d, db)}
+    assert "SIDEBOARD_SIZE" in codes
+
+
+def test_sideboard_size_over_eight_is_rejected(db):
+    d = _legal_deck_with_sideboard(db, 7)
+    pool = [c for c in db.cards.values() if c.card_type != CardType.LEGEND
+            and c.ram_colour is not None and c.ram_value is not None]
+    for c in pool:
+        if c.full_name not in d.sideboard and c.full_name not in d.main:
+            d.sideboard[c.full_name] = 1
+            d.sideboard[c.full_name] = 2  # push to 9 total
+            break
+    codes = {i.code for i in validate_deck(d, db)}
+    assert "SIDEBOARD_SIZE" in codes
+
+
+def test_sideboard_other_rules_preserved(db):
+    """Even with variable sideboard sizes, the other legality rules still apply."""
+    d = _legal_deck_with_sideboard(db, 7)
+    # Inject a Legend into the sideboard -> should be flagged
+    legend = db.legends[0].full_name
+    d.sideboard[legend] = 1
+    codes = {i.code for i in validate_deck(d, db)}
+    assert "LEGEND_IN_SIDEBOARD" in codes
+
+
+def test_sideboard_copy_limit_still_enforced(db):
+    """A card with 3 copies in main + 1 in sideboard = 4 total, should be flagged."""
+    d = _legal_deck_with_sideboard(db, 7)
+    # Pick a card that is in the main deck and add a 4th copy to sideboard
+    main_card = next(iter(d.main))
+    # Remove one copy from main to make room, then add 3 to sideboard (total 4)
+    d.main[main_card] = d.main.get(main_card, 0) - 1
+    d.sideboard[main_card] = d.sideboard.get(main_card, 0) + 3
+    codes = {i.code for i in validate_deck(d, db)}
+    assert "COPY_LIMIT" in codes
+
+
 def test_image_paths_use_the_data_card_images_folder(db, tmp_path):
     card = db.get("MT0D12 Flathead")
     assert card.image_file.startswith("../../raw/")                    # the CSV still holds the old path

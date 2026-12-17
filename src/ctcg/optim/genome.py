@@ -1,6 +1,6 @@
 """Deck 'genome' operations for the optimiser: legality repair, mutation and crossover.
 
-A deck is: 3 Legends + 40-50 main-deck cards + a 7-card sideboard, at most 3 copies of a card across both,
+A deck is: 3 Legends + 40-50 main-deck cards + a 0-7 card sideboard, at most 3 copies of a card across both,
 and every card's RAM must fit the Legends' RAM limits (Tournament Rules D.1, Comprehensive Rules 3.20).
 """
 from __future__ import annotations
@@ -8,9 +8,10 @@ import random
 from collections import Counter
 
 from ..cards import CardDB, Deck, validate_deck
+from ..cards.deck import MAIN_MIN, MAIN_MAX, SIDEBOARD_MAX
 from ..cards.deckgen import legal_pool
 
-MAIN_MIN, MAIN_MAX, SIDE = 40, 50, 7
+SIDE = SIDEBOARD_MAX
 
 
 def copy_deck(d: Deck) -> Deck:
@@ -32,7 +33,7 @@ def _add(zone: dict, name: str, n: int = 1) -> None:
         zone.pop(name, None)
 
 
-def repair(deck: Deck, db: CardDB, rng: random.Random, main_target: int | None = None, side_target: int = SIDE) -> Deck:
+def repair(deck: Deck, db: CardDB, rng: random.Random, main_target: int | None = None, side_target: int | None = None) -> Deck:
     """Make a deck legal: drop cards that no longer fit the Legends, enforce 3 copies, refill to size."""
     d = copy_deck(deck)
     pool = legal_pool(db, d.legends)
@@ -47,6 +48,7 @@ def repair(deck: Deck, db: CardDB, rng: random.Random, main_target: int | None =
             if over > 0:
                 _add(zone, name, -min(over, zone[name]))
     main_target = main_target if main_target is not None else max(MAIN_MIN, min(MAIN_MAX, sum(d.main.values())))
+    side_target = side_target if side_target is not None else max(0, min(SIDE, sum(d.sideboard.values())))
     while sum(d.main.values()) > MAIN_MAX:
         _add(d.main, rng.choice(list(d.main)), -1)
     for zone, target in ((d.main, main_target), (d.sideboard, side_target)):

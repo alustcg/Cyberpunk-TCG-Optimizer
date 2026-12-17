@@ -1,0 +1,14 @@
+PASS  phase5-champion           main=43 side=7  results/phase5_baseline/champion_deck.json
+        provenance: This project's Phase 5 GA champion (not a benchmark — the deck under test)
+
+FAIL  data/opt-champion         main=41 side=7  data/decks/opt-champion.json
+        issue: RAM_LIMIT: The Relic - Experimental Biochip needs 4 Yellow RAM; Legends provide 2
+        provenance: GA-generated (data/decks)
+
+PASS  data/newrun-champion      main=40 side=7  data/decks/newrun-champion.json
+        provenance: GA-generated (data/decks)
+
+PASS  data/bob3-champion        main=40 side=7  data/decks/bob3-champion.json
+        provenance: GA-generated (data/decks)
+
+card DB: 150 cards from C:\source\CyberpunkTCGOptimizer\data

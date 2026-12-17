@@ -225,7 +225,7 @@ class App:
                 "holdout-matches", "hof", "seed"]
         cmd = [sys.executable, "-m", "ctcg.optim.optimiser", "--data", str(self.data_dir),
                "--fmt", "bo1" if body.get("fmt") == "bo1" else "bo3", "--agent", str(body.get("agent", "greedy")),
-               "--out", str(out)]
+               "--out", str(out), "--no-paired-report"]
         make_agent(str(body.get("agent", "greedy")), 0)
         for k in keys:
             v = body.get(k.replace("-", "_"), body.get(k))

@@ -1,0 +1,43 @@
+{
+  "legends": [
+    "Alt Cunningham: Soulkiller Architect",
+    "Hanako Arasaka: Daughter of the Emperor",
+    "Jackie Welles: Pour One Out For Me"
+  ],
+  "main": {
+    "Jacked-In Voodoo Boy": 3,
+    "Les Élémens": 3,
+    "Nocturne OP55 N1": 3,
+    "Peace Offering": 3,
+    "Pepe Najarro: Working Doubles": 3,
+    "Pyramid Song": 3,
+    "Riot Shield": 3,
+    "Take Control": 3,
+    "Three Mouths, One Desire": 3,
+    "Trust No One": 3,
+    "Chrome Reverie": 2,
+    "Floor It": 2,
+    "Lizzy Wizzy: Delicate Weapon": 2,
+    "Maman Brigitte: Spirit of Death": 2,
+    "Towerfall": 2,
+    "Valentino Street Racer": 2
+  },
+  "sideboard": {
+    "Chrome Reverie": 1,
+    "Dying Night: V's Pistol": 1,
+    "Modded Kusanagi": 1,
+    "MT0D12 Flathead": 1,
+    "Valentino Street Racer": 1
+  },
+  "_provenance": {
+    "submission_no": 15,
+    "phase": "6.2",
+    "colours": [
+      "Blue",
+      "Green"
+    ],
+    "unresolved_names": [
+      "Jackie Welles: Pour One Out For Me"
+    ]
+  }
+}

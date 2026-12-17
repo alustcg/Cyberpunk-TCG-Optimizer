@@ -1,0 +1,43 @@
+  gen   1: best 0.828  mean 0.585  children beating parent 17/32  holdout 0.7375  (1479.8s)
+  gen   2: best 0.906  mean 0.766  children beating parent 13/32  holdout 0.8063  (1563.3s)
+concurrent.futures.process._RemoteTraceback: 
+'''
+Process 15144 terminated abruptly with exit code 3221225786
+Process 29412 terminated abruptly with exit code 3221225786'''
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "C:\source\CyberpunkTCGOptimizer\src\ctcg\optim\optimiser.py", line 328, in <module>
+    main()
+    ~~~~^^
+  File "C:\source\CyberpunkTCGOptimizer\src\ctcg\optim\optimiser.py", line 322, in main
+    res = Optimiser(cfg).run()
+  File "C:\source\CyberpunkTCGOptimizer\src\ctcg\optim\optimiser.py", line 187, in run
+    row = self.step()
+  File "C:\source\CyberpunkTCGOptimizer\src\ctcg\optim\optimiser.py", line 153, in step
+    fit, _ = self.play(cands, opps, c.matches, c.seed * 1_000_003 + gen * 10_007)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\source\CyberpunkTCGOptimizer\src\ctcg\optim\optimiser.py", line 102, in play
+    for r in self._run(tasks):
+             ~~~~~~~~~^^^^^^^
+  File "C:\source\CyberpunkTCGOptimizer\src\ctcg\optim\optimiser.py", line 94, in _run
+    return list(self.pool.map(evaluate_task, tasks)) if self.pool else [evaluate_task(t) for t in tasks]
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\process.py", line 726, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\_base.py", line 672, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\spenc\AppData\Local\Python\pythoncore-3.15-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

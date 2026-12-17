@@ -1,0 +1,8 @@
+﻿/data/card_images/
+/.venv/
+/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+.coverage
+htmlcov/
+/src/ctcg.egg-info/

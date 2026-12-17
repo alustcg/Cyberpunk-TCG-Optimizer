@@ -1,0 +1,39 @@
+{
+  "legends": [
+    "Hanako Arasaka: Daughter of the Emperor",
+    "Jackie Welles: Mama's Favorite",
+    "V: Corporate Exile"
+  ],
+  "main": {
+    "Dying Night: V's Pistol": 3,
+    "MaxTac AV": 3,
+    "MaxTac Squadron": 3,
+    "Memory Relapse": 3,
+    "NetWatch Netdriver": 3,
+    "Nocturne OP55 N1": 3,
+    "Overwatch: Panam's Gift": 3,
+    "Peace Offering": 3,
+    "Pepe Najarro: Working Doubles": 3,
+    "Riot Shield": 3,
+    "Sandevistan": 3,
+    "Wild in the Streets": 3,
+    "(Don't Fear) The Reaper": 2,
+    "Panam Palmer: Strength Through Family": 2,
+    "Placide: Voodoo Sentinel": 2
+  },
+  "sideboard": {
+    "Corpo Security": 2,
+    "Nadia: Fighting Through Grief": 2,
+    "Riding Nomad": 2,
+    "Take Control": 1
+  },
+  "_provenance": {
+    "submission_no": 19,
+    "phase": "6.2",
+    "colours": [
+      "Blue",
+      "Green"
+    ],
+    "unresolved_names": []
+  }
+}

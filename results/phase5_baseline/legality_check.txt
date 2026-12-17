@@ -1,0 +1,16 @@
+Phase 5 baseline — champion legality verification
+============================================================
+source file            : C:\source\CyberpunkTCGOptimizer\results\phase5_baseline\best_deck.json
+card database          : C:\source\CyberpunkTCGOptimizer\data
+legends (3)         :
+  - Kerry Eurodyne - Axe, Attitude, Audience
+  - Dexter DeShawn - Off the Grid
+  - Royce - Psycho on the Edge
+main size              : 43 copies across 25 distinct cards (allowed 40-50)
+sideboard size         : 7 copies across 6 distinct cards (allowed (0, 7))
+RAM limits from legends: RED=4, GREEN=0, BLUE=0, YELLOW=2
+
+manual checks (size/side/copies/legends/RAM) : PASS (0 issues)
+project validate_deck(deck, db)            : PASS (0 issues)
+
+VERDICT: LEGAL — deck passes all constructed-legality checks

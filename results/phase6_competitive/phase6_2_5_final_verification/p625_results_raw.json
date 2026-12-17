@@ -1,0 +1,988 @@
+[
+  {
+    "deck_number": "01",
+    "deck_filename": "deck_01_Red-Yellow.json",
+    "legends": [
+      "Dum Dum - Maelstrom Triggerman",
+      "River Ward - Detective on the Hunt",
+      "Royce - Psycho on the Edge"
+    ],
+    "main_total": 40,
+    "main_unique": 20,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "e5b913f33e292a6aa10f064866b0ea587c6500f056112c7d56993ba73a1c7283",
+    "limits": {
+      "RED": 2,
+      "GREEN": 0,
+      "BLUE": 0,
+      "YELLOW": 4
+    }
+  },
+  {
+    "deck_number": "02",
+    "deck_filename": "deck_02_Green-Red.json",
+    "legends": [
+      "Saburo Arasaka - Stubborn Patriarch",
+      "Yorinobu Arasaka - Embracing Destruction",
+      "Goro Takemura - Hands Unclean"
+    ],
+    "main_total": 40,
+    "main_unique": 15,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "8e5e725b75387fbca3baa48acfeabbe53bd8e8d8c3b85fd16d853c5c9ed38ad6",
+    "limits": {
+      "RED": 2,
+      "GREEN": 4,
+      "BLUE": 0,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "03",
+    "deck_filename": "deck_03_Blue-Green.json",
+    "legends": [
+      "Alt Cunningham - Soulkiller Architect",
+      "Hanako Arasaka - Daughter of the Emperor",
+      "Jackie Welles - Pour One Out For Me"
+    ],
+    "main_total": 40,
+    "main_unique": 15,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 2,
+    "normalized": 0,
+    "unresolved": 1,
+    "ram_violations": [
+      {
+        "card": "Maman Brigitte - Spirit of Death",
+        "qty": 2,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      },
+      {
+        "card": "MT0D12 Flathead",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Pyramid Song",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Les Élémens",
+        "qty": 3,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      }
+    ],
+    "classification": "INDETERMINATE",
+    "bo1_ready": false,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "af0286f50cc6c9af3c0c63d1994cba259b61c85f63060031347d3b45f656d96c",
+    "limits": {
+      "RED": 0,
+      "GREEN": 2,
+      "BLUE": 2,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "04",
+    "deck_filename": "deck_04_Blue-Red.json",
+    "legends": [
+      "Alt Cunningham - Soulkiller Architect",
+      "Judy Álvarez - Braindance Maestro",
+      "V - Streetkid"
+    ],
+    "main_total": 40,
+    "main_unique": 16,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "c6ec6bb7b8f5b56e242c3df7d7569c79c37a14382ec6907cf28b994b1f3a7188",
+    "limits": {
+      "RED": 2,
+      "GREEN": 0,
+      "BLUE": 4,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "05",
+    "deck_filename": "deck_05_Blue-Yellow.json",
+    "legends": [
+      "Jackie Welles - Pour One Out For Me",
+      "Viktor Vektor - Sit Down and Relax",
+      "V - Corporate Exile"
+    ],
+    "main_total": 40,
+    "main_unique": 17,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 2,
+    "normalized": 0,
+    "unresolved": 1,
+    "ram_violations": [
+      {
+        "card": "Evelyn Parker - Scheming Siren",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "MT0D12 Flathead",
+        "qty": 2,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      }
+    ],
+    "classification": "INDETERMINATE",
+    "bo1_ready": false,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "80e6bba7da8ebdb214a6dcc3f6f60b26c6747c91d546915b1a8e5fdae55e1d9f",
+    "limits": {
+      "RED": 0,
+      "GREEN": 0,
+      "BLUE": 2,
+      "YELLOW": 2
+    }
+  },
+  {
+    "deck_number": "06",
+    "deck_filename": "deck_06_Yellow.json",
+    "legends": [
+      "Muamar Reyes - El Capitán",
+      "River Ward - Detective on the Hunt",
+      "Rogue Amendiares - Preem Solo"
+    ],
+    "main_total": 40,
+    "main_unique": 15,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "2fc971818adb47f6572a357b7545bfa1e97dac6e0e23c50311e50e1001d537af",
+    "limits": {
+      "RED": 0,
+      "GREEN": 0,
+      "BLUE": 0,
+      "YELLOW": 6
+    }
+  },
+  {
+    "deck_number": "07",
+    "deck_filename": "deck_07_Green-Yellow.json",
+    "legends": [
+      "Dum Dum - Maelstrom Triggerman",
+      "Panam Palmer - Nomad Cavalry",
+      "River Ward - Detective on the Hunt"
+    ],
+    "main_total": 40,
+    "main_unique": 17,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "8fc67a49d0365ce2bfe21f6747ed548bc2d3a7bbb2fb85a91b67cc50a74018bf",
+    "limits": {
+      "RED": 0,
+      "GREEN": 2,
+      "BLUE": 0,
+      "YELLOW": 4
+    }
+  },
+  {
+    "deck_number": "08",
+    "deck_filename": "deck_08_Blue.json",
+    "legends": [
+      "Evelyn Parker - Beautiful Enigma",
+      "Judy Álvarez - Braindance Maestro",
+      "V - Corporate Exile"
+    ],
+    "main_total": 40,
+    "main_unique": 30,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "7e3ca8217e83dc21c0658ff32de1351dcb59f95e2979ff36441512423fe2872e",
+    "limits": {
+      "RED": 0,
+      "GREEN": 0,
+      "BLUE": 6,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "09",
+    "deck_filename": "deck_09_Green-Red-Yellow.json",
+    "legends": [
+      "Panam Palmer - Nomad Cavalry",
+      "River Ward - Detective on the Hunt",
+      "Adam Smasher - Ender of Legends"
+    ],
+    "main_total": 40,
+    "main_unique": 16,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "adc2e3c3b4c6be893e20183807a87206fc42f454f346be756086dd7c29f16c8b",
+    "limits": {
+      "RED": 2,
+      "GREEN": 2,
+      "BLUE": 0,
+      "YELLOW": 2
+    }
+  },
+  {
+    "deck_number": "10",
+    "deck_filename": "deck_10_Green.json",
+    "legends": [
+      "Goro Takemura - Vengeful Bodyguard",
+      "Hanako Arasaka - Daughter of the Emperor",
+      "Padre - Man of the Cross"
+    ],
+    "main_total": 40,
+    "main_unique": 21,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "b81aed4d1dda1e21c1c8c5c3fae4deb47ce10b3d78ff5b5c87d38104fe4f4d0f",
+    "limits": {
+      "RED": 0,
+      "GREEN": 6,
+      "BLUE": 0,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "11",
+    "deck_filename": "deck_11_Blue-Green-Red.json",
+    "legends": [
+      "Dexter DeShawn - Off the Grid",
+      "Padre - Man of the Cross",
+      "Wakako Okada - Peace and Harmony"
+    ],
+    "main_total": 40,
+    "main_unique": 16,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "a256f5a5c6c1d7d418df134253997cef1045cd873401741829418dc93dbbcbae",
+    "limits": {
+      "RED": 2,
+      "GREEN": 2,
+      "BLUE": 2,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "12",
+    "deck_filename": "deck_12_Blue-Green-Yellow.json",
+    "legends": [
+      "Evelyn Parker - Beautiful Enigma",
+      "Goro Takemura - Vengeful Bodyguard",
+      "Muamar Reyes - El Capitán"
+    ],
+    "main_total": 40,
+    "main_unique": 14,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [
+      {
+        "card": "Zetatech Berserk",
+        "qty": 3,
+        "requires": "4 GREEN",
+        "limit": 2,
+        "deficit": 2
+      }
+    ],
+    "classification": "ILLEGAL_RAM",
+    "bo1_ready": false,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "12bcabc21cd7c855ea1b199fe27762581a66c71795fb3e238de39a45240d354a",
+    "limits": {
+      "RED": 0,
+      "GREEN": 2,
+      "BLUE": 2,
+      "YELLOW": 2
+    }
+  },
+  {
+    "deck_number": "13",
+    "deck_filename": "deck_13_Blue-Red-Yellow.json",
+    "legends": [
+      "Dexter DeShawn - Off the Grid",
+      "Muamar Reyes - El Capitán",
+      "Wakako Okada - Peace and Harmony"
+    ],
+    "main_total": 40,
+    "main_unique": 15,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 3,
+    "normalized": 0,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "b722fe74077d5a3ce61ae7330a5e1937fdc2516977208ca69611b0e9e3337757",
+    "limits": {
+      "RED": 2,
+      "GREEN": 0,
+      "BLUE": 2,
+      "YELLOW": 2
+    }
+  },
+  {
+    "deck_number": "14",
+    "deck_filename": "deck_14_Green-Red.json",
+    "legends": [
+      "Jackie Welles: Mama's Favorite",
+      "Padre: Man of the Cross",
+      "V: Streetkid"
+    ],
+    "main_total": 41,
+    "main_unique": 16,
+    "sideboard_total": 6,
+    "sideboard_unique": 3,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "ffedb3dae9f6afb3f12894e49b37ba4f7c4d0112b7e7f1a6727976d09c060ab4",
+    "limits": {
+      "RED": 2,
+      "GREEN": 4,
+      "BLUE": 0,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "15",
+    "deck_filename": "deck_15_Blue-Green-1.json",
+    "legends": [
+      "Alt Cunningham: Soulkiller Architect",
+      "Hanako Arasaka: Daughter of the Emperor",
+      "Jackie Welles: Pour One Out For Me"
+    ],
+    "main_total": 42,
+    "main_unique": 16,
+    "sideboard_total": 5,
+    "sideboard_unique": 5,
+    "exact": 0,
+    "normalized": 2,
+    "unresolved": 1,
+    "ram_violations": [
+      {
+        "card": "Les Élémens",
+        "qty": 3,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      },
+      {
+        "card": "Pyramid Song",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Three Mouths, One Desire",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Towerfall",
+        "qty": 2,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      }
+    ],
+    "classification": "INDETERMINATE",
+    "bo1_ready": false,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "8d52f77bc8b14f63219fd579ce5d92cb130d7226e9519c95dd341ed517b6e63b",
+    "limits": {
+      "RED": 0,
+      "GREEN": 2,
+      "BLUE": 2,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "16",
+    "deck_filename": "deck_16_Red.json",
+    "legends": [
+      "Adam Smasher: Ender of Legends",
+      "Dexter DeShawn: Off the Grid",
+      "V: Streetkid"
+    ],
+    "main_total": 40,
+    "main_unique": 14,
+    "sideboard_total": 0,
+    "sideboard_unique": 0,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "0c9f7d77a03fea354497c35d2a0b80394d1fe6eb10273007b68072a14ea4a9da",
+    "limits": {
+      "RED": 6,
+      "GREEN": 0,
+      "BLUE": 0,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "17",
+    "deck_filename": "deck_17_Yellow.json",
+    "legends": [
+      "Muamar Reyes: El Capitán",
+      "River Ward: Detective on the Hunt",
+      "Rogue Amendiares: Preem Solo"
+    ],
+    "main_total": 42,
+    "main_unique": 16,
+    "sideboard_total": 6,
+    "sideboard_unique": 3,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "1507e25b6c26fc1a6e9354592d3f025e2b59770ca9894fef6c136e455d6115e7",
+    "limits": {
+      "RED": 0,
+      "GREEN": 0,
+      "BLUE": 0,
+      "YELLOW": 6
+    }
+  },
+  {
+    "deck_number": "18",
+    "deck_filename": "deck_18_Blue-Yellow-1.json",
+    "legends": [
+      "River Ward: Detective on the Hunt",
+      "Rogue Amendiares: Preem Solo",
+      "V: Corporate Exile"
+    ],
+    "main_total": 41,
+    "main_unique": 15,
+    "sideboard_total": 5,
+    "sideboard_unique": 3,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "a29ebd1056044bd9618d0ac3ededf6da16d9d901d54d6cfb1919f8f3cdd3e5e0",
+    "limits": {
+      "RED": 0,
+      "GREEN": 0,
+      "BLUE": 2,
+      "YELLOW": 4
+    }
+  },
+  {
+    "deck_number": "19",
+    "deck_filename": "deck_19_Blue-Green-2.json",
+    "legends": [
+      "Hanako Arasaka: Daughter of the Emperor",
+      "Jackie Welles: Mama's Favorite",
+      "V: Corporate Exile"
+    ],
+    "main_total": 42,
+    "main_unique": 15,
+    "sideboard_total": 7,
+    "sideboard_unique": 4,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "a50498f2bd8f9580e3ff0c01b6544052d2ac71ec3b24a6d4ab692640e7174d91",
+    "limits": {
+      "RED": 0,
+      "GREEN": 4,
+      "BLUE": 2,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "20",
+    "deck_filename": "deck_20_Blue-Red-1.json",
+    "legends": [
+      "Dexter DeShawn: Off the Grid",
+      "Judy Álvarez: Braindance Maestro",
+      "V: Streetkid"
+    ],
+    "main_total": 41,
+    "main_unique": 15,
+    "sideboard_total": 6,
+    "sideboard_unique": 3,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "b7af84bf9ed054bd46da82c4c150079d6f213d8c1ced67d27f100fae4fabae44",
+    "limits": {
+      "RED": 4,
+      "GREEN": 0,
+      "BLUE": 2,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "21",
+    "deck_filename": "deck_21_Blue-Red-2.json",
+    "legends": [
+      "Alt Cunningham: Soulkiller Architect",
+      "Jackie Welles: Pour One Out For Me",
+      "V: Streetkid"
+    ],
+    "main_total": 42,
+    "main_unique": 15,
+    "sideboard_total": 5,
+    "sideboard_unique": 3,
+    "exact": 0,
+    "normalized": 2,
+    "unresolved": 1,
+    "ram_violations": [
+      {
+        "card": "Les Élémens",
+        "qty": 3,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      },
+      {
+        "card": "MT0D12 Flathead",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Pyramid Song",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Three Mouths, One Desire",
+        "qty": 3,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Towerfall",
+        "qty": 3,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      }
+    ],
+    "classification": "INDETERMINATE",
+    "bo1_ready": false,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "f92746540d76baa21dcf5c2f4eea7d9c0b34d949476deda8b9bd90d3c80f11cd",
+    "limits": {
+      "RED": 2,
+      "GREEN": 0,
+      "BLUE": 2,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "22",
+    "deck_filename": "deck_22_Green.json",
+    "legends": [
+      "Goro Takemura: Hands Unclean",
+      "Jackie Welles: Mama's Favorite",
+      "Panam Palmer: Nomad Cavalry"
+    ],
+    "main_total": 40,
+    "main_unique": 14,
+    "sideboard_total": 1,
+    "sideboard_unique": 1,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "e8ec77c677ea59a404d06dc2e00e745a54678e5f955a4a337e354dd640509b38",
+    "limits": {
+      "RED": 0,
+      "GREEN": 6,
+      "BLUE": 0,
+      "YELLOW": 0
+    }
+  },
+  {
+    "deck_number": "23",
+    "deck_filename": "deck_23_Green-Yellow.json",
+    "legends": [
+      "Jackie Welles: Mama's Favorite",
+      "Muamar Reyes: El Capitán",
+      "River Ward: Detective on the Hunt"
+    ],
+    "main_total": 42,
+    "main_unique": 17,
+    "sideboard_total": 5,
+    "sideboard_unique": 3,
+    "exact": 0,
+    "normalized": 3,
+    "unresolved": 0,
+    "ram_violations": [],
+    "classification": "LEGAL",
+    "bo1_ready": true,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "c69825ffc11da217bf2f82ce18198e6e1ff2404bf093bde3459f8a2337142279",
+    "limits": {
+      "RED": 0,
+      "GREEN": 2,
+      "BLUE": 0,
+      "YELLOW": 4
+    }
+  },
+  {
+    "deck_number": "24",
+    "deck_filename": "deck_24_Blue-Yellow-2.json",
+    "legends": [
+      "Jackie Welles: Pour One Out For Me",
+      "Rogue Amendiares: Preem Solo",
+      "V: Corporate Exile"
+    ],
+    "main_total": 40,
+    "main_unique": 17,
+    "sideboard_total": 4,
+    "sideboard_unique": 2,
+    "exact": 0,
+    "normalized": 2,
+    "unresolved": 1,
+    "ram_violations": [
+      {
+        "card": "Les Élémens",
+        "qty": 3,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      },
+      {
+        "card": "Pyramid Song",
+        "qty": 2,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Three Mouths, One Desire",
+        "qty": 2,
+        "requires": "3 BLUE",
+        "limit": 2,
+        "deficit": 1
+      },
+      {
+        "card": "Towerfall",
+        "qty": 2,
+        "requires": "4 BLUE",
+        "limit": 2,
+        "deficit": 2
+      }
+    ],
+    "classification": "INDETERMINATE",
+    "bo1_ready": false,
+    "legends_in_main": [],
+    "over3_main": {},
+    "over3_sideboard": {},
+    "legends_in_sideboard": [],
+    "main_total_valid": true,
+    "sideboard_valid": true,
+    "no_over3": true,
+    "no_legends_in_main": true,
+    "no_legends_in_side": true,
+    "sha256": "c0b63f6663eb6c5baa53fa8216022adfc234b6762183b2f359c4251d503435ce",
+    "limits": {
+      "RED": 0,
+      "GREEN": 0,
+      "BLUE": 2,
+      "YELLOW": 2
+    }
+  }
+]

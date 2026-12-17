@@ -1,0 +1,148 @@
+{
+  "verified_at": "2026-12-13T14:56:47.731041+00:00",
+  "total_entries": 17,
+  "verified_unique_in_db": 17,
+  "failed_verification": 0,
+  "entries": {
+    "deck_08": {
+      "count": 6,
+      "verified": 6,
+      "failed": 0,
+      "details": [
+        {
+          "original": "Delamain: Rideshare AI",
+          "mapped": "Delamain - Rideshare AI",
+          "db_card_id": "delamain--rideshare-ai",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Overwatch: Panam's Gift",
+          "mapped": "Overwatch - Panam's Gift",
+          "db_card_id": "overwatch--panam-s-gift",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Satori: Sword of Saburo",
+          "mapped": "Satori - Sword of Saburo",
+          "db_card_id": "satori--sword-of-saburo",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Johnny Silverhand: Never Stop Fighting",
+          "mapped": "Johnny Silverhand - Never Stop Fighting",
+          "db_card_id": "johnny-silverhand--never-stop-fighting",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Pepe Najarro: Working Doubles",
+          "mapped": "Pepe Najarro - Working Doubles",
+          "db_card_id": "pepe-najarro--working-doubles",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Dexter DeShawn: Off the Grid",
+          "mapped": "Dexter DeShawn - Off the Grid",
+          "db_card_id": "dexter-deshawn--off-the-grid",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        }
+      ]
+    },
+    "deck_16": {
+      "count": 5,
+      "verified": 5,
+      "failed": 0,
+      "details": [
+        {
+          "original": "Meredith Stout: Stone Cold Corpo",
+          "mapped": "Meredith Stout - Stone Cold Corpo",
+          "db_card_id": "meredith-stout--stone-cold-corpo",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "V: Corporate Exile",
+          "mapped": "V - Corporate Exile",
+          "db_card_id": "v--corporate-exile",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Adam Smasher: Ender of Legends",
+          "mapped": "Adam Smasher - Ender of Legends",
+          "db_card_id": "adam-smasher--ender-of-legends",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Nadia: Fighting Through Grief",
+          "mapped": "Nadia - Fighting Through Grief",
+          "db_card_id": "nadia--fighting-through-grief",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Jackie Welles: Mama's Favorite",
+          "mapped": "Jackie Welles - Mama's Favorite",
+          "db_card_id": "jackie-welles--mama-s-favorite",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        }
+      ]
+    },
+    "deck_19": {
+      "count": 6,
+      "verified": 6,
+      "failed": 0,
+      "details": [
+        {
+          "original": "Dying Night: V's Pistol",
+          "mapped": "Dying Night - V's Pistol",
+          "db_card_id": "dying-night--v-s-pistol",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Panam Palmer: Strength Through Family",
+          "mapped": "Panam Palmer - Strength Through Family",
+          "db_card_id": "panam-palmer--strength-through-family",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Yorinobu Arasaka: Steel Dragon",
+          "mapped": "Yorinobu Arasaka - Steel Dragon",
+          "db_card_id": "yorinobu-arasaka--steel-dragon",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Hanako Arasaka: Daughter of the Emperor",
+          "mapped": "Hanako Arasaka - Daughter of the Emperor",
+          "db_card_id": "hanako-arasaka--daughter-of-the-emperor",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "Placide: Voodoo Sentinel",
+          "mapped": "Placide - Voodoo Sentinel",
+          "db_card_id": "placide--voodoo-sentinel",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        },
+        {
+          "original": "V: Streetkid",
+          "mapped": "V - Streetkid",
+          "db_card_id": "v--streetkid",
+          "verified_unique_in_db": true,
+          "db_match_count": 1
+        }
+      ]
+    }
+  }
+}

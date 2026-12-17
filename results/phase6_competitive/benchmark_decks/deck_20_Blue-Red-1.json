@@ -1,0 +1,38 @@
+{
+  "legends": [
+    "Dexter DeShawn: Off the Grid",
+    "Judy Álvarez: Braindance Maestro",
+    "V: Streetkid"
+  ],
+  "main": {
+    "6th Street Recruits": 3,
+    "Bonnie and Clyde": 3,
+    "Carnage at the Colosseum": 3,
+    "Chrome Reverie": 3,
+    "Detonate": 3,
+    "Floor It": 3,
+    "Industrial Assembly": 3,
+    "Mantis Blades": 3,
+    "Meredith Stout: Stone Cold Corpo": 3,
+    "Nocturne OP55 N1": 3,
+    "Yorinobu Arasaka: Steel Dragon": 3,
+    "Animals Wrecker": 2,
+    "Lizzy Wizzy: Delicate Weapon": 2,
+    "Over the Edge": 2,
+    "Placide: Voodoo Sentinel": 2
+  },
+  "sideboard": {
+    "Modded Kusanagi": 2,
+    "NetWatch Netdriver": 2,
+    "Royce: Don't Call Me Simon": 2
+  },
+  "_provenance": {
+    "submission_no": 20,
+    "phase": "6.2",
+    "colours": [
+      "Blue",
+      "Red"
+    ],
+    "unresolved_names": []
+  }
+}

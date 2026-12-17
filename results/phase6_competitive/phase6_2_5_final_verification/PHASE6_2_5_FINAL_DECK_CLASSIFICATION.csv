@@ -1,0 +1,25 @@
+deck_number,deck_filename,legends,main_total,sideboard_total,unresolved_legends,ram_violations,classification,bo1_ready,sha256
+01,deck_01_Red-Yellow.json,Dum Dum - Maelstrom Triggerman; River Ward - Detective on the Hunt; Royce - Psycho on the Edge,40,0,0,0,LEGAL,YES,e5b913f33e292a6aa10f064866b0ea587c6500f056112c7d56993ba73a1c7283
+02,deck_02_Green-Red.json,Saburo Arasaka - Stubborn Patriarch; Yorinobu Arasaka - Embracing Destruction; Goro Takemura - Hands Unclean,40,0,0,0,LEGAL,YES,8e5e725b75387fbca3baa48acfeabbe53bd8e8d8c3b85fd16d853c5c9ed38ad6
+03,deck_03_Blue-Green.json,Alt Cunningham - Soulkiller Architect; Hanako Arasaka - Daughter of the Emperor; Jackie Welles - Pour One Out For Me,40,0,1,4,INDETERMINATE,NO,af0286f50cc6c9af3c0c63d1994cba259b61c85f63060031347d3b45f656d96c
+04,deck_04_Blue-Red.json,Alt Cunningham - Soulkiller Architect; Judy Álvarez - Braindance Maestro; V - Streetkid,40,0,0,0,LEGAL,YES,c6ec6bb7b8f5b56e242c3df7d7569c79c37a14382ec6907cf28b994b1f3a7188
+05,deck_05_Blue-Yellow.json,Jackie Welles - Pour One Out For Me; Viktor Vektor - Sit Down and Relax; V - Corporate Exile,40,0,1,2,INDETERMINATE,NO,80e6bba7da8ebdb214a6dcc3f6f60b26c6747c91d546915b1a8e5fdae55e1d9f
+06,deck_06_Yellow.json,Muamar Reyes - El Capitán; River Ward - Detective on the Hunt; Rogue Amendiares - Preem Solo,40,0,0,0,LEGAL,YES,2fc971818adb47f6572a357b7545bfa1e97dac6e0e23c50311e50e1001d537af
+07,deck_07_Green-Yellow.json,Dum Dum - Maelstrom Triggerman; Panam Palmer - Nomad Cavalry; River Ward - Detective on the Hunt,40,0,0,0,LEGAL,YES,8fc67a49d0365ce2bfe21f6747ed548bc2d3a7bbb2fb85a91b67cc50a74018bf
+08,deck_08_Blue.json,Evelyn Parker - Beautiful Enigma; Judy Álvarez - Braindance Maestro; V - Corporate Exile,40,0,0,0,LEGAL,YES,7e3ca8217e83dc21c0658ff32de1351dcb59f95e2979ff36441512423fe2872e
+09,deck_09_Green-Red-Yellow.json,Panam Palmer - Nomad Cavalry; River Ward - Detective on the Hunt; Adam Smasher - Ender of Legends,40,0,0,0,LEGAL,YES,adc2e3c3b4c6be893e20183807a87206fc42f454f346be756086dd7c29f16c8b
+10,deck_10_Green.json,Goro Takemura - Vengeful Bodyguard; Hanako Arasaka - Daughter of the Emperor; Padre - Man of the Cross,40,0,0,0,LEGAL,YES,b81aed4d1dda1e21c1c8c5c3fae4deb47ce10b3d78ff5b5c87d38104fe4f4d0f
+11,deck_11_Blue-Green-Red.json,Dexter DeShawn - Off the Grid; Padre - Man of the Cross; Wakako Okada - Peace and Harmony,40,0,0,0,LEGAL,YES,a256f5a5c6c1d7d418df134253997cef1045cd873401741829418dc93dbbcbae
+12,deck_12_Blue-Green-Yellow.json,Evelyn Parker - Beautiful Enigma; Goro Takemura - Vengeful Bodyguard; Muamar Reyes - El Capitán,40,0,0,1,ILLEGAL_RAM,NO,12bcabc21cd7c855ea1b199fe27762581a66c71795fb3e238de39a45240d354a
+13,deck_13_Blue-Red-Yellow.json,Dexter DeShawn - Off the Grid; Muamar Reyes - El Capitán; Wakako Okada - Peace and Harmony,40,0,0,0,LEGAL,YES,b722fe74077d5a3ce61ae7330a5e1937fdc2516977208ca69611b0e9e3337757
+14,deck_14_Green-Red.json,Jackie Welles: Mama's Favorite; Padre: Man of the Cross; V: Streetkid,41,6,0,0,LEGAL,NO,ffedb3dae9f6afb3f12894e49b37ba4f7c4d0112b7e7f1a6727976d09c060ab4
+15,deck_15_Blue-Green-1.json,Alt Cunningham: Soulkiller Architect; Hanako Arasaka: Daughter of the Emperor; Jackie Welles: Pour One Out For Me,42,5,1,4,INDETERMINATE,NO,8d52f77bc8b14f63219fd579ce5d92cb130d7226e9519c95dd341ed517b6e63b
+16,deck_16_Red.json,Adam Smasher: Ender of Legends; Dexter DeShawn: Off the Grid; V: Streetkid,40,0,0,0,LEGAL,YES,0c9f7d77a03fea354497c35d2a0b80394d1fe6eb10273007b68072a14ea4a9da
+17,deck_17_Yellow.json,Muamar Reyes: El Capitán; River Ward: Detective on the Hunt; Rogue Amendiares: Preem Solo,42,6,0,0,LEGAL,NO,1507e25b6c26fc1a6e9354592d3f025e2b59770ca9894fef6c136e455d6115e7
+18,deck_18_Blue-Yellow-1.json,River Ward: Detective on the Hunt; Rogue Amendiares: Preem Solo; V: Corporate Exile,41,5,0,0,LEGAL,NO,a29ebd1056044bd9618d0ac3ededf6da16d9d901d54d6cfb1919f8f3cdd3e5e0
+19,deck_19_Blue-Green-2.json,Hanako Arasaka: Daughter of the Emperor; Jackie Welles: Mama's Favorite; V: Corporate Exile,42,7,0,0,LEGAL,YES,a50498f2bd8f9580e3ff0c01b6544052d2ac71ec3b24a6d4ab692640e7174d91
+20,deck_20_Blue-Red-1.json,Dexter DeShawn: Off the Grid; Judy Álvarez: Braindance Maestro; V: Streetkid,41,6,0,0,LEGAL,NO,b7af84bf9ed054bd46da82c4c150079d6f213d8c1ced67d27f100fae4fabae44
+21,deck_21_Blue-Red-2.json,Alt Cunningham: Soulkiller Architect; Jackie Welles: Pour One Out For Me; V: Streetkid,42,5,1,5,INDETERMINATE,NO,f92746540d76baa21dcf5c2f4eea7d9c0b34d949476deda8b9bd90d3c80f11cd
+22,deck_22_Green.json,Goro Takemura: Hands Unclean; Jackie Welles: Mama's Favorite; Panam Palmer: Nomad Cavalry,40,1,0,0,LEGAL,NO,e8ec77c677ea59a404d06dc2e00e745a54678e5f955a4a337e354dd640509b38
+23,deck_23_Green-Yellow.json,Jackie Welles: Mama's Favorite; Muamar Reyes: El Capitán; River Ward: Detective on the Hunt,42,5,0,0,LEGAL,NO,c69825ffc11da217bf2f82ce18198e6e1ff2404bf093bde3459f8a2337142279
+24,deck_24_Blue-Yellow-2.json,Jackie Welles: Pour One Out For Me; Rogue Amendiares: Preem Solo; V: Corporate Exile,40,4,1,4,INDETERMINATE,NO,c0b63f6663eb6c5baa53fa8216022adfc234b6762183b2f359c4251d503435ce

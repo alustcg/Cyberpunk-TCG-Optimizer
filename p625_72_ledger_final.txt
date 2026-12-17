@@ -1,0 +1,109 @@
+Deck 01 (deck_01_Red-Yellow.json):
+  'Dum Dum - Maelstrom Triggerman' => EXACT -> Dum Dum (YELLOW/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+  'Royce - Psycho on the Edge' => EXACT -> Royce (RED/2)
+Deck 02 (deck_02_Green-Red.json):
+  'Saburo Arasaka - Stubborn Patriarch' => EXACT -> Saburo Arasaka (GREEN/2)
+  'Yorinobu Arasaka - Embracing Destruction' => EXACT -> Yorinobu Arasaka (RED/2)
+  'Goro Takemura - Hands Unclean' => EXACT -> Goro Takemura (GREEN/2)
+Deck 03 (deck_03_Blue-Green.json):
+  'Alt Cunningham - Soulkiller Architect' => EXACT -> Alt Cunningham (BLUE/2)
+  'Hanako Arasaka - Daughter of the Emperor' => EXACT -> Hanako Arasaka (GREEN/2)
+  'Jackie Welles - Pour One Out For Me' => UNRESOLVED
+Deck 04 (deck_04_Blue-Red.json):
+  'Alt Cunningham - Soulkiller Architect' => EXACT -> Alt Cunningham (BLUE/2)
+  'Judy Álvarez - Braindance Maestro' => EXACT -> Judy Álvarez (BLUE/2)
+  'V - Streetkid' => EXACT -> V (RED/2)
+Deck 05 (deck_05_Blue-Yellow.json):
+  'Jackie Welles - Pour One Out For Me' => UNRESOLVED
+  'Viktor Vektor - Sit Down and Relax' => EXACT -> Viktor Vektor (YELLOW/2)
+  'V - Corporate Exile' => EXACT -> V (BLUE/2)
+Deck 06 (deck_06_Yellow.json):
+  'Muamar Reyes - El Capitán' => EXACT -> Muamar Reyes (YELLOW/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+  'Rogue Amendiares - Preem Solo' => EXACT -> Rogue Amendiares (YELLOW/2)
+Deck 07 (deck_07_Green-Yellow.json):
+  'Dum Dum - Maelstrom Triggerman' => EXACT -> Dum Dum (YELLOW/2)
+  'Panam Palmer - Nomad Cavalry' => EXACT -> Panam Palmer (GREEN/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+Deck 08 (deck_08_Blue.json):
+  'Evelyn Parker - Beautiful Enigma' => EXACT -> Evelyn Parker (BLUE/2)
+  'Judy Álvarez - Braindance Maestro' => EXACT -> Judy Álvarez (BLUE/2)
+  'V - Corporate Exile' => EXACT -> V (BLUE/2)
+Deck 09 (deck_09_Green-Red-Yellow.json):
+  'Panam Palmer - Nomad Cavalry' => EXACT -> Panam Palmer (GREEN/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+  'Adam Smasher - Ender of Legends' => EXACT -> Adam Smasher (RED/2)
+Deck 10 (deck_10_Green.json):
+  'Goro Takemura - Vengeful Bodyguard' => EXACT -> Goro Takemura (GREEN/2)
+  'Hanako Arasaka - Daughter of the Emperor' => EXACT -> Hanako Arasaka (GREEN/2)
+  'Padre - Man of the Cross' => EXACT -> Padre (GREEN/2)
+Deck 11 (deck_11_Blue-Green-Red.json):
+  'Dexter DeShawn - Off the Grid' => EXACT -> Dexter DeShawn (RED/2)
+  'Padre - Man of the Cross' => EXACT -> Padre (GREEN/2)
+  'Wakako Okada - Peace and Harmony' => EXACT -> Wakako Okada (BLUE/2)
+Deck 12 (deck_12_Blue-Green-Yellow.json):
+  'Evelyn Parker - Beautiful Enigma' => EXACT -> Evelyn Parker (BLUE/2)
+  'Goro Takemura - Vengeful Bodyguard' => EXACT -> Goro Takemura (GREEN/2)
+  'Muamar Reyes - El Capitán' => EXACT -> Muamar Reyes (YELLOW/2)
+Deck 13 (deck_13_Blue-Red-Yellow.json):
+  'Dexter DeShawn - Off the Grid' => EXACT -> Dexter DeShawn (RED/2)
+  'Muamar Reyes - El Capitán' => EXACT -> Muamar Reyes (YELLOW/2)
+  'Wakako Okada - Peace and Harmony' => EXACT -> Wakako Okada (BLUE/2)
+Deck 14 (deck_14_Green-Red.json):
+  "Jackie Welles: Mama's Favorite" => VERIFIED_NORMALIZED -> Jackie Welles (GREEN/2)
+  'Padre: Man of the Cross' => VERIFIED_NORMALIZED -> Padre (GREEN/2)
+  'V: Streetkid' => VERIFIED_NORMALIZED -> V (RED/2)
+Deck 15 (deck_15_Blue-Green-1.json):
+  'Alt Cunningham: Soulkiller Architect' => VERIFIED_NORMALIZED -> Alt Cunningham (BLUE/2)
+  'Hanako Arasaka: Daughter of the Emperor' => VERIFIED_NORMALIZED -> Hanako Arasaka (GREEN/2)
+  'Jackie Welles: Pour One Out For Me' => UNRESOLVED
+Deck 16 (deck_16_Red.json):
+  'Adam Smasher: Ender of Legends' => VERIFIED_NORMALIZED -> Adam Smasher (RED/2)
+  'Dexter DeShawn: Off the Grid' => VERIFIED_NORMALIZED -> Dexter DeShawn (RED/2)
+  'V: Streetkid' => VERIFIED_NORMALIZED -> V (RED/2)
+Deck 17 (deck_17_Yellow.json):
+  'Muamar Reyes: El Capitán' => VERIFIED_NORMALIZED -> Muamar Reyes (YELLOW/2)
+  'River Ward: Detective on the Hunt' => VERIFIED_NORMALIZED -> River Ward (YELLOW/2)
+  'Rogue Amendiares: Preem Solo' => VERIFIED_NORMALIZED -> Rogue Amendiares (YELLOW/2)
+Deck 18 (deck_18_Blue-Yellow-1.json):
+  'River Ward: Detective on the Hunt' => VERIFIED_NORMALIZED -> River Ward (YELLOW/2)
+  'Rogue Amendiares: Preem Solo' => VERIFIED_NORMALIZED -> Rogue Amendiares (YELLOW/2)
+  'V: Corporate Exile' => VERIFIED_NORMALIZED -> V (BLUE/2)
+Deck 19 (deck_19_Blue-Green-2.json):
+  'Hanako Arasaka: Daughter of the Emperor' => VERIFIED_NORMALIZED -> Hanako Arasaka (GREEN/2)
+  "Jackie Welles: Mama's Favorite" => VERIFIED_NORMALIZED -> Jackie Welles (GREEN/2)
+  'V: Corporate Exile' => VERIFIED_NORMALIZED -> V (BLUE/2)
+Deck 20 (deck_20_Blue-Red-1.json):
+  'Dexter DeShawn: Off the Grid' => VERIFIED_NORMALIZED -> Dexter DeShawn (RED/2)
+  'Judy Álvarez: Braindance Maestro' => VERIFIED_NORMALIZED -> Judy Álvarez (BLUE/2)
+  'V: Streetkid' => VERIFIED_NORMALIZED -> V (RED/2)
+Deck 21 (deck_21_Blue-Red-2.json):
+  'Alt Cunningham: Soulkiller Architect' => VERIFIED_NORMALIZED -> Alt Cunningham (BLUE/2)
+  'Jackie Welles: Pour One Out For Me' => UNRESOLVED
+  'V: Streetkid' => VERIFIED_NORMALIZED -> V (RED/2)
+Deck 22 (deck_22_Green.json):
+  'Goro Takemura: Hands Unclean' => VERIFIED_NORMALIZED -> Goro Takemura (GREEN/2)
+  "Jackie Welles: Mama's Favorite" => VERIFIED_NORMALIZED -> Jackie Welles (GREEN/2)
+  'Panam Palmer: Nomad Cavalry' => VERIFIED_NORMALIZED -> Panam Palmer (GREEN/2)
+Deck 23 (deck_23_Green-Yellow.json):
+  "Jackie Welles: Mama's Favorite" => VERIFIED_NORMALIZED -> Jackie Welles (GREEN/2)
+  'Muamar Reyes: El Capitán' => VERIFIED_NORMALIZED -> Muamar Reyes (YELLOW/2)
+  'River Ward: Detective on the Hunt' => VERIFIED_NORMALIZED -> River Ward (YELLOW/2)
+Deck 24 (deck_24_Blue-Yellow-2.json):
+  'Jackie Welles: Pour One Out For Me' => UNRESOLVED
+  'Rogue Amendiares: Preem Solo' => VERIFIED_NORMALIZED -> Rogue Amendiares (YELLOW/2)
+  'V: Corporate Exile' => VERIFIED_NORMALIZED -> V (BLUE/2)
+
+=== TOTALS ===
+EXACT_MATCH: 37
+VERIFIED_NORMALIZED_MATCH: 30
+UNRESOLVED: 5
+SUM: 72
+
+UNRESOLVED DETAIL:
+  Deck 03 (deck_03_Blue-Green.json): 'Jackie Welles - Pour One Out For Me'
+  Deck 05 (deck_05_Blue-Yellow.json): 'Jackie Welles - Pour One Out For Me'
+  Deck 15 (deck_15_Blue-Green-1.json): 'Jackie Welles: Pour One Out For Me'
+  Deck 21 (deck_21_Blue-Red-2.json): 'Jackie Welles: Pour One Out For Me'
+  Deck 24 (deck_24_Blue-Yellow-2.json): 'Jackie Welles: Pour One Out For Me'

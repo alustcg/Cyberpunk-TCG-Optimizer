@@ -1,0 +1,538 @@
+{
+ "aggregate": {
+  "champion_legends": [
+   "Kerry Eurodyne - Axe, Attitude, Audience",
+   "Dexter DeShawn - Off the Grid",
+   "Royce - Psycho on the Edge"
+  ],
+  "champion_main_size": 43,
+  "n_opponents": 30,
+  "matches_per_opponent": 3,
+  "total_matches": 90,
+  "total_points": 76.0,
+  "match_point_mean": 0.8444444444444444,
+  "seed": 7,
+  "seed_scheme": "match_seed = SEED*1_000_003 + oi*101 + m  (oi 0..29, m 0..2)",
+  "non_colliding_with": {
+   "ga_selection": "1 * 1_000_003 + gen*10_007 + 101*oi + m",
+   "ga_holdout": "1 * 31 + gen"
+  },
+  "fmt": "bo3",
+  "agent": "greedy",
+  "sideboard_policy": "TableSideboard(MatchupTable()) — fresh empty table, no sideboard swaps",
+  "opponent_generator": "deckgen.random_deck(db, rng, main_size=40, side=7) with random.Random(7)",
+  "elapsed_seconds": 248.5
+ },
+ "per_opponent": [
+  {
+   "oi": 0,
+   "opponent_legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Evelyn Parker - Beautiful Enigma",
+    "Kerry Eurodyne - Axe, Attitude, Audience"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 1,
+   "opponent_legends": [
+    "Royce - Psycho on the Edge",
+    "Jackie Welles - Pour One Out",
+    "River Ward - Detective on the Hunt"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 2,
+   "opponent_legends": [
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Rogue Amendiares - Preem Solo",
+    "Jackie Welles - Mama's Favorite"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 3,
+   "opponent_legends": [
+    "Panam Palmer - Nomad Cavalry",
+    "Sasha Yakovleva - Won't Let You Down",
+    "Kerry Eurodyne - Axe, Attitude, Audience"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 4,
+   "opponent_legends": [
+    "Wakako Okada - Peace and Harmony",
+    "Hanako Arasaka - Daughter of the Emperor",
+    "Rogue Amendiares - Preem Solo"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 5,
+   "opponent_legends": [
+    "Evelyn Parker - Beautiful Enigma",
+    "Adam Smasher - Ender of Legends",
+    "Royce - Psycho on the Edge"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 6,
+   "opponent_legends": [
+    "River Ward - Detective on the Hunt",
+    "Muamar Reyes - El Capitán",
+    "Evelyn Parker - Beautiful Enigma"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 7,
+   "opponent_legends": [
+    "River Ward - Detective on the Hunt",
+    "Goro Takemura - Vengeful Bodyguard",
+    "V - Streetkid"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 8,
+   "opponent_legends": [
+    "V - Streetkid",
+    "Adam Smasher - Ender of Legends",
+    "Kerry Eurodyne - Axe, Attitude, Audience"
+   ],
+   "opponent_main_size": 40,
+   "points": 1.0,
+   "matches": 3,
+   "win_points": 0.3333,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 9,
+   "opponent_legends": [
+    "Dexter DeShawn - Off the Grid",
+    "Jackie Welles - Mama's Favorite",
+    "Dum Dum - Maelstrom Triggerman"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 10,
+   "opponent_legends": [
+    "Evelyn Parker - Beautiful Enigma",
+    "Adam Smasher - Ender of Legends",
+    "Dexter DeShawn - Off the Grid"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 11,
+   "opponent_legends": [
+    "Dexter DeShawn - Off the Grid",
+    "Jackie Welles - Mama's Favorite",
+    "Evelyn Parker - Beautiful Enigma"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 12,
+   "opponent_legends": [
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Dexter DeShawn - Off the Grid",
+    "Panam Palmer - Nomad Cavalry"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 13,
+   "opponent_legends": [
+    "Panam Palmer - Nomad Cavalry",
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Adam Smasher - Ender of Legends"
+   ],
+   "opponent_main_size": 40,
+   "points": 1.0,
+   "matches": 3,
+   "win_points": 0.3333,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 14,
+   "opponent_legends": [
+    "Alt Cunningham - Soulkiller Architect",
+    "Viktor Vektor - Sit Down and Relax",
+    "Muamar Reyes - El Capitán"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 15,
+   "opponent_legends": [
+    "Dexter DeShawn - Off the Grid",
+    "Goro Takemura - Hands Unclean",
+    "Johnny Silverhand - Rocking Renegade"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 16,
+   "opponent_legends": [
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Panam Palmer - Nomad Cavalry",
+    "Royce - Psycho on the Edge"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 17,
+   "opponent_legends": [
+    "Goro Takemura - Vengeful Bodyguard",
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Jackie Welles - Mama's Favorite"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 18,
+   "opponent_legends": [
+    "Adam Smasher - Ender of Legends",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Jackie Welles - Pour One Out"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 19,
+   "opponent_legends": [
+    "River Ward - Detective on the Hunt",
+    "Viktor Vektor - Sit Down and Relax",
+    "Padre - Man of the Cross"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 20,
+   "opponent_legends": [
+    "Alt Cunningham - Soulkiller Architect",
+    "Padre - Man of the Cross",
+    "Dexter DeShawn - Off the Grid"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 21,
+   "opponent_legends": [
+    "Dum Dum - Maelstrom Triggerman",
+    "Dexter DeShawn - Off the Grid",
+    "Jackie Welles - Mama's Favorite"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 22,
+   "opponent_legends": [
+    "Hanako Arasaka - Daughter of the Emperor",
+    "Dum Dum - Maelstrom Triggerman",
+    "Alt Cunningham - Soulkiller Architect"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 23,
+   "opponent_legends": [
+    "Muamar Reyes - El Capitán",
+    "Adam Smasher - Ender of Legends",
+    "Wakako Okada - Peace and Harmony"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 24,
+   "opponent_legends": [
+    "Alt Cunningham - Soulkiller Architect",
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "River Ward - Detective on the Hunt"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 25,
+   "opponent_legends": [
+    "Goro Takemura - Hands Unclean",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Panam Palmer - Nomad Cavalry"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 26,
+   "opponent_legends": [
+    "Judy Álvarez - Braindance Maestro",
+    "Saburo Arasaka - Stubborn Patriarch",
+    "Wakako Okada - Peace and Harmony"
+   ],
+   "opponent_main_size": 40,
+   "points": 2.0,
+   "matches": 3,
+   "win_points": 0.6667,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 27,
+   "opponent_legends": [
+    "Judy Álvarez - Braindance Maestro",
+    "Royce - Psycho on the Edge",
+    "Evelyn Parker - Beautiful Enigma"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 28,
+   "opponent_legends": [
+    "Rogue Amendiares - Preem Solo",
+    "Hanako Arasaka - Daughter of the Emperor",
+    "Muamar Reyes - El Capitán"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  },
+  {
+   "oi": 29,
+   "opponent_legends": [
+    "Alt Cunningham - Soulkiller Architect",
+    "Wakako Okada - Peace and Harmony",
+    "Dum Dum - Maelstrom Triggerman"
+   ],
+   "opponent_main_size": 40,
+   "points": 3.0,
+   "matches": 3,
+   "win_points": 1.0,
+   "games": {
+    "W": 0,
+    "L": 0,
+    "D": 0
+   }
+  }
+ ]
+}

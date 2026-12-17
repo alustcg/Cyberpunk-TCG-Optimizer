@@ -1,0 +1,34 @@
+{
+  "legends": [
+    "Goro Takemura: Hands Unclean",
+    "Jackie Welles: Mama's Favorite",
+    "Panam Palmer: Nomad Cavalry"
+  ],
+  "main": {
+    "(Don't Fear) The Reaper": 3,
+    "MaxTac Squadron": 3,
+    "Memory Relapse": 3,
+    "Overwatch: Panam's Gift": 3,
+    "Peace Offering": 3,
+    "Pepe Najarro: Working Doubles": 3,
+    "Riot Shield": 3,
+    "Sandevistan": 3,
+    "Wild in the Streets": 3,
+    "Corpo Security": 3,
+    "MaxTac AV": 3,
+    "Synapse Burnout": 3,
+    "Saul Bright: Stormrider": 3,
+    "Corporate Surveillance": 1
+  },
+  "sideboard": {
+    "Take Control": 1
+  },
+  "_provenance": {
+    "submission_no": 22,
+    "phase": "6.2",
+    "colours": [
+      "Green"
+    ],
+    "unresolved_names": []
+  }
+}

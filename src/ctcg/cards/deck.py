@@ -8,7 +8,8 @@ from .loader import CardDB
 from .models import Card, CardType, Colour
 
 MAIN_MIN, MAIN_MAX = 40, 50
-SIDEBOARD_SIZES = (0, 7)       # decklist: "0 or 7 Card Sideboard"
+SIDEBOARD_SIZES = tuple(range(0, 8))  # decklist: any size 0-7
+SIDEBOARD_MAX = 7
 MAX_COPIES = 3
 LEGEND_COUNT = 3
 
@@ -63,8 +64,8 @@ def validate_deck(deck: Deck, db: CardDB) -> list[DeckIssue]:
     if not MAIN_MIN <= main_total <= MAIN_MAX:
         issues.append(DeckIssue("MAIN_SIZE", f"main deck has {main_total} cards (must be {MAIN_MIN}-{MAIN_MAX})"))
     side_total = sum(deck.sideboard.values())
-    if side_total not in SIDEBOARD_SIZES:
-        issues.append(DeckIssue("SIDEBOARD_SIZE", f"sideboard has {side_total} cards (must be 0 or 7)"))
+    if not (0 <= side_total <= SIDEBOARD_MAX):
+        issues.append(DeckIssue("SIDEBOARD_SIZE", f"sideboard has {side_total} cards (must be 0-{SIDEBOARD_MAX})"))
 
     copies: Counter[str] = Counter()
     for zone, label in ((deck.main, "main"), (deck.sideboard, "sideboard")):
@@ -109,6 +110,6 @@ def sideboarding_problems(original: Deck, configured: Deck) -> list[str]:
         problems.append(f"main deck has {main} cards (at least {MAIN_MIN})")
     if main > MAIN_MAX:
         problems.append(f"main deck has {main} cards (at most {MAIN_MAX})")
-    if side > SIDEBOARD_SIZES[-1]:
-        problems.append(f"sideboard has {side} cards (at most {SIDEBOARD_SIZES[-1]})")
+    if side > SIDEBOARD_MAX:
+        problems.append(f"sideboard has {side} cards (at most {SIDEBOARD_MAX})")
     return problems

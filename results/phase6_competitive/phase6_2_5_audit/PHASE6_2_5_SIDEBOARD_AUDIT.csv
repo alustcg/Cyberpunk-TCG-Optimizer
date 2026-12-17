@@ -1,0 +1,25 @@
+deck_no,file,sideboard_state,sideboard_size,sideboard_legal,engine_sideboard_code,notes
+1,deck_01_Red-Yellow.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+2,deck_02_Green-Red.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+3,deck_03_Blue-Green.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+4,deck_04_Blue-Red.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+5,deck_05_Blue-Yellow.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+6,deck_06_Yellow.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+7,deck_07_Green-Yellow.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+8,deck_08_Blue.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+9,deck_09_Green-Red-Yellow.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+10,deck_10_Green.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+11,deck_11_Blue-Green-Red.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+12,deck_12_Blue-Green-Yellow.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+13,deck_13_Blue-Red-Yellow.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+14,deck_14_Green-Red.json,PROVIDED,3,NO,SIDEBOARD_SIZE,3-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+15,deck_15_Blue-Green-1.json,PROVIDED,5,NO,SIDEBOARD_SIZE,5-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+16,deck_16_Red.json,EXPLICITLY_EMPTY,0,YES,,Empty sideboard - legal (0 cards)
+17,deck_17_Yellow.json,PROVIDED,3,NO,SIDEBOARD_SIZE,3-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+18,deck_18_Blue-Yellow-1.json,PROVIDED,3,NO,SIDEBOARD_SIZE,3-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+19,deck_19_Blue-Green-2.json,PROVIDED,4,NO,,4-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+20,deck_20_Blue-Red-1.json,PROVIDED,3,NO,SIDEBOARD_SIZE,3-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+21,deck_21_Blue-Red-2.json,PROVIDED,3,NO,SIDEBOARD_SIZE,3-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+22,deck_22_Green.json,PROVIDED,1,NO,SIDEBOARD_SIZE,1-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+23,deck_23_Green-Yellow.json,PROVIDED,3,NO,SIDEBOARD_SIZE,3-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact
+24,deck_24_Blue-Yellow-2.json,PROVIDED,2,NO,SIDEBOARD_SIZE,2-card sideboard - legal per rules §3.4.4 (0-7); engine SIDEBOARD_SIZE is an artifact

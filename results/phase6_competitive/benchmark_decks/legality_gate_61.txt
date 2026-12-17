@@ -1,0 +1,26 @@
+PASS  deck_01_Red-Yellow.json                   main=40 side=0
+PASS  deck_02_Green-Red.json                    main=40 side=0
+FAIL  deck_03_Blue-Green.json                   main=40 side=0
+        issue: UNKNOWN_CARD: 'Jackie Welles - Pour One Out For Me' is not in the card database
+        issue: RAM_LIMIT: Maman Brigitte - Spirit of Death needs 4 Blue RAM; Legends provide 2
+        issue: RAM_LIMIT: MT0D12 Flathead needs 3 Blue RAM; Legends provide 2
+        issue: RAM_LIMIT: Pyramid Song needs 3 Blue RAM; Legends provide 2
+        issue: RAM_LIMIT: Les Élémens needs 4 Blue RAM; Legends provide 2
+PASS  deck_04_Blue-Red.json                     main=40 side=0
+FAIL  deck_05_Blue-Yellow.json                  main=40 side=0
+        issue: UNKNOWN_CARD: 'Jackie Welles - Pour One Out For Me' is not in the card database
+        issue: RAM_LIMIT: Evelyn Parker - Scheming Siren needs 3 Blue RAM; Legends provide 2
+        issue: RAM_LIMIT: MT0D12 Flathead needs 3 Blue RAM; Legends provide 2
+PASS  deck_06_Yellow.json                       main=40 side=0
+PASS  deck_07_Green-Yellow.json                 main=40 side=0
+FAIL  deck_08_Blue.json                         main=40 side=0
+        issue: UNKNOWN_CARD: 'Delamain: Rideshare AI' is not in the card database
+PASS  deck_09_Green-Red-Yellow.json             main=40 side=0
+PASS  deck_10_Green.json                        main=40 side=0
+PASS  deck_11_Blue-Green-Red.json               main=40 side=0
+FAIL  deck_12_Blue-Green-Yellow.json            main=40 side=0
+        issue: RAM_LIMIT: Zetatech Berserk needs 4 Green RAM; Legends provide 2
+PASS  deck_13_Blue-Red-Yellow.json              main=40 side=0
+
+card DB: 150 cards from C:\source\CyberpunkTCGOptimizer\data
+decks checked: 13

@@ -16,7 +16,7 @@ def legal_pool(db: CardDB, legend_names: list[str]):
 
 def random_deck(db: CardDB, rng: random.Random, main_size: int = 40, side: int = 0,
                 legends: list[str] | None = None) -> Deck:
-    """A random legal deck. `side` = sideboard size (0 or 7); `legends` fixes the three Legends."""
+    """A random legal deck. `side` = sideboard size (0-7); `legends` fixes the three Legends."""
     while True:
         if legends is None:
             chosen = [lg.full_name for lg in rng.sample(db.legends, 3)]

@@ -1,0 +1,409 @@
+{
+  "db_card_count": 150,
+  "submissions": 14,
+  "unique_decks": 13,
+  "duplicate_groups": {
+    "('Chrome Reverie', 2)x1|('Delamain Cab', 2)x1|('Delamain: Rideshare AI', 1)x1|(\"Dying Night - V's Pistol\", 2)x1|('Evelyn Parker - Beautiful Enigma', 1)x1|('Evelyn Parker - Scheming Siren', 1)x1|('Floor It', 1)x1|('Hacked Corpo', 1)x1|('Jacked-In Voodoo Boy', 2)x1|('Judy Álvarez - Braindance Maestro', 1)x1|('Judy Álvarez - Nothing to Doubt', 1)x1|('Les Élémens', 2)x1|('Lizzy Wizzy - Delicate Weapon', 2)x1|('Maman Brigitte - Spirit of Death', 1)x1|('Misty Olszewski - Mender of Broken Spirits', 1)x1|('Modded Kusanagi', 1)x1|('Modded Muramasa', 1)x1|('Mox Inciters', 2)x1|('NetWatch Netdriver', 1)x1|('Nocturne OP55 N1', 1)x1|('Placide - Voodoo Sentinel', 1)x1|('Psycho Squad', 1)x1|('Pyramid Song', 2)x1|('Reboot Optics', 1)x1|('Rita Wheeler - No Stupid Questions', 1)x1|('Rogue Amendiares - Queen of the Afterlife', 1)x1|('Tetratronic Rippler', 2)x1|('Three Mouths, One Desire', 2)x1|('Towerfall', 1)x1|('Trust No One', 1)x1|('Unlikely Bond', 1)x1|('V - Corporate Exile', 1)x1|('Westbrook Netrunner', 1)x1": [
+      8,
+      14
+    ]
+  },
+  "unknown_names": {
+    "3": [
+      {
+        "name": "Jackie Welles - Pour One Out For Me",
+        "qty": 1,
+        "category": "legend"
+      }
+    ],
+    "5": [
+      {
+        "name": "Jackie Welles - Pour One Out For Me",
+        "qty": 1,
+        "category": "legend"
+      }
+    ],
+    "8": [
+      {
+        "name": "Delamain: Rideshare AI",
+        "qty": 1,
+        "category": "unit"
+      }
+    ],
+    "14": [
+      {
+        "name": "Delamain: Rideshare AI",
+        "qty": 1,
+        "category": "unit"
+      }
+    ]
+  },
+  "totals_mismatch": {},
+  "overcap": {},
+  "decks": [
+    {
+      "submission_no": 1,
+      "user_title": "Gears",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "River Ward - Detective on the Hunt",
+        "Royce - Psycho on the Edge"
+      ],
+      "colours": [
+        "Red",
+        "Yellow"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 13,
+        "gears": 17,
+        "programs": 10,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 23
+    },
+    {
+      "submission_no": 2,
+      "user_title": "Arasaka-ish",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Saburo Arasaka - Stubborn Patriarch",
+        "Yorinobu Arasaka - Embracing Destruction",
+        "Goro Takemura - Hands Unclean"
+      ],
+      "colours": [
+        "Green",
+        "Red"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 18,
+        "gears": 9,
+        "programs": 13,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 18
+    },
+    {
+      "submission_no": 3,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "colours": [
+        "Blue",
+        "Green"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 17,
+        "gears": 0,
+        "programs": 23,
+        "main": 43
+      },
+      "hard_failures": [
+        "unresolved names"
+      ],
+      "duplicate_group": null,
+      "card_count": 18
+    },
+    {
+      "submission_no": 4,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Streetkid"
+      ],
+      "colours": [
+        "Blue",
+        "Red"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 20,
+        "gears": 2,
+        "programs": 18,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 19
+    },
+    {
+      "submission_no": 5,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Jackie Welles - Pour One Out For Me",
+        "Viktor Vektor - Sit Down and Relax",
+        "V - Corporate Exile"
+      ],
+      "colours": [
+        "Blue",
+        "Yellow"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 20,
+        "gears": 13,
+        "programs": 7,
+        "main": 43
+      },
+      "hard_failures": [
+        "unresolved names"
+      ],
+      "duplicate_group": null,
+      "card_count": 20
+    },
+    {
+      "submission_no": 6,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Muamar Reyes - El Capitán",
+        "River Ward - Detective on the Hunt",
+        "Rogue Amendiares - Preem Solo"
+      ],
+      "colours": [
+        "Yellow"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 17,
+        "gears": 11,
+        "programs": 12,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 18
+    },
+    {
+      "submission_no": 7,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt"
+      ],
+      "colours": [
+        "Green",
+        "Yellow"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 21,
+        "gears": 8,
+        "programs": 11,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 20
+    },
+    {
+      "submission_no": 8,
+      "user_title": "Evelyn / Judy / V",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "colours": [
+        "Blue"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 21,
+        "gears": 5,
+        "programs": 14,
+        "main": 43
+      },
+      "hard_failures": [
+        "unresolved names"
+      ],
+      "duplicate_group": [
+        8,
+        14
+      ],
+      "card_count": 33
+    },
+    {
+      "submission_no": 9,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt",
+        "Adam Smasher - Ender of Legends"
+      ],
+      "colours": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 16,
+        "gears": 13,
+        "programs": 11,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 19
+    },
+    {
+      "submission_no": 10,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Goro Takemura - Vengeful Bodyguard",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Padre - Man of the Cross"
+      ],
+      "colours": [
+        "Green"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 21,
+        "gears": 5,
+        "programs": 14,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 24
+    },
+    {
+      "submission_no": 11,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Padre - Man of the Cross",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "colours": [
+        "Blue",
+        "Green",
+        "Red"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 18,
+        "gears": 8,
+        "programs": 14,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 19
+    },
+    {
+      "submission_no": 12,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Goro Takemura - Vengeful Bodyguard",
+        "Muamar Reyes - El Capitán"
+      ],
+      "colours": [
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 16,
+        "gears": 12,
+        "programs": 12,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 17
+    },
+    {
+      "submission_no": 13,
+      "user_title": "Untitled",
+      "duplicate_of_submission": null,
+      "legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Muamar Reyes - El Capitán",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "colours": [
+        "Blue",
+        "Red",
+        "Yellow"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 15,
+        "gears": 11,
+        "programs": 14,
+        "main": 43
+      },
+      "hard_failures": [],
+      "duplicate_group": null,
+      "card_count": 18
+    },
+    {
+      "submission_no": 14,
+      "user_title": "Evelyn / Judy / V",
+      "duplicate_of_submission": 8,
+      "legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "colours": [
+        "Blue"
+      ],
+      "main_total": 43,
+      "header_totals": {
+        "legends": 3,
+        "units": 21,
+        "gears": 5,
+        "programs": 14,
+        "main": 43
+      },
+      "hard_failures": [
+        "unresolved names"
+      ],
+      "duplicate_group": [
+        8,
+        14
+      ],
+      "card_count": 33
+    }
+  ]
+}

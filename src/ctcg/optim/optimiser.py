@@ -36,13 +36,19 @@ def _db(data_dir: str) -> CardDB:
 
 
 def evaluate_task(task: tuple) -> dict:
-    """Candidate vs one opponent over `matches` matches (alternating who goes first). Runs in a worker."""
+    """Candidate vs one opponent over `matches` matches. Runs in a worker.
+
+    Game 1 starter is decided by ``seed + m`` inside ``play_match`` (deterministic per match).
+    Games 2–3 follow Tournament Rule 3.4.1: the loser of the previous game picks who starts
+    (via the ``TableSideboard``/``NoSideboard`` policy's ``pick_first`` method). No alternating
+    ``first=m % 2`` heuristic is used here.
+    """
     data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict = task
     db = _db(data_dir)
     pol = TableSideboard(MatchupTable.from_dict(table_dict))
     points, records = 0.0, []
     for m in range(matches):
-        r = play_match(db, cand, opp, fmt, agent, seed + m, pol, pol, first=m % 2)
+        r = play_match(db, cand, opp, fmt, agent, seed + m, pol, pol)
         points += r.points
         records += r.records
     return {"ci": ci, "oi": oi, "points": points, "matches": matches, "records": records}
@@ -68,6 +74,7 @@ class Config:
     resume: bool = False
     seed_decks: list = field(default_factory=list)        # decks to start from
     benchmark_decks: list = field(default_factory=list)   # decks that stay in every gauntlet
+    paired_report: bool = True                            # include the bounded paired sideboarding report in finish()
 
 
 class Optimiser:
@@ -212,9 +219,20 @@ class Optimiser:
             out["baseline_winrate"] = round(sum(bh) / len(bh), 4)
             out["baseline_ci95"] = round(wilson(out["baseline_winrate"], bn), 4)
             out["baseline_matches"] = bn
+        if self.cfg.paired_report:
+            out["sideboard_paired_report"] = self._paired_report()
         (self.out / "best_deck.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
         self._write_report(best, out)
         return out
+
+    def _paired_report(self) -> dict:
+        """Bounded, fixed pairing-set comparison: TableSideboard (GA condition) vs NoSideboard (baseline).
+
+        A **sampled evaluation** — NOT definitive tournament-wide evidence. Runs in-process, purely
+        additive (does not alter GA fitness or selection). See ``paired_report.run_paired_report``.
+        """
+        from .paired_report import run_paired_report
+        return run_paired_report(self.db)
 
     def _save_generation(self, gen: int, row: dict, best: Deck, prev_best: Deck | None) -> None:
         rec = {**row, "best_deck": deck_to_dict(best), "change_vs_previous_best": diff(prev_best, best) if prev_best else None,
@@ -313,12 +331,14 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--seed-decks", help="JSON file of starting decks (see ctcg.cards.deckio)")
     ap.add_argument("--benchmark-decks", help="JSON file of decks that stay in every gauntlet")
+    ap.add_argument("--no-paired-report", action="store_true", help="skip the bounded paired sideboarding report in finish()")
     a = ap.parse_args(argv)
     cfg = Config(data_dir=a.data, fmt=a.fmt, agent=a.agent, population=a.population, offspring=a.offspring,
                  generations=a.generations, gauntlet=a.gauntlet, matches=a.matches, holdout=a.holdout,
                  holdout_matches=a.holdout_matches, holdout_every=a.holdout_every, hof=a.hof, seed=a.seed, workers=a.workers, out=a.out, resume=a.resume,
                  seed_decks=load_decks(a.seed_decks)[0] if a.seed_decks else [],
-                 benchmark_decks=load_decks(a.benchmark_decks)[0] if a.benchmark_decks else [])
+                 benchmark_decks=load_decks(a.benchmark_decks)[0] if a.benchmark_decks else [],
+                 paired_report=not a.no_paired_report)
     res = Optimiser(cfg).run()
     print(f"\nChampion holdout win rate {res['holdout_winrate'] * 100:.1f}% ±{res['holdout_ci95'] * 100:.1f}  "
           f"-> {cfg.out}/best_deck.json, report.md")
