@@ -1,0 +1,41 @@
+{
+  "legends": [
+    "Jackie Welles: Pour One Out For Me",
+    "Rogue Amendiares: Preem Solo",
+    "V: Corporate Exile"
+  ],
+  "main": {
+    "Evelyn Parker: Scheming Siren": 3,
+    "Les Élémens": 3,
+    "MaxTac Suppression Team": 3,
+    "Nocturne OP55 N1": 3,
+    "Psycho Squad": 3,
+    "Secondhand Bombus": 3,
+    "Zetatech Faceplate": 3,
+    "Dexter DeShawn: One Last Chance": 2,
+    "Dying Night: V's Pistol": 2,
+    "Floor It": 2,
+    "Heywood Ripperdoc": 2,
+    "Pyramid Song": 2,
+    "Tetratronic Rippler": 2,
+    "Three Mouths, One Desire": 2,
+    "Towerfall": 2,
+    "Trust No One": 2,
+    "Chrome Reverie": 1
+  },
+  "sideboard": {
+    "Jackie Welles: Ride or Die Choom": 2,
+    "Rita Wheeler: No Stupid Questions": 2
+  },
+  "_provenance": {
+    "submission_no": 24,
+    "phase": "6.2",
+    "colours": [
+      "Blue",
+      "Yellow"
+    ],
+    "unresolved_names": [
+      "Jackie Welles: Pour One Out For Me"
+    ]
+  }
+}

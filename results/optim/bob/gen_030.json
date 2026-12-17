@@ -1,0 +1,735 @@
+{
+ "generation": 30,
+ "best": 0.75,
+ "mean": 0.6281,
+ "children": 16,
+ "children_beating_parent": 7,
+ "gauntlet": 8,
+ "matchup_games": 97139,
+ "seconds": 1.4,
+ "holdout": 0.5729,
+ "best_deck": {
+  "legends": [
+   "V - Corporate Exile",
+   "Yorinobu Arasaka - Embracing Destruction",
+   "Royce - Psycho on the Edge"
+  ],
+  "main": {
+   "Carnage at the Colosseum": 2,
+   "6th Street Recruits": 3,
+   "Satori - Sword of Saburo": 1,
+   "La Llorona - Ghost of the Past": 3,
+   "Valentino Guerrera": 3,
+   "Screw - Lovelorn Fool": 1,
+   "Meredith Stout - Stone Cold Corpo": 3,
+   "V - Roamer of the Badlands": 1,
+   "Shattered Memories": 2,
+   "Ruthless Lowlife": 2,
+   "Chrome Fang": 2,
+   "Deadman Transmitter": 1,
+   "Mantis Blades": 1,
+   "Minotaur": 2,
+   "Arasaka Emergency Radioport": 3,
+   "Kerry Eurodyne - The Last Rockerboy": 1,
+   "Appetite for Destruction": 2,
+   "Bonnie and Clyde": 2,
+   "Rita Wheeler - No Stupid Questions": 1,
+   "Nocturne OP55 N1": 1,
+   "Animals Wrecker": 1,
+   "Yorinobu Arasaka - Steel Dragon": 1,
+   "Octant": 1
+  },
+  "sideboard": {
+   "Japantown Jonin": 1,
+   "Westbrook Netrunner": 1,
+   "Chrome Fang": 1,
+   "Over the Edge": 1,
+   "Lizzy Wizzy - Delicate Weapon": 1,
+   "Octant": 1,
+   "Johnny Silverhand - Never Stop Fighting": 1
+  }
+ },
+ "change_vs_previous_best": {
+  "legends": [],
+  "main": {
+   "Animals Wrecker": 1,
+   "Chrome Fang": 1,
+   "Kerry Eurodyne - The Last Rockerboy": -1,
+   "Lizzy Wizzy - Delicate Weapon": -1,
+   "NetWatch Netdriver": -1,
+   "Octant": 1,
+   "Royce - Don't Call Me Simon": -1,
+   "V - Roamer of the Badlands": 1
+  },
+  "sideboard": {
+   "Chrome Fang": -1,
+   "Floor It": -1,
+   "Gunpoint Diplomacy": -1,
+   "Johnny Silverhand - Never Stop Fighting": 1,
+   "Lizzy Wizzy - Delicate Weapon": 1,
+   "Over the Edge": 1,
+   "Shattered Memories": -1,
+   "Westbrook Netrunner": 1
+  }
+ },
+ "population": [
+  {
+   "fitness": 0.75,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 1,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Animals Wrecker": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Octant": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Westbrook Netrunner": 1,
+    "Chrome Fang": 1,
+    "Over the Edge": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Octant": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1
+   }
+  },
+  {
+   "fitness": 0.7,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Animals Wrecker": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Jacked-In Voodoo Boy": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Westbrook Netrunner": 1,
+    "Over the Edge": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Octant": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1,
+    "Rita Wheeler - No Stupid Questions": 1
+   }
+  },
+  {
+   "fitness": 0.7,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 2,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Animals Wrecker": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Jacked-In Voodoo Boy": 1,
+    "Westbrook Netrunner": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Chrome Fang": 1,
+    "Over the Edge": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1,
+    "6th Street Recruits": 1,
+    "All is Lost": 1,
+    "Satori - Sword of Saburo": 1
+   }
+  },
+  {
+   "fitness": 0.65,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 2,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Animals Wrecker": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Jacked-In Voodoo Boy": 1,
+    "Westbrook Netrunner": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Chrome Fang": 1,
+    "Over the Edge": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1,
+    "6th Street Recruits": 1,
+    "All is Lost": 1
+   }
+  },
+  {
+   "fitness": 0.65,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Chrome Fang": 1,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Animals Wrecker": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Westbrook Netrunner": 1,
+    "Chrome Fang": 1,
+    "Octant": 1,
+    "Floor It": 2,
+    "Shattered Memories": 1
+   }
+  },
+  {
+   "fitness": 0.65,
+   "legends": [
+    "Goro Takemura - Hands Unclean",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 3,
+    "6th Street Recruits": 1,
+    "Octant": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Over the Edge": 2,
+    "Shattered Memories": 3,
+    "Ruthless Lowlife": 1,
+    "Japantown Jonin": 2,
+    "Industrial Assembly": 2,
+    "Mantis Blades": 2,
+    "Deadman Transmitter": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 2,
+    "Animals Wrecker": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1
+   },
+   "sideboard": {
+    "Mantis Blades": 1,
+    "Minotaur": 1,
+    "Appetite for Destruction": 1,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 2
+   }
+  },
+  {
+   "fitness": 0.65,
+   "legends": [
+    "Goro Takemura - Hands Unclean",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Industrial Assembly": 2,
+    "Pacifica Netrunner": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 3
+   },
+   "sideboard": {
+    "Synapse Burnout": 1,
+    "Kerry Eurodyne - The Last Rockerboy": 1,
+    "Over the Edge": 1,
+    "Chrome Fang": 1,
+    "Octant": 1,
+    "Carnage at the Colosseum": 1,
+    "Memory Relapse": 1
+   }
+  },
+  {
+   "fitness": 0.625,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Animals Wrecker": 1,
+    "Jacked-In Voodoo Boy": 1,
+    "Dying Night - V's Pistol": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Westbrook Netrunner": 1,
+    "Chrome Fang": 1,
+    "Over the Edge": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Octant": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1
+   }
+  },
+  {
+   "fitness": 0.625,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 2,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "NetWatch Netdriver": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Chrome Fang": 1,
+    "Octant": 1,
+    "Floor It": 1,
+    "Shattered Memories": 1,
+    "Gunpoint Diplomacy": 1,
+    "6th Street Recruits": 1
+   }
+  },
+  {
+   "fitness": 0.6,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "Nocturne OP55 N1": 1,
+    "6th Street Recruits": 2,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Chrome Fang": 1,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Animals Wrecker": 1,
+    "Rita Wheeler - No Stupid Questions": 2,
+    "Bonnie and Clyde": 2
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "6th Street Recruits": 1,
+    "Floor It": 1,
+    "Westbrook Netrunner": 1,
+    "Over the Edge": 1,
+    "Chrome Fang": 1,
+    "Octant": 1
+   }
+  },
+  {
+   "fitness": 0.575,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 3,
+    "Nocturne OP55 N1": 1,
+    "6th Street Recruits": 1,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 1,
+    "NetWatch Netdriver": 1,
+    "Chrome Fang": 1,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Animals Wrecker": 1,
+    "Bonnie and Clyde": 2,
+    "Modded Kusanagi": 2,
+    "Delamain Cab": 1
+   },
+   "sideboard": {
+    "Shattered Memories": 1,
+    "Mantis Blades": 1,
+    "Floor It": 1,
+    "Appetite for Destruction": 1,
+    "Chrome Fang": 2,
+    "Octant": 1
+   }
+  },
+  {
+   "fitness": 0.575,
+   "legends": [
+    "Goro Takemura - Hands Unclean",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 3,
+    "6th Street Recruits": 1,
+    "Octant": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Over the Edge": 2,
+    "Shattered Memories": 3,
+    "Ruthless Lowlife": 1,
+    "Japantown Jonin": 2,
+    "Industrial Assembly": 2,
+    "Mantis Blades": 2,
+    "Deadman Transmitter": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 2,
+    "Animals Wrecker": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1
+   },
+   "sideboard": {
+    "Mantis Blades": 1,
+    "Minotaur": 1,
+    "Appetite for Destruction": 1,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "All is Lost": 1
+   }
+  },
+  {
+   "fitness": 0.575,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 1,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Animals Wrecker": 1,
+    "Jacked-In Voodoo Boy": 1,
+    "Dying Night - V's Pistol": 1,
+    "Westbrook Netrunner": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Chrome Fang": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Octant": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1,
+    "Minotaur": 1,
+    "Tetratronic Rippler": 1
+   }
+  },
+  {
+   "fitness": 0.575,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 1,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Chrome Fang": 1,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "NetWatch Netdriver": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Chrome Fang": 2,
+    "Floor It": 1,
+    "Shattered Memories": 1,
+    "Gunpoint Diplomacy": 2
+   }
+  },
+  {
+   "fitness": 0.575,
+   "legends": [
+    "V - Corporate Exile",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 2,
+    "6th Street Recruits": 3,
+    "Satori - Sword of Saburo": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Screw - Lovelorn Fool": 2,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "Shattered Memories": 2,
+    "Ruthless Lowlife": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Chrome Fang": 1,
+    "Deadman Transmitter": 1,
+    "Mantis Blades": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 2,
+    "Appetite for Destruction": 2,
+    "Bonnie and Clyde": 2,
+    "Rita Wheeler - No Stupid Questions": 1,
+    "Nocturne OP55 N1": 1,
+    "Lizzy Wizzy - Delicate Weapon": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1
+   },
+   "sideboard": {
+    "Japantown Jonin": 1,
+    "Chrome Fang": 2,
+    "Octant": 1,
+    "Floor It": 1,
+    "Shattered Memories": 1,
+    "Gunpoint Diplomacy": 1
+   }
+  },
+  {
+   "fitness": 0.575,
+   "legends": [
+    "Goro Takemura - Hands Unclean",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Carnage at the Colosseum": 3,
+    "6th Street Recruits": 1,
+    "Octant": 1,
+    "La Llorona - Ghost of the Past": 3,
+    "Valentino Guerrera": 3,
+    "Meredith Stout - Stone Cold Corpo": 3,
+    "V - Roamer of the Badlands": 1,
+    "Over the Edge": 2,
+    "Shattered Memories": 3,
+    "Ruthless Lowlife": 1,
+    "Japantown Jonin": 2,
+    "Industrial Assembly": 2,
+    "Mantis Blades": 2,
+    "Deadman Transmitter": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 3,
+    "Kerry Eurodyne - The Last Rockerboy": 3,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 1,
+    "Animals Wrecker": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1
+   },
+   "sideboard": {
+    "Mantis Blades": 1,
+    "Minotaur": 1,
+    "Chrome Fang": 2,
+    "Deadman Transmitter": 1,
+    "All is Lost": 1,
+    "Synapse Burnout": 1
+   }
+  }
+ ]
+}

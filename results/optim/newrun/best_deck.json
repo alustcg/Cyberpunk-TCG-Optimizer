@@ -1,0 +1,53 @@
+{
+ "best_deck": {
+  "legends": [
+   "Hanako Arasaka - Daughter of the Emperor",
+   "Adam Smasher - Ender of Legends",
+   "Kerry Eurodyne - Axe, Attitude, Audience"
+  ],
+  "main": {
+   "We Gotta Live Together": 2,
+   "Take Control": 1,
+   "Over the Edge": 1,
+   "Detonate": 1,
+   "Emergency Atlus": 3,
+   "Meredith Stout - Stone Cold Corpo": 3,
+   "Memory Relapse": 2,
+   "Pepe Najarro - Working Doubles": 1,
+   "Cyberpsychosis": 2,
+   "Valentino Street Racer": 3,
+   "Sandayu Oda - Hanako's Guardian": 1,
+   "Valentino Guerrera": 2,
+   "Peace Offering": 3,
+   "Royce - Don't Call Me Simon": 1,
+   "Saul Bright - Stormrider": 1,
+   "Industrial Assembly": 2,
+   "Pacifica Netrunner": 1,
+   "Corpo Security": 2,
+   "Arasaka Emergency Radioport": 1,
+   "Tyger's Whisper": 1,
+   "Sketchy Ripper": 1,
+   "Field Operator": 1,
+   "Maelstrom Goons": 1,
+   "Heywood Ripperdoc": 1,
+   "Kiroshi Optics": 1,
+   "Mantis Blades": 1
+  },
+  "sideboard": {
+   "We Gotta Live Together": 1,
+   "Corporate Surveillance": 1,
+   "Royce - Don't Call Me Simon": 1,
+   "Over the Edge": 1,
+   "The Heist": 1,
+   "Wraith Marauders": 1,
+   "Pacifica Netrunner": 1
+  }
+ },
+ "holdout_winrate": 0.9531,
+ "holdout_ci95": 0.0309,
+ "holdout_matches": 192,
+ "generations": 40,
+ "baseline_winrate": 0.4525,
+ "baseline_ci95": 0.0176,
+ "baseline_matches": 3072
+}

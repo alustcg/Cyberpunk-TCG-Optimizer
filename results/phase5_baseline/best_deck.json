@@ -1,0 +1,51 @@
+{
+ "best_deck": {
+  "legends": [
+   "Kerry Eurodyne - Axe, Attitude, Audience",
+   "Dexter DeShawn - Off the Grid",
+   "Royce - Psycho on the Edge"
+  ],
+  "main": {
+   "Chrome Fang": 3,
+   "Deadman Transmitter": 1,
+   "Royce - Don't Call Me Simon": 1,
+   "Minotaur": 2,
+   "Arasaka Emergency Radioport": 1,
+   "Japantown Jonin": 1,
+   "Valentino Guerrera": 3,
+   "Jackie Welles - Ride or Die Choom": 1,
+   "Meredith Stout - Stone Cold Corpo": 2,
+   "Afterparty at Lizzie's": 1,
+   "Animals Wrecker": 1,
+   "Carnage at the Colosseum": 2,
+   "Gunpoint Diplomacy": 3,
+   "V - Roamer of the Badlands": 1,
+   "Satori - Sword of Saburo": 2,
+   "Octant": 2,
+   "Kerry Eurodyne - The Last Rockerboy": 1,
+   "La Llorona - Ghost of the Past": 3,
+   "Appetite for Destruction": 1,
+   "Yorinobu Arasaka - Steel Dragon": 1,
+   "Industrial Assembly": 2,
+   "Over the Edge": 1,
+   "6th Street Recruits": 3,
+   "Bonnie and Clyde": 2,
+   "El Sombrerón - La Venganza Lenta": 2
+  },
+  "sideboard": {
+   "Swordwise Huscle": 1,
+   "Johnny Silverhand - Never Stop Fighting": 2,
+   "Deadman Transmitter": 1,
+   "All is Lost": 1,
+   "Yorinobu Arasaka - Steel Dragon": 1,
+   "Meredith Stout - Stone Cold Corpo": 1
+  }
+ },
+ "holdout_winrate": 0.8438,
+ "holdout_ci95": 0.0724,
+ "holdout_matches": 96,
+ "generations": 30,
+ "baseline_winrate": 0.4306,
+ "baseline_ci95": 0.0403,
+ "baseline_matches": 576
+}

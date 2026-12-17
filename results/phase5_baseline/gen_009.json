@@ -1,0 +1,536 @@
+{
+ "generation": 9,
+ "best": 0.8333,
+ "mean": 0.6778,
+ "children": 12,
+ "children_beating_parent": 4,
+ "gauntlet": 10,
+ "matchup_games": 15537,
+ "seconds": 134.4,
+ "best_deck": {
+  "legends": [
+   "Johnny Silverhand - Rocking Renegade",
+   "Yorinobu Arasaka - Embracing Destruction",
+   "Royce - Psycho on the Edge"
+  ],
+  "main": {
+   "Mantis Blades": 1,
+   "Chrome Fang": 3,
+   "Deadman Transmitter": 2,
+   "Royce - Don't Call Me Simon": 1,
+   "Minotaur": 2,
+   "Arasaka Emergency Radioport": 2,
+   "Meredith Stout - Stone Cold Corpo": 1,
+   "Valentino Guerrera": 2,
+   "Carnage at the Colosseum": 3,
+   "Gunpoint Diplomacy": 3,
+   "V - Roamer of the Badlands": 2,
+   "Octant": 2,
+   "La Llorona - Ghost of the Past": 3,
+   "Appetite for Destruction": 1,
+   "All is Lost": 1,
+   "Yorinobu Arasaka - Steel Dragon": 1,
+   "Industrial Assembly": 1,
+   "Over the Edge": 1,
+   "6th Street Recruits": 3,
+   "Bonnie and Clyde": 2,
+   "El Sombrerón - La Venganza Lenta": 2,
+   "Animals Wrecker": 1
+  },
+  "sideboard": {
+   "Johnny Silverhand - Never Stop Fighting": 2,
+   "Industrial Assembly": 1,
+   "Shattered Memories": 1,
+   "Japantown Jonin": 2,
+   "V - Roamer of the Badlands": 1
+  }
+ },
+ "change_vs_previous_best": {
+  "legends": [
+   "Yorinobu Arasaka - Embracing Destruction"
+  ],
+  "main": {
+   "All is Lost": 1,
+   "Animals Wrecker": 1,
+   "Arasaka Emergency Radioport": 1,
+   "El Sombrerón - La Venganza Lenta": -1,
+   "Japantown Jonin": -1,
+   "Over the Edge": -1
+  },
+  "sideboard": {
+   "Bonnie and Clyde": -1,
+   "Industrial Assembly": 1,
+   "V - Roamer of the Badlands": 1,
+   "Yorinobu Arasaka - Steel Dragon": -1
+  }
+ },
+ "population": [
+  {
+   "fitness": 0.8333,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Mantis Blades": 1,
+    "Chrome Fang": 3,
+    "Deadman Transmitter": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 2,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Valentino Guerrera": 2,
+    "Carnage at the Colosseum": 3,
+    "Gunpoint Diplomacy": 3,
+    "V - Roamer of the Badlands": 2,
+    "Octant": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Appetite for Destruction": 1,
+    "All is Lost": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Industrial Assembly": 1,
+    "Over the Edge": 1,
+    "6th Street Recruits": 3,
+    "Bonnie and Clyde": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Animals Wrecker": 1
+   },
+   "sideboard": {
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Industrial Assembly": 1,
+    "Shattered Memories": 1,
+    "Japantown Jonin": 2,
+    "V - Roamer of the Badlands": 1
+   }
+  },
+  {
+   "fitness": 0.8333,
+   "legends": [
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Dexter DeShawn - Off the Grid",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Minotaur": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 3,
+    "6th Street Recruits": 3,
+    "Meredith Stout - Stone Cold Corpo": 2,
+    "Gunpoint Diplomacy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Japantown Jonin": 2,
+    "Valentino Guerrera": 3,
+    "Satori - Sword of Saburo": 1
+   },
+   "sideboard": {
+    "Satori - Sword of Saburo": 1,
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Japantown Jonin": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Gunpoint Diplomacy": 1,
+    "Royce - Don't Call Me Simon": 1
+   }
+  },
+  {
+   "fitness": 0.7,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Chrome Fang": 3,
+    "Deadman Transmitter": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Valentino Guerrera": 3,
+    "Animals Wrecker": 1,
+    "Carnage at the Colosseum": 3,
+    "Gunpoint Diplomacy": 2,
+    "V - Roamer of the Badlands": 2,
+    "Satori - Sword of Saburo": 1,
+    "Octant": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Appetite for Destruction": 1,
+    "All is Lost": 1,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Industrial Assembly": 1,
+    "Over the Edge": 1,
+    "6th Street Recruits": 3,
+    "Bonnie and Clyde": 2,
+    "El Sombrerón - La Venganza Lenta": 2
+   },
+   "sideboard": {
+    "Johnny Silverhand - Never Stop Fighting": 3,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Royce - Don't Call Me Simon": 1,
+    "Japantown Jonin": 1,
+    "Kerry Eurodyne - The Last Rockerboy": 1
+   }
+  },
+  {
+   "fitness": 0.6667,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Dexter DeShawn - Off the Grid",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Over the Edge": 2,
+    "Minotaur": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 3,
+    "6th Street Recruits": 3,
+    "Ruthless Lowlife": 1,
+    "Meredith Stout - Stone Cold Corpo": 2,
+    "Gunpoint Diplomacy": 3,
+    "Appetite for Destruction": 1,
+    "Mantis Blades": 2,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Japantown Jonin": 1,
+    "Valentino Guerrera": 3
+   },
+   "sideboard": {
+    "Satori - Sword of Saburo": 1,
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Bonnie and Clyde": 1,
+    "Japantown Jonin": 2,
+    "Yorinobu Arasaka - Steel Dragon": 1
+   }
+  },
+  {
+   "fitness": 0.6667,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Alt Cunningham - Soulkiller Architect",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Over the Edge": 2,
+    "Minotaur": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 3,
+    "6th Street Recruits": 3,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Gunpoint Diplomacy": 3,
+    "Mantis Blades": 1,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Valentino Guerrera": 2,
+    "All is Lost": 1,
+    "Swordwise Huscle": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1
+   },
+   "sideboard": {
+    "Shattered Memories": 1,
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Bonnie and Clyde": 1,
+    "Japantown Jonin": 2,
+    "Industrial Assembly": 1
+   }
+  },
+  {
+   "fitness": 0.6333,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Dexter DeShawn - Off the Grid",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Mantis Blades": 1,
+    "Chrome Fang": 3,
+    "Deadman Transmitter": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Japantown Jonin": 1,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Valentino Guerrera": 2,
+    "Carnage at the Colosseum": 3,
+    "Gunpoint Diplomacy": 3,
+    "V - Roamer of the Badlands": 2,
+    "Octant": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Appetite for Destruction": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Industrial Assembly": 1,
+    "Over the Edge": 2,
+    "6th Street Recruits": 3,
+    "Bonnie and Clyde": 2,
+    "El Sombrerón - La Venganza Lenta": 3
+   },
+   "sideboard": {
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Shattered Memories": 1,
+    "Bonnie and Clyde": 1,
+    "Japantown Jonin": 2
+   }
+  },
+  {
+   "fitness": 0.6333,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Mantis Blades": 1,
+    "Chrome Fang": 3,
+    "Deadman Transmitter": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "Minotaur": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Valentino Guerrera": 2,
+    "Carnage at the Colosseum": 3,
+    "Gunpoint Diplomacy": 3,
+    "V - Roamer of the Badlands": 2,
+    "Octant": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Appetite for Destruction": 1,
+    "All is Lost": 1,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Industrial Assembly": 1,
+    "Over the Edge": 1,
+    "6th Street Recruits": 3,
+    "Bonnie and Clyde": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Animals Wrecker": 1
+   },
+   "sideboard": {
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Industrial Assembly": 1,
+    "Shattered Memories": 1,
+    "Bonnie and Clyde": 1,
+    "Japantown Jonin": 2
+   }
+  },
+  {
+   "fitness": 0.6333,
+   "legends": [
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Dexter DeShawn - Off the Grid",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Over the Edge": 1,
+    "Minotaur": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 3,
+    "6th Street Recruits": 3,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Gunpoint Diplomacy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Japantown Jonin": 2,
+    "Valentino Guerrera": 3,
+    "Satori - Sword of Saburo": 1
+   },
+   "sideboard": {
+    "Satori - Sword of Saburo": 1,
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Japantown Jonin": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Gunpoint Diplomacy": 1,
+    "Royce - Don't Call Me Simon": 1
+   }
+  },
+  {
+   "fitness": 0.6333,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Alt Cunningham - Soulkiller Architect",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Over the Edge": 2,
+    "Minotaur": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 3,
+    "6th Street Recruits": 3,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Gunpoint Diplomacy": 3,
+    "Appetite for Destruction": 1,
+    "Mantis Blades": 1,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Valentino Guerrera": 2,
+    "All is Lost": 1,
+    "Swordwise Huscle": 1
+   },
+   "sideboard": {
+    "Shattered Memories": 1,
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Bonnie and Clyde": 1,
+    "Japantown Jonin": 2,
+    "Industrial Assembly": 1
+   }
+  },
+  {
+   "fitness": 0.6333,
+   "legends": [
+    "Johnny Silverhand - Rocking Renegade",
+    "Dexter DeShawn - Off the Grid",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Over the Edge": 1,
+    "Minotaur": 3,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 3,
+    "6th Street Recruits": 3,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Gunpoint Diplomacy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Japantown Jonin": 2,
+    "Valentino Guerrera": 3,
+    "Satori - Sword of Saburo": 1
+   },
+   "sideboard": {
+    "Satori - Sword of Saburo": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1,
+    "Japantown Jonin": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Gunpoint Diplomacy": 1,
+    "Royce - Don't Call Me Simon": 1,
+    "All is Lost": 1
+   }
+  },
+  {
+   "fitness": 0.6333,
+   "legends": [
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Dexter DeShawn - Off the Grid",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Over the Edge": 1,
+    "Minotaur": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Yorinobu Arasaka - Steel Dragon": 3,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 2,
+    "6th Street Recruits": 3,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Gunpoint Diplomacy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Japantown Jonin": 2,
+    "Valentino Guerrera": 3,
+    "Satori - Sword of Saburo": 1
+   },
+   "sideboard": {
+    "Satori - Sword of Saburo": 1,
+    "Johnny Silverhand - Never Stop Fighting": 2,
+    "Japantown Jonin": 1,
+    "Gunpoint Diplomacy": 1,
+    "Royce - Don't Call Me Simon": 1,
+    "Chrome Fang": 1
+   }
+  },
+  {
+   "fitness": 0.6333,
+   "legends": [
+    "Kerry Eurodyne - Axe, Attitude, Audience",
+    "Dexter DeShawn - Off the Grid",
+    "Royce - Psycho on the Edge"
+   ],
+   "main": {
+    "Industrial Assembly": 1,
+    "Over the Edge": 1,
+    "Minotaur": 2,
+    "La Llorona - Ghost of the Past": 3,
+    "Octant": 2,
+    "El Sombrerón - La Venganza Lenta": 2,
+    "Yorinobu Arasaka - Steel Dragon": 2,
+    "Deadman Transmitter": 2,
+    "Arasaka Emergency Radioport": 1,
+    "Carnage at the Colosseum": 3,
+    "Chrome Fang": 3,
+    "6th Street Recruits": 3,
+    "Meredith Stout - Stone Cold Corpo": 1,
+    "Gunpoint Diplomacy": 2,
+    "Appetite for Destruction": 1,
+    "Bonnie and Clyde": 2,
+    "Royce - Don't Call Me Simon": 1,
+    "V - Roamer of the Badlands": 2,
+    "Japantown Jonin": 2,
+    "Valentino Guerrera": 3,
+    "Satori - Sword of Saburo": 1
+   },
+   "sideboard": {
+    "Satori - Sword of Saburo": 1,
+    "Johnny Silverhand - Never Stop Fighting": 1,
+    "Japantown Jonin": 1,
+    "Yorinobu Arasaka - Steel Dragon": 1,
+    "Gunpoint Diplomacy": 1,
+    "Royce - Don't Call Me Simon": 1,
+    "Screw - Lovelorn Fool": 1
+   }
+  }
+ ]
+}

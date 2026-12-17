@@ -1,0 +1,52 @@
+card_name,card_type,image_id,image_file,eddie_symbol,sell_tag,cost_eddies,ram_value,power,ram_colour,current_traits,current_keywords,current_rules_text
+(Don't Fear) The Reaper,Program,image_436,../../raw/card_images/image_436.png,TRUE,TRUE,7,3,,Green,Samurai,,"Spend all rival Units. Then, defeat a spent Unit."
+Afterparty at Lizzie's,Program,image_560,../../raw/card_images/image_560.png,TRUE,TRUE,1,1,,Yellow,Braindance; Mox,,"Adjust a Gig by up to 1. If you control 2 or more Gigs with different values, draw 1."
+All is Lost,Program,image_120,../../raw/card_images/image_120.png,TRUE,TRUE,1,2,,Red,Zetatech,,Trash 3. Add a Unit from among them to your hand.
+Appetite for Destruction,Program,image_126,../../raw/card_images/image_126.png,TRUE,TRUE,3,4,,Red,Ganger,,"The next time a friendly Unit wins a fight by 3+ power this turn, it also steals a Gig."
+Bonnie and Clyde,Program,image_146,../../raw/card_images/image_146.png,TRUE,TRUE,3,3,,Red,Braindance,,Defeat a rival Unit with power 4 or less. You may defeat 2 instead if a Rival controls at least 2 Gigs more than you.
+Bootleg Black Sapphire Show,Program,image_570,../../raw/card_images/image_570.png,TRUE,TRUE,5,4,,Yellow,Braindance,,"Sell the top card of your deck.
+
+If you control a Gig with an even value and a Gig with an odd value, draw 2."
+Carnage at the Colosseum,Program,image_154,../../raw/card_images/image_154.png,TRUE,TRUE,6,3,,Red,Braindance; Extreme,,"Play this Program for -1 Eddies for each friendly Gig with 8+ value, to a minimum of 1 eddies.
+
+Defeat a rival Unit with less power than a friendly Unit."
+Chrome Reverie,Program,image_276,../../raw/card_images/image_276.png,TRUE,TRUE,3,1,,Blue,Braindance,,"A rival Unit can't attack until your next turn. If you control a min Gig, you may Call a Legend for free. (You can only Call a Legend once per turn.)"
+Corporate Surveillance,Program,image_410,../../raw/card_images/image_410.png,TRUE,TRUE,2,1,,Green,Corpo,,Spend a rival Unit with cost 4 or less.
+Cyberpsychosis,Program,image_566,../../raw/card_images/image_566.png,TRUE,TRUE,3,2,,Yellow,Quickhack,Quick,"QUICK Give an equipped Unit +3 power this turn for each of its equipped Gears. If that Unit steals or fights, defeat it at the end of this turn."
+Detonate,Program,image_122,../../raw/card_images/image_122.png,TRUE,TRUE,1,2,,Red,Quickhack,Quick,Defeat a rival Gear with power 2 or less.
+Floor It,Program,image_254,../../raw/card_images/image_254.png,TRUE,TRUE,1,1,,Blue,Merc; Quickhack,Quick,Give a rival Unit -1 power this turn. Draw 1.
+Fool on the Hill,Program,image_412,../../raw/card_images/image_412.png,TRUE,TRUE,2,3,,Green,Merc,,"Reveal the top 2 cards of your deck. A Rival chooses whether you add them to your hand or trash them. If you trash them, draw 2."
+Gunpoint Diplomacy,Program,image_150,../../raw/card_images/image_150.png,TRUE,TRUE,4,3,,Red,Ganger; Plan,,"Give a friendly Unit these effects. If you have less ★ (Street Cred) than a Rival, they instead choose one effect for you.
+- The next time this Unit attacks this turn, it may attack ready Units.
+- Give this Unit +3 power this turn."
+Industrial Assembly,Program,image_124,../../raw/card_images/image_124.png,TRUE,TRUE,1,1,,Red,Arasaka; Braindance,,"Increase a Gig by up to 4. If you control a Gig with 8+ value, draw 1."
+Les Élémens,Program,image_284,../../raw/card_images/image_284.png,TRUE,TRUE,5,4,,Blue,Corpo,,"Bottom-deck a Rival's lowest-power Unit. (If there are multiple, choose 1.)"
+Live with the Aftermath,Program,image_568,../../raw/card_images/image_568.png,TRUE,TRUE,3,3,,Yellow,Plan,,Each player defeats one of their Units.
+Memory Relapse,Program,image_416,../../raw/card_images/image_416.png,TRUE,TRUE,4,2,,Green,Braindance,,"Spend a rival Unit. It can't ready until your next turn. If your ★ (Street Cred) is an even number, draw 1."
+Nocturne OP55 N1,Program,image_278,../../raw/card_images/image_278.png,TRUE,TRUE,3,2,,Blue,Arasaka; Plan,GO SOLO,"If your fixer area is empty, play this Program for 1 Eddies. Choose one effect.
+- Draw 2.
+- A Unit can't attack until your next turn.
+- A friendly Legend may use GO SOLO for -2 Eddies this turn, to a minimum of 1 Eddies."
+Over the Edge,Program,image_148,../../raw/card_images/image_148.png,TRUE,TRUE,3,2,,Red,Merc,,Defeat a Unit with power equal to or less than the value of a friendly D20.
+Peace Offering,Program,image_406,../../raw/card_images/image_406.png,TRUE,TRUE,1,1,,Green,Braindance,,"You may set a Gig's value to the value of another Gig. Then, if you control a value-pair, draw 1."
+Pyramid Song,Program,image_280,../../raw/card_images/image_280.png,TRUE,TRUE,3,3,,Blue,Braindance,,"Choose one effect. If a friendly d4 is a min Gig, choose both instead.
+- Give a rival Unit -4 power this turn.
+- Bottom-deck a rival Unit with power 0."
+Reboot Optics,Program,image_258,../../raw/card_images/image_258.png,TRUE,TRUE,2,2,,Blue,Quickhack,Quick,"QUICK The next time a rival Unit fights this turn, it doesn't defeat the opposing friendly Unit."
+Safety Override,Program,image_562,../../raw/card_images/image_562.png,TRUE,TRUE,2,3,,Yellow,Quickhack,Quick,"QUICK The next time a friendly Unit loses a fight this turn, defeat the opposing rival Unit."
+Shattered Memories,Program,image_152,../../raw/card_images/image_152.png,TRUE,TRUE,4,2,,Red,Braindance,,"Each player discards their hand and may draw 5.
+
+If the total number of discarded cards equals the value of a friendly Gig, draw 2."
+Synapse Burnout,Program,image_408,../../raw/card_images/image_408.png,TRUE,TRUE,1,1,,Green,Quickhack,Quick,QUICK A friendly Unit has +1 power for each friendly face-up Legend while fighting rival Units this turn.
+Take Control,Program,image_414,../../raw/card_images/image_414.png,TRUE,TRUE,2,2,,Green,Quickhack,Quick,"QUICK A rival Unit steals 1 fewer Gig this turn, if that Unit is an AI, DRONE, or VEHICLE, draw 1."
+The Heist,Program,image_564,../../raw/card_images/image_564.png,TRUE,TRUE,2,2,,Yellow,Merc,,"Trash 4. Add a Gear from among them to your hand. If that Gear's cost equals the value of a friendly Gig, you may play it for free instead."
+"Three Mouths, One Desire",Program,image_274,../../raw/card_images/image_274.png,TRUE,TRUE,2,3,,Blue,Braindance; Doll,,Search the top 3 cards of your deck. Add 1 to your hand. You may add 1 more for each friendly min Gig. Bottom-deck the rest.
+Towerfall,Program,image_286,../../raw/card_images/image_286.png,TRUE,TRUE,6,4,,Blue,Braindance,,"Choose one effect. If you have less ★ (Street Cred) than a Rival, choose both instead.
+- Give all rival Units -5 power this turn.
+- Bottom-deck all rival Units with power 0."
+Trust No One,Program,image_256,../../raw/card_images/image_256.png,TRUE,TRUE,1,1,,Blue,Braindance,,"Decrease a Gig by up to 3. Then, if you control a min Gig, draw 1."
+Unlikely Bond,Program,image_282,../../raw/card_images/image_282.png,TRUE,TRUE,4,2,,Blue,Maelstrom; Mox,,"Bottom-deck a ready friendly Unit. If you do, bottom-deck a spent rival Unit."
+We Gotta Live Together,Program,image_418,../../raw/card_images/image_418.png,TRUE,TRUE,5,2,,Green,Aldecaldo; Nomad,,"If a Rival controls at least 2 more Gigs than you, play this Program for 3 Eddies.
+
+Play up to 2 Units with cost 3 or less from your trash for free."
+Wild in the Streets,Program,image_420,../../raw/card_images/image_420.png,TRUE,TRUE,5,4,,Green,Ganger,,Defeat a spent Unit.

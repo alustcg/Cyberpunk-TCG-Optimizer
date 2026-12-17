@@ -1,0 +1,64 @@
+[
+ {
+  "label": "phase5-champion",
+  "file": "results/phase5_baseline/champion_deck.json",
+  "provenance": "This project's Phase 5 GA champion (not a benchmark — the deck under test)",
+  "exists": true,
+  "legal": true,
+  "main_total": 43,
+  "side_total": 7,
+  "legends": [
+   "Kerry Eurodyne - Axe, Attitude, Audience",
+   "Dexter DeShawn - Off the Grid",
+   "Royce - Psycho on the Edge"
+  ],
+  "issues": []
+ },
+ {
+  "label": "data/opt-champion",
+  "file": "data/decks/opt-champion.json",
+  "provenance": "GA-generated (data/decks)",
+  "exists": true,
+  "legal": false,
+  "main_total": 41,
+  "side_total": 7,
+  "legends": [
+   "V - Streetkid",
+   "Wakako Okada - Peace and Harmony",
+   "Kerry Eurodyne - Axe, Attitude, Audience"
+  ],
+  "issues": [
+   "RAM_LIMIT: The Relic - Experimental Biochip needs 4 Yellow RAM; Legends provide 2"
+  ]
+ },
+ {
+  "label": "data/newrun-champion",
+  "file": "data/decks/newrun-champion.json",
+  "provenance": "GA-generated (data/decks)",
+  "exists": true,
+  "legal": true,
+  "main_total": 40,
+  "side_total": 7,
+  "legends": [
+   "Hanako Arasaka - Daughter of the Emperor",
+   "Adam Smasher - Ender of Legends",
+   "Kerry Eurodyne - Axe, Attitude, Audience"
+  ],
+  "issues": []
+ },
+ {
+  "label": "data/bob3-champion",
+  "file": "data/decks/bob3-champion.json",
+  "provenance": "GA-generated (data/decks)",
+  "exists": true,
+  "legal": true,
+  "main_total": 40,
+  "side_total": 7,
+  "legends": [
+   "V - Streetkid",
+   "Dexter DeShawn - Off the Grid",
+   "Kerry Eurodyne - Axe, Attitude, Audience"
+  ],
+  "issues": []
+ }
+]

@@ -1,0 +1,2972 @@
+{
+  "generated_by": "p625_final_verify.py",
+  "db_size": 150,
+  "decks": [
+    {
+      "deck_id": 1,
+      "filename": "deck_01_Red-Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_01_Red-Yellow.json",
+      "raw_sha256": "e5b913f33e292a6aa10f064866b0ea587c6500f056112c7d56993ba73a1c7283",
+      "legends_raw": [
+        "Dum Dum - Maelstrom Triggerman",
+        "River Ward - Detective on the Hunt",
+        "Royce - Psycho on the Edge"
+      ],
+      "main": {
+        "Secondhand Bombus": 3,
+        "Sketchy Ripper": 2,
+        "Augmented Negotiators": 2,
+        "Maelstrom Goons": 2,
+        "Swordwise Huscle": 2,
+        "Viktor Vektor - Drop Your Illusions": 1,
+        "Alt Cunningham - Mother of Daemons": 1,
+        "Kiroshi Optics": 2,
+        "Mandibular Upgrade": 2,
+        "Mantis Blades": 3,
+        "Adrenaline Converter": 1,
+        "Satori - Sword of Saburo": 3,
+        "Zetatech Faceplate": 3,
+        "Gorilla Arms": 2,
+        "The Relic - Experimental Biochip": 1,
+        "Afterparty at Lizzie's": 2,
+        "Safety Override": 2,
+        "The Heist": 2,
+        "Cyberpsychosis": 2,
+        "Bootleg Black Sapphire Show": 2
+      },
+      "main_total": 40,
+      "main_distinct": 20,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 2,
+      "filename": "deck_02_Green-Red.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_02_Green-Red.json",
+      "raw_sha256": "8e5e725b75387fbca3baa48acfeabbe53bd8e8d8c3b85fd16d853c5c9ed38ad6",
+      "legends_raw": [
+        "Saburo Arasaka - Stubborn Patriarch",
+        "Yorinobu Arasaka - Embracing Destruction",
+        "Goro Takemura - Hands Unclean"
+      ],
+      "main": {
+        "Field Operator": 3,
+        "La Llorona - Ghost of the Past": 2,
+        "Swordwise Huscle": 3,
+        "Goro Takemura - Losing His Way": 3,
+        "MaxTac AV": 2,
+        "Minotaur": 2,
+        "Sandayu Oda - Hanako's Guardian": 3,
+        "Arasaka Emergency Radioport": 3,
+        "Satori - Sword of Saburo": 3,
+        "Sandevistan": 3,
+        "Detonate": 3,
+        "Industrial Assembly": 3,
+        "Peace Offering": 3,
+        "Corporate Surveillance": 2,
+        "Wild in the Streets": 2
+      },
+      "main_total": 40,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 3,
+      "filename": "deck_03_Blue-Green.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_03_Blue-Green.json",
+      "raw_sha256": "af0286f50cc6c9af3c0c63d1994cba259b61c85f63060031347d3b45f656d96c",
+      "legends_raw": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "main": {
+        "Jacked-In Voodoo Boy": 3,
+        "Pepe Najarro - Working Doubles": 3,
+        "Lizzy Wizzy - Delicate Weapon": 3,
+        "Maman Brigitte - Spirit of Death": 2,
+        "MT0D12 Flathead": 3,
+        "Modded Kusanagi": 1,
+        "Placide - Voodoo Sentinel": 2,
+        "Floor It": 3,
+        "Synapse Burnout": 3,
+        "Trust No One": 3,
+        "Take Control": 3,
+        "Chrome Reverie": 3,
+        "Nocturne OP55 N1": 2,
+        "Pyramid Song": 3,
+        "Les Élémens": 3
+      },
+      "main_total": 40,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 4,
+      "filename": "deck_04_Blue-Red.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_04_Blue-Red.json",
+      "raw_sha256": "c6ec6bb7b8f5b56e242c3df7d7569c79c37a14382ec6907cf28b994b1f3a7188",
+      "legends_raw": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Streetkid"
+      ],
+      "main": {
+        "Evelyn Parker - Scheming Siren": 2,
+        "Jacked-In Voodoo Boy": 3,
+        "Hacked Corpo": 3,
+        "Meredith Stout - Stone Cold Corpo": 3,
+        "Rita Wheeler - No Stupid Questions": 2,
+        "Lizzy Wizzy - Delicate Weapon": 2,
+        "Maman Brigitte - Spirit of Death": 2,
+        "Screw - Lovelorn Fool": 2,
+        "Placide - Voodoo Sentinel": 1,
+        "Dying Night - V's Pistol": 2,
+        "Industrial Assembly": 3,
+        "Trust No One": 3,
+        "Three Mouths, One Desire": 3,
+        "Chrome Reverie": 3,
+        "Pyramid Song": 3,
+        "Shattered Memories": 3
+      },
+      "main_total": 40,
+      "main_distinct": 16,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 5,
+      "filename": "deck_05_Blue-Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_05_Blue-Yellow.json",
+      "raw_sha256": "80e6bba7da8ebdb214a6dcc3f6f60b26c6747c91d546915b1a8e5fdae55e1d9f",
+      "legends_raw": [
+        "Jackie Welles - Pour One Out For Me",
+        "Viktor Vektor - Sit Down and Relax",
+        "V - Corporate Exile"
+      ],
+      "main": {
+        "Evelyn Parker - Scheming Siren": 3,
+        "Secondhand Bombus": 2,
+        "Dexter DeShawn - One Last Chance": 2,
+        "Delamain Cab": 3,
+        "Offduty Malfini": 2,
+        "Psycho Squad": 2,
+        "T-Bug - Amateur Philosopher": 2,
+        "MT0D12 Flathead": 2,
+        "Heywood Ripperdoc": 2,
+        "Kiroshi Optics": 3,
+        "Mandibular Upgrade": 3,
+        "Tetratronic Rippler": 2,
+        "Dying Night - V's Pistol": 2,
+        "Zetatech Faceplate": 3,
+        "Afterparty at Lizzie's": 2,
+        "Floor It": 3,
+        "Reboot Optics": 2
+      },
+      "main_total": 40,
+      "main_distinct": 17,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 6,
+      "filename": "deck_06_Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_06_Yellow.json",
+      "raw_sha256": "2fc971818adb47f6572a357b7545bfa1e97dac6e0e23c50311e50e1001d537af",
+      "legends_raw": [
+        "Muamar Reyes - El Capitán",
+        "River Ward - Detective on the Hunt",
+        "Rogue Amendiares - Preem Solo"
+      ],
+      "main": {
+        "Secondhand Bombus": 3,
+        "Augmented Negotiators": 3,
+        "Dexter DeShawn - One Last Chance": 2,
+        "Hanako Arasaka - In a Gilded Cage": 2,
+        "Jackie Welles - Ride or Die Choom": 2,
+        "Trauma Team Operatives": 3,
+        "Adam Smasher - Metal Over Meat": 2,
+        "Mandibular Upgrade": 3,
+        "Adrenaline Converter": 3,
+        "Zetatech Faceplate": 3,
+        "Gorilla Arms": 2,
+        "Safety Override": 3,
+        "The Heist": 3,
+        "Live with the Aftermath": 3,
+        "Bootleg Black Sapphire Show": 3
+      },
+      "main_total": 40,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 7,
+      "filename": "deck_07_Green-Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_07_Green-Yellow.json",
+      "raw_sha256": "8fc67a49d0365ce2bfe21f6747ed548bc2d3a7bbb2fb85a91b67cc50a74018bf",
+      "legends_raw": [
+        "Dum Dum - Maelstrom Triggerman",
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt"
+      ],
+      "main": {
+        "Corpo Security": 3,
+        "Augmented Negotiators": 3,
+        "Viktor Vektor - You Might Feel a Little Pinch": 3,
+        "Gilded Matón": 3,
+        "MaxTac AV": 3,
+        "Nadia - Fighting Through Grief": 3,
+        "Saul Bright - Stormrider": 3,
+        "Kiroshi Optics": 2,
+        "Adrenaline Converter": 2,
+        "Zetatech Faceplate": 2,
+        "The Relic - Experimental Biochip": 2,
+        "Peace Offering": 2,
+        "Synapse Burnout": 1,
+        "Corporate Surveillance": 2,
+        "Safety Override": 2,
+        "Cyberpsychosis": 2,
+        "Live with the Aftermath": 2
+      },
+      "main_total": 40,
+      "main_distinct": 17,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 8,
+      "filename": "deck_08_Blue.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_08_Blue.json",
+      "raw_sha256": "7e3ca8217e83dc21c0658ff32de1351dcb59f95e2979ff36441512423fe2872e",
+      "legends_raw": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "main": {
+        "Evelyn Parker - Scheming Siren": 1,
+        "Jacked-In Voodoo Boy": 2,
+        "Delamain: Rideshare AI": 1,
+        "Misty Olszewski - Mender of Broken Spirits": 1,
+        "Mox Inciters": 2,
+        "Delamain Cab": 2,
+        "Hacked Corpo": 1,
+        "Psycho Squad": 1,
+        "Rita Wheeler - No Stupid Questions": 1,
+        "Westbrook Netrunner": 1,
+        "Lizzy Wizzy - Delicate Weapon": 2,
+        "Maman Brigitte - Spirit of Death": 1,
+        "Modded Muramasa": 1,
+        "Rogue Amendiares - Queen of the Afterlife": 1,
+        "Judy Álvarez - Nothing to Doubt": 1,
+        "Modded Kusanagi": 1,
+        "Placide - Voodoo Sentinel": 1,
+        "Tetratronic Rippler": 2,
+        "Dying Night - V's Pistol": 2,
+        "NetWatch Netdriver": 1,
+        "Floor It": 1,
+        "Trust No One": 1,
+        "Reboot Optics": 1,
+        "Three Mouths, One Desire": 2,
+        "Chrome Reverie": 2,
+        "Nocturne OP55 N1": 1,
+        "Pyramid Song": 2,
+        "Unlikely Bond": 1,
+        "Les Élémens": 2,
+        "Towerfall": 1
+      },
+      "main_total": 40,
+      "main_distinct": 30,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 9,
+      "filename": "deck_09_Green-Red-Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_09_Green-Red-Yellow.json",
+      "raw_sha256": "adc2e3c3b4c6be893e20183807a87206fc42f454f346be756086dd7c29f16c8b",
+      "legends_raw": [
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt",
+        "Adam Smasher - Ender of Legends"
+      ],
+      "main": {
+        "Dexter DeShawn - One Last Chance": 2,
+        "Meredith Stout - Stone Cold Corpo": 3,
+        "Pepe Najarro - Working Doubles": 3,
+        "MaxTac AV": 3,
+        "Jackie Welles - Ride or Die Choom": 1,
+        "Johnny Silverhand - Never Stop Fighting": 2,
+        "Saul Bright - Stormrider": 2,
+        "Mandibular Upgrade": 2,
+        "Mantis Blades": 3,
+        "Riot Shield": 3,
+        "Satori - Sword of Saburo": 2,
+        "Zetatech Faceplate": 3,
+        "Detonate": 2,
+        "Synapse Burnout": 3,
+        "Corporate Surveillance": 3,
+        "Memory Relapse": 3
+      },
+      "main_total": 40,
+      "main_distinct": 16,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 10,
+      "filename": "deck_10_Green.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_10_Green.json",
+      "raw_sha256": "b81aed4d1dda1e21c1c8c5c3fae4deb47ce10b3d78ff5b5c87d38104fe4f4d0f",
+      "legends_raw": [
+        "Goro Takemura - Vengeful Bodyguard",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Padre - Man of the Cross"
+      ],
+      "main": {
+        "Corpo Security": 2,
+        "Tyger's Whisper": 3,
+        "Emergency Atlus": 2,
+        "Field Operator": 2,
+        "MaxTac Squadron": 3,
+        "Valentino Street Racer": 2,
+        "Goro Takemura - Losing His Way": 2,
+        "Maelstrom Zealots": 1,
+        "MaxTac AV": 2,
+        "Riding Nomad": 1,
+        "Nadia - Fighting Through Grief": 1,
+        "Riot Shield": 2,
+        "Sandevistan": 2,
+        "Overwatch - Panam's Gift": 1,
+        "Peace Offering": 3,
+        "Corporate Surveillance": 3,
+        "Fool on the Hill": 1,
+        "Take Control": 3,
+        "Memory Relapse": 2,
+        "We Gotta Live Together": 1,
+        "Wild in the Streets": 1
+      },
+      "main_total": 40,
+      "main_distinct": 21,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 11,
+      "filename": "deck_11_Blue-Green-Red.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_11_Blue-Green-Red.json",
+      "raw_sha256": "a256f5a5c6c1d7d418df134253997cef1045cd873401741829418dc93dbbcbae",
+      "legends_raw": [
+        "Dexter DeShawn - Off the Grid",
+        "Padre - Man of the Cross",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "main": {
+        "Valentino Street Racer": 3,
+        "6th Street Recruits": 2,
+        "Meredith Stout - Stone Cold Corpo": 3,
+        "Pepe Najarro - Working Doubles": 3,
+        "Psycho Squad": 3,
+        "Lizzy Wizzy - Delicate Weapon": 1,
+        "MaxTac AV": 2,
+        "Johnny Silverhand - Never Stop Fighting": 1,
+        "Mantis Blades": 3,
+        "Riot Shield": 2,
+        "Satori - Sword of Saburo": 3,
+        "Floor It": 2,
+        "Synapse Burnout": 3,
+        "Chrome Reverie": 3,
+        "Nocturne OP55 N1": 3,
+        "Memory Relapse": 3
+      },
+      "main_total": 40,
+      "main_distinct": 16,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 12,
+      "filename": "deck_12_Blue-Green-Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_12_Blue-Green-Yellow.json",
+      "raw_sha256": "12bcabc21cd7c855ea1b199fe27762581a66c71795fb3e238de39a45240d354a",
+      "legends_raw": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Goro Takemura - Vengeful Bodyguard",
+        "Muamar Reyes - El Capitán"
+      ],
+      "main": {
+        "Augmented Negotiators": 3,
+        "Maelstrom Goons": 2,
+        "Mox Inciters": 3,
+        "Maelstrom Zealots": 2,
+        "Psycho Squad": 3,
+        "Rita Wheeler - No Stupid Questions": 3,
+        "Riot Shield": 3,
+        "Zetatech Faceplate": 3,
+        "NetWatch Netdriver": 3,
+        "Zetatech Berserk": 3,
+        "Floor It": 3,
+        "Reboot Optics": 3,
+        "Take Control": 3,
+        "Unlikely Bond": 3
+      },
+      "main_total": 40,
+      "main_distinct": 14,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 13,
+      "filename": "deck_13_Blue-Red-Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_13_Blue-Red-Yellow.json",
+      "raw_sha256": "b722fe74077d5a3ce61ae7330a5e1937fdc2516977208ca69611b0e9e3337757",
+      "legends_raw": [
+        "Dexter DeShawn - Off the Grid",
+        "Muamar Reyes - El Capitán",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "main": {
+        "6th Street Recruits": 3,
+        "Meredith Stout - Stone Cold Corpo": 2,
+        "Psycho Squad": 3,
+        "Rockn' Rockerboy": 3,
+        "Johnny Silverhand - Never Stop Fighting": 2,
+        "Placide - Voodoo Sentinel": 2,
+        "Mantis Blades": 3,
+        "Satori - Sword of Saburo": 3,
+        "Zetatech Faceplate": 3,
+        "NetWatch Netdriver": 2,
+        "Floor It": 3,
+        "Industrial Assembly": 2,
+        "Trust No One": 3,
+        "Nocturne OP55 N1": 3,
+        "Over the Edge": 3
+      },
+      "main_total": 40,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 14,
+      "filename": "deck_14_Green-Red.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_14_Green-Red.json",
+      "raw_sha256": "ffedb3dae9f6afb3f12894e49b37ba4f7c4d0112b7e7f1a6727976d09c060ab4",
+      "legends_raw": [
+        "Jackie Welles: Mama's Favorite",
+        "Padre: Man of the Cross",
+        "V: Streetkid"
+      ],
+      "main": {
+        "(Don't Fear) The Reaper": 3,
+        "Mantis Blades": 3,
+        "MaxTac AV": 3,
+        "MaxTac Squadron": 3,
+        "Memory Relapse": 3,
+        "Meredith Stout: Stone Cold Corpo": 3,
+        "Overwatch: Panam's Gift": 3,
+        "Riot Shield": 3,
+        "Sandevistan": 3,
+        "Wild in the Streets": 3,
+        "Johnny Silverhand: Never Stop Fighting": 2,
+        "Peace Offering": 2,
+        "Pepe Najarro: Working Doubles": 2,
+        "Satori: Sword of Saburo": 2,
+        "Synapse Burnout": 2,
+        "Corpo Security": 1
+      },
+      "main_total": 41,
+      "main_distinct": 16,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Detonate": 2,
+        "Royce: Don't Call Me Simon": 2,
+        "Take Control": 2
+      },
+      "sb_total": 6,
+      "sb_distinct": 3,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 15,
+      "filename": "deck_15_Blue-Green-1.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_15_Blue-Green-1.json",
+      "raw_sha256": "8d52f77bc8b14f63219fd579ce5d92cb130d7226e9519c95dd341ed517b6e63b",
+      "legends_raw": [
+        "Alt Cunningham: Soulkiller Architect",
+        "Hanako Arasaka: Daughter of the Emperor",
+        "Jackie Welles: Pour One Out For Me"
+      ],
+      "main": {
+        "Jacked-In Voodoo Boy": 3,
+        "Les Élémens": 3,
+        "Nocturne OP55 N1": 3,
+        "Peace Offering": 3,
+        "Pepe Najarro: Working Doubles": 3,
+        "Pyramid Song": 3,
+        "Riot Shield": 3,
+        "Take Control": 3,
+        "Three Mouths, One Desire": 3,
+        "Trust No One": 3,
+        "Chrome Reverie": 2,
+        "Floor It": 2,
+        "Lizzy Wizzy: Delicate Weapon": 2,
+        "Maman Brigitte: Spirit of Death": 2,
+        "Towerfall": 2,
+        "Valentino Street Racer": 2
+      },
+      "main_total": 42,
+      "main_distinct": 16,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Chrome Reverie": 1,
+        "Dying Night: V's Pistol": 1,
+        "Modded Kusanagi": 1,
+        "MT0D12 Flathead": 1,
+        "Valentino Street Racer": 1
+      },
+      "sb_total": 5,
+      "sb_distinct": 5,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 16,
+      "filename": "deck_16_Red.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_16_Red.json",
+      "raw_sha256": "0c9f7d77a03fea354497c35d2a0b80394d1fe6eb10273007b68072a14ea4a9da",
+      "legends_raw": [
+        "Adam Smasher: Ender of Legends",
+        "Dexter DeShawn: Off the Grid",
+        "V: Streetkid"
+      ],
+      "main": {
+        "6th Street Recruits": 3,
+        "Animals Wrecker": 3,
+        "Bonnie and Clyde": 3,
+        "Carnage at the Colosseum": 3,
+        "Detonate": 3,
+        "Industrial Assembly": 3,
+        "Mantis Blades": 3,
+        "Meredith Stout: Stone Cold Corpo": 3,
+        "Over the Edge": 3,
+        "Satori: Sword of Saburo": 3,
+        "Yorinobu Arasaka: Steel Dragon": 3,
+        "All is Lost": 3,
+        "Deadman Transmitter": 3,
+        "Johnny Silverhand: Never Stop Fighting": 1
+      },
+      "main_total": 40,
+      "main_distinct": 14,
+      "sb_key_present": true,
+      "sb_state": "explicitly-empty",
+      "sideboard": {},
+      "sb_total": 0,
+      "sb_distinct": 0,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 17,
+      "filename": "deck_17_Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_17_Yellow.json",
+      "raw_sha256": "1507e25b6c26fc1a6e9354592d3f025e2b59770ca9894fef6c136e455d6115e7",
+      "legends_raw": [
+        "Muamar Reyes: El Capitán",
+        "River Ward: Detective on the Hunt",
+        "Rogue Amendiares: Preem Solo"
+      ],
+      "main": {
+        "Adam Smasher: Metal Over Meat": 3,
+        "Adrenaline Converter": 3,
+        "Augmented Negotiators": 3,
+        "Bootleg Black Sapphire Show": 3,
+        "Dexter DeShawn: One Last Chance": 3,
+        "Live with the Aftermath": 3,
+        "Mandibular Upgrade": 3,
+        "Secondhand Bombus": 3,
+        "The Heist": 3,
+        "The Relic: Experimental Biochip": 3,
+        "Zetatech Faceplate": 3,
+        "Afterparty at Lizzie's": 2,
+        "Gorilla Arms": 2,
+        "MaxTac Suppression Team": 2,
+        "Safety Override": 2,
+        "Caliber: Totentanz's Top Dog": 1
+      },
+      "main_total": 42,
+      "main_distinct": 16,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Caliber: Totentanz's Top Dog": 2,
+        "Heywood Ripperdoc": 2,
+        "Jackie Welles: Ride or Die Choom": 2
+      },
+      "sb_total": 6,
+      "sb_distinct": 3,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 18,
+      "filename": "deck_18_Blue-Yellow-1.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_18_Blue-Yellow-1.json",
+      "raw_sha256": "a29ebd1056044bd9618d0ac3ededf6da16d9d901d54d6cfb1919f8f3cdd3e5e0",
+      "legends_raw": [
+        "River Ward: Detective on the Hunt",
+        "Rogue Amendiares: Preem Solo",
+        "V: Corporate Exile"
+      ],
+      "main": {
+        "Adrenaline Converter": 3,
+        "Bootleg Black Sapphire Show": 3,
+        "Chrome Reverie": 3,
+        "Dexter DeShawn: One Last Chance": 3,
+        "Floor It": 3,
+        "Live with the Aftermath": 3,
+        "MaxTac Suppression Team": 3,
+        "Mox Inciters": 3,
+        "Nocturne OP55 N1": 3,
+        "Placide: Voodoo Sentinel": 3,
+        "Safety Override": 3,
+        "Zetatech Faceplate": 3,
+        "Lizzy Wizzy: Delicate Weapon": 2,
+        "Psycho Squad": 2,
+        "Augmented Negotiators": 1
+      },
+      "main_total": 41,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Caliber: Totentanz's Top Dog": 2,
+        "Heywood Ripperdoc": 2,
+        "Modded Kusanagi": 1
+      },
+      "sb_total": 5,
+      "sb_distinct": 3,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 19,
+      "filename": "deck_19_Blue-Green-2.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_19_Blue-Green-2.json",
+      "raw_sha256": "a50498f2bd8f9580e3ff0c01b6544052d2ac71ec3b24a6d4ab692640e7174d91",
+      "legends_raw": [
+        "Hanako Arasaka: Daughter of the Emperor",
+        "Jackie Welles: Mama's Favorite",
+        "V: Corporate Exile"
+      ],
+      "main": {
+        "Dying Night: V's Pistol": 3,
+        "MaxTac AV": 3,
+        "MaxTac Squadron": 3,
+        "Memory Relapse": 3,
+        "NetWatch Netdriver": 3,
+        "Nocturne OP55 N1": 3,
+        "Overwatch: Panam's Gift": 3,
+        "Peace Offering": 3,
+        "Pepe Najarro: Working Doubles": 3,
+        "Riot Shield": 3,
+        "Sandevistan": 3,
+        "Wild in the Streets": 3,
+        "(Don't Fear) The Reaper": 2,
+        "Panam Palmer: Strength Through Family": 2,
+        "Placide: Voodoo Sentinel": 2
+      },
+      "main_total": 42,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Corpo Security": 2,
+        "Nadia: Fighting Through Grief": 2,
+        "Riding Nomad": 2,
+        "Take Control": 1
+      },
+      "sb_total": 7,
+      "sb_distinct": 4,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 20,
+      "filename": "deck_20_Blue-Red-1.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_20_Blue-Red-1.json",
+      "raw_sha256": "b7af84bf9ed054bd46da82c4c150079d6f213d8c1ced67d27f100fae4fabae44",
+      "legends_raw": [
+        "Dexter DeShawn: Off the Grid",
+        "Judy Álvarez: Braindance Maestro",
+        "V: Streetkid"
+      ],
+      "main": {
+        "6th Street Recruits": 3,
+        "Bonnie and Clyde": 3,
+        "Carnage at the Colosseum": 3,
+        "Chrome Reverie": 3,
+        "Detonate": 3,
+        "Floor It": 3,
+        "Industrial Assembly": 3,
+        "Mantis Blades": 3,
+        "Meredith Stout: Stone Cold Corpo": 3,
+        "Nocturne OP55 N1": 3,
+        "Yorinobu Arasaka: Steel Dragon": 3,
+        "Animals Wrecker": 2,
+        "Lizzy Wizzy: Delicate Weapon": 2,
+        "Over the Edge": 2,
+        "Placide: Voodoo Sentinel": 2
+      },
+      "main_total": 41,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Modded Kusanagi": 2,
+        "NetWatch Netdriver": 2,
+        "Royce: Don't Call Me Simon": 2
+      },
+      "sb_total": 6,
+      "sb_distinct": 3,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 21,
+      "filename": "deck_21_Blue-Red-2.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_21_Blue-Red-2.json",
+      "raw_sha256": "f92746540d76baa21dcf5c2f4eea7d9c0b34d949476deda8b9bd90d3c80f11cd",
+      "legends_raw": [
+        "Alt Cunningham: Soulkiller Architect",
+        "Jackie Welles: Pour One Out For Me",
+        "V: Streetkid"
+      ],
+      "main": {
+        "Chrome Reverie": 3,
+        "Floor It": 3,
+        "Jacked-In Voodoo Boy": 3,
+        "Les Élémens": 3,
+        "Mantis Blades": 3,
+        "Meredith Stout: Stone Cold Corpo": 3,
+        "MT0D12 Flathead": 3,
+        "Nocturne OP55 N1": 3,
+        "Pyramid Song": 3,
+        "Three Mouths, One Desire": 3,
+        "Towerfall": 3,
+        "Trust No One": 3,
+        "Lizzy Wizzy: Delicate Weapon": 2,
+        "Maman Brigitte: Spirit of Death": 2,
+        "Placide: Voodoo Sentinel": 2
+      },
+      "main_total": 42,
+      "main_distinct": 15,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Detonate": 2,
+        "Royce: Don't Call Me Simon": 2,
+        "Modded Kusanagi": 1
+      },
+      "sb_total": 5,
+      "sb_distinct": 3,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 22,
+      "filename": "deck_22_Green.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_22_Green.json",
+      "raw_sha256": "e8ec77c677ea59a404d06dc2e00e745a54678e5f955a4a337e354dd640509b38",
+      "legends_raw": [
+        "Goro Takemura: Hands Unclean",
+        "Jackie Welles: Mama's Favorite",
+        "Panam Palmer: Nomad Cavalry"
+      ],
+      "main": {
+        "(Don't Fear) The Reaper": 3,
+        "MaxTac Squadron": 3,
+        "Memory Relapse": 3,
+        "Overwatch: Panam's Gift": 3,
+        "Peace Offering": 3,
+        "Pepe Najarro: Working Doubles": 3,
+        "Riot Shield": 3,
+        "Sandevistan": 3,
+        "Wild in the Streets": 3,
+        "Corpo Security": 3,
+        "MaxTac AV": 3,
+        "Synapse Burnout": 3,
+        "Saul Bright: Stormrider": 3,
+        "Corporate Surveillance": 1
+      },
+      "main_total": 40,
+      "main_distinct": 14,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Take Control": 1
+      },
+      "sb_total": 1,
+      "sb_distinct": 1,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 23,
+      "filename": "deck_23_Green-Yellow.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_23_Green-Yellow.json",
+      "raw_sha256": "c69825ffc11da217bf2f82ce18198e6e1ff2404bf093bde3459f8a2337142279",
+      "legends_raw": [
+        "Jackie Welles: Mama's Favorite",
+        "Muamar Reyes: El Capitán",
+        "River Ward: Detective on the Hunt"
+      ],
+      "main": {
+        "Adrenaline Converter": 3,
+        "Bootleg Black Sapphire Show": 3,
+        "Live with the Aftermath": 3,
+        "Mandibular Upgrade": 3,
+        "MaxTac AV": 3,
+        "Memory Relapse": 3,
+        "Riot Shield": 3,
+        "Saul Bright: Stormrider": 3,
+        "The Heist": 3,
+        "Zetatech Faceplate": 3,
+        "Gorilla Arms": 2,
+        "Nadia: Fighting Through Grief": 2,
+        "Safety Override": 2,
+        "Synapse Burnout": 2,
+        "Valentino Street Racer": 2,
+        "Secondhand Bombus": 1,
+        "Take Control": 1
+      },
+      "main_total": 42,
+      "main_distinct": 17,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Caliber: Totentanz's Top Dog": 2,
+        "Take Control": 2,
+        "Nadia: Fighting Through Grief": 1
+      },
+      "sb_total": 5,
+      "sb_distinct": 3,
+      "malformed_notes": []
+    },
+    {
+      "deck_id": 24,
+      "filename": "deck_24_Blue-Yellow-2.json",
+      "path": "C:\\source\\CyberpunkTCGOptimizer\\results\\phase6_competitive\\benchmark_decks\\deck_24_Blue-Yellow-2.json",
+      "raw_sha256": "c0b63f6663eb6c5baa53fa8216022adfc234b6762183b2f359c4251d503435ce",
+      "legends_raw": [
+        "Jackie Welles: Pour One Out For Me",
+        "Rogue Amendiares: Preem Solo",
+        "V: Corporate Exile"
+      ],
+      "main": {
+        "Evelyn Parker: Scheming Siren": 3,
+        "Les Élémens": 3,
+        "MaxTac Suppression Team": 3,
+        "Nocturne OP55 N1": 3,
+        "Psycho Squad": 3,
+        "Secondhand Bombus": 3,
+        "Zetatech Faceplate": 3,
+        "Dexter DeShawn: One Last Chance": 2,
+        "Dying Night: V's Pistol": 2,
+        "Floor It": 2,
+        "Heywood Ripperdoc": 2,
+        "Pyramid Song": 2,
+        "Tetratronic Rippler": 2,
+        "Three Mouths, One Desire": 2,
+        "Towerfall": 2,
+        "Trust No One": 2,
+        "Chrome Reverie": 1
+      },
+      "main_total": 40,
+      "main_distinct": 17,
+      "sb_key_present": true,
+      "sb_state": "populated",
+      "sideboard": {
+        "Jackie Welles: Ride or Die Choom": 2,
+        "Rita Wheeler: No Stupid Questions": 2
+      },
+      "sb_total": 4,
+      "sb_distinct": 2,
+      "malformed_notes": []
+    }
+  ],
+  "ledger": [
+    {
+      "deck_id": 1,
+      "slot": 1,
+      "submitted": "Dum Dum - Maelstrom Triggerman",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Dum Dum - Maelstrom Triggerman",
+      "db_card_id": "dum-dum--maelstrom-triggerman",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 1,
+      "slot": 2,
+      "submitted": "River Ward - Detective on the Hunt",
+      "status": "EXACT_MATCH",
+      "db_full_name": "River Ward - Detective on the Hunt",
+      "db_card_id": "river-ward--detective-on-the-hunt",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 1,
+      "slot": 3,
+      "submitted": "Royce - Psycho on the Edge",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Royce - Psycho on the Edge",
+      "db_card_id": "royce--psycho-on-the-edge",
+      "db_ram_colour": "Red",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 2,
+      "slot": 1,
+      "submitted": "Saburo Arasaka - Stubborn Patriarch",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Saburo Arasaka - Stubborn Patriarch",
+      "db_card_id": "saburo-arasaka--stubborn-patriarch",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 2,
+      "slot": 2,
+      "submitted": "Yorinobu Arasaka - Embracing Destruction",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Yorinobu Arasaka - Embracing Destruction",
+      "db_card_id": "yorinobu-arasaka--embracing-destruction",
+      "db_ram_colour": "Red",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 2,
+      "slot": 3,
+      "submitted": "Goro Takemura - Hands Unclean",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Goro Takemura - Hands Unclean",
+      "db_card_id": "goro-takemura--hands-unclean",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 3,
+      "slot": 1,
+      "submitted": "Alt Cunningham - Soulkiller Architect",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Alt Cunningham - Soulkiller Architect",
+      "db_card_id": "alt-cunningham--soulkiller-architect",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 3,
+      "slot": 2,
+      "submitted": "Hanako Arasaka - Daughter of the Emperor",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Hanako Arasaka - Daughter of the Emperor",
+      "db_card_id": "hanako-arasaka--daughter-of-the-emperor",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 3,
+      "slot": 3,
+      "submitted": "Jackie Welles - Pour One Out For Me",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 4,
+      "slot": 1,
+      "submitted": "Alt Cunningham - Soulkiller Architect",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Alt Cunningham - Soulkiller Architect",
+      "db_card_id": "alt-cunningham--soulkiller-architect",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 4,
+      "slot": 2,
+      "submitted": "Judy Álvarez - Braindance Maestro",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Judy Álvarez - Braindance Maestro",
+      "db_card_id": "judy-lvarez--braindance-maestro",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 4,
+      "slot": 3,
+      "submitted": "V - Streetkid",
+      "status": "EXACT_MATCH",
+      "db_full_name": "V - Streetkid",
+      "db_card_id": "v--streetkid",
+      "db_ram_colour": "Red",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 5,
+      "slot": 1,
+      "submitted": "Jackie Welles - Pour One Out For Me",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 5,
+      "slot": 2,
+      "submitted": "Viktor Vektor - Sit Down and Relax",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Viktor Vektor - Sit Down and Relax",
+      "db_card_id": "viktor-vektor--sit-down-and-relax",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 5,
+      "slot": 3,
+      "submitted": "V - Corporate Exile",
+      "status": "EXACT_MATCH",
+      "db_full_name": "V - Corporate Exile",
+      "db_card_id": "v--corporate-exile",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 6,
+      "slot": 1,
+      "submitted": "Muamar Reyes - El Capitán",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Muamar Reyes - El Capitán",
+      "db_card_id": "muamar-reyes--el-capit-n",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 6,
+      "slot": 2,
+      "submitted": "River Ward - Detective on the Hunt",
+      "status": "EXACT_MATCH",
+      "db_full_name": "River Ward - Detective on the Hunt",
+      "db_card_id": "river-ward--detective-on-the-hunt",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 6,
+      "slot": 3,
+      "submitted": "Rogue Amendiares - Preem Solo",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Rogue Amendiares - Preem Solo",
+      "db_card_id": "rogue-amendiares--preem-solo",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 7,
+      "slot": 1,
+      "submitted": "Dum Dum - Maelstrom Triggerman",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Dum Dum - Maelstrom Triggerman",
+      "db_card_id": "dum-dum--maelstrom-triggerman",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 7,
+      "slot": 2,
+      "submitted": "Panam Palmer - Nomad Cavalry",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Panam Palmer - Nomad Cavalry",
+      "db_card_id": "panam-palmer--nomad-cavalry",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 7,
+      "slot": 3,
+      "submitted": "River Ward - Detective on the Hunt",
+      "status": "EXACT_MATCH",
+      "db_full_name": "River Ward - Detective on the Hunt",
+      "db_card_id": "river-ward--detective-on-the-hunt",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 8,
+      "slot": 1,
+      "submitted": "Evelyn Parker - Beautiful Enigma",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Evelyn Parker - Beautiful Enigma",
+      "db_card_id": "evelyn-parker--beautiful-enigma",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 8,
+      "slot": 2,
+      "submitted": "Judy Álvarez - Braindance Maestro",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Judy Álvarez - Braindance Maestro",
+      "db_card_id": "judy-lvarez--braindance-maestro",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 8,
+      "slot": 3,
+      "submitted": "V - Corporate Exile",
+      "status": "EXACT_MATCH",
+      "db_full_name": "V - Corporate Exile",
+      "db_card_id": "v--corporate-exile",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 9,
+      "slot": 1,
+      "submitted": "Panam Palmer - Nomad Cavalry",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Panam Palmer - Nomad Cavalry",
+      "db_card_id": "panam-palmer--nomad-cavalry",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 9,
+      "slot": 2,
+      "submitted": "River Ward - Detective on the Hunt",
+      "status": "EXACT_MATCH",
+      "db_full_name": "River Ward - Detective on the Hunt",
+      "db_card_id": "river-ward--detective-on-the-hunt",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 9,
+      "slot": 3,
+      "submitted": "Adam Smasher - Ender of Legends",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Adam Smasher - Ender of Legends",
+      "db_card_id": "adam-smasher--ender-of-legends",
+      "db_ram_colour": "Red",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 10,
+      "slot": 1,
+      "submitted": "Goro Takemura - Vengeful Bodyguard",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Goro Takemura - Vengeful Bodyguard",
+      "db_card_id": "goro-takemura--vengeful-bodyguard",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 10,
+      "slot": 2,
+      "submitted": "Hanako Arasaka - Daughter of the Emperor",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Hanako Arasaka - Daughter of the Emperor",
+      "db_card_id": "hanako-arasaka--daughter-of-the-emperor",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 10,
+      "slot": 3,
+      "submitted": "Padre - Man of the Cross",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Padre - Man of the Cross",
+      "db_card_id": "padre--man-of-the-cross",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 11,
+      "slot": 1,
+      "submitted": "Dexter DeShawn - Off the Grid",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Dexter DeShawn - Off the Grid",
+      "db_card_id": "dexter-deshawn--off-the-grid",
+      "db_ram_colour": "Red",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 11,
+      "slot": 2,
+      "submitted": "Padre - Man of the Cross",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Padre - Man of the Cross",
+      "db_card_id": "padre--man-of-the-cross",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 11,
+      "slot": 3,
+      "submitted": "Wakako Okada - Peace and Harmony",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Wakako Okada - Peace and Harmony",
+      "db_card_id": "wakako-okada--peace-and-harmony",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 12,
+      "slot": 1,
+      "submitted": "Evelyn Parker - Beautiful Enigma",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Evelyn Parker - Beautiful Enigma",
+      "db_card_id": "evelyn-parker--beautiful-enigma",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 12,
+      "slot": 2,
+      "submitted": "Goro Takemura - Vengeful Bodyguard",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Goro Takemura - Vengeful Bodyguard",
+      "db_card_id": "goro-takemura--vengeful-bodyguard",
+      "db_ram_colour": "Green",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 12,
+      "slot": 3,
+      "submitted": "Muamar Reyes - El Capitán",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Muamar Reyes - El Capitán",
+      "db_card_id": "muamar-reyes--el-capit-n",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 13,
+      "slot": 1,
+      "submitted": "Dexter DeShawn - Off the Grid",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Dexter DeShawn - Off the Grid",
+      "db_card_id": "dexter-deshawn--off-the-grid",
+      "db_ram_colour": "Red",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 13,
+      "slot": 2,
+      "submitted": "Muamar Reyes - El Capitán",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Muamar Reyes - El Capitán",
+      "db_card_id": "muamar-reyes--el-capit-n",
+      "db_ram_colour": "Yellow",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 13,
+      "slot": 3,
+      "submitted": "Wakako Okada - Peace and Harmony",
+      "status": "EXACT_MATCH",
+      "db_full_name": "Wakako Okada - Peace and Harmony",
+      "db_card_id": "wakako-okada--peace-and-harmony",
+      "db_ram_colour": "Blue",
+      "db_ram_value": 2,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 14,
+      "slot": 1,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 14,
+      "slot": 2,
+      "submitted": "Padre: Man of the Cross",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 14,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 15,
+      "slot": 1,
+      "submitted": "Alt Cunningham: Soulkiller Architect",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 15,
+      "slot": 2,
+      "submitted": "Hanako Arasaka: Daughter of the Emperor",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 15,
+      "slot": 3,
+      "submitted": "Jackie Welles: Pour One Out For Me",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 16,
+      "slot": 1,
+      "submitted": "Adam Smasher: Ender of Legends",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 16,
+      "slot": 2,
+      "submitted": "Dexter DeShawn: Off the Grid",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 16,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 17,
+      "slot": 1,
+      "submitted": "Muamar Reyes: El Capitán",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 17,
+      "slot": 2,
+      "submitted": "River Ward: Detective on the Hunt",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 17,
+      "slot": 3,
+      "submitted": "Rogue Amendiares: Preem Solo",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 18,
+      "slot": 1,
+      "submitted": "River Ward: Detective on the Hunt",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 18,
+      "slot": 2,
+      "submitted": "Rogue Amendiares: Preem Solo",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 18,
+      "slot": 3,
+      "submitted": "V: Corporate Exile",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 19,
+      "slot": 1,
+      "submitted": "Hanako Arasaka: Daughter of the Emperor",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 19,
+      "slot": 2,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 19,
+      "slot": 3,
+      "submitted": "V: Corporate Exile",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 20,
+      "slot": 1,
+      "submitted": "Dexter DeShawn: Off the Grid",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 20,
+      "slot": 2,
+      "submitted": "Judy Álvarez: Braindance Maestro",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 20,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 21,
+      "slot": 1,
+      "submitted": "Alt Cunningham: Soulkiller Architect",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 21,
+      "slot": 2,
+      "submitted": "Jackie Welles: Pour One Out For Me",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 21,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 22,
+      "slot": 1,
+      "submitted": "Goro Takemura: Hands Unclean",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 22,
+      "slot": 2,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 22,
+      "slot": 3,
+      "submitted": "Panam Palmer: Nomad Cavalry",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 23,
+      "slot": 1,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 23,
+      "slot": 2,
+      "submitted": "Muamar Reyes: El Capitán",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 23,
+      "slot": 3,
+      "submitted": "River Ward: Detective on the Hunt",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 24,
+      "slot": 1,
+      "submitted": "Jackie Welles: Pour One Out For Me",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 24,
+      "slot": 2,
+      "submitted": "Rogue Amendiares: Preem Solo",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    },
+    {
+      "deck_id": 24,
+      "slot": 3,
+      "submitted": "V: Corporate Exile",
+      "status": "UNRESOLVED",
+      "db_full_name": null,
+      "db_card_id": null,
+      "db_ram_colour": null,
+      "db_ram_value": null,
+      "norm_candidate_full_name": null
+    }
+  ],
+  "ledger_status_counts": {
+    "EXACT_MATCH": 37,
+    "UNRESOLVED": 35
+  },
+  "ram_rows": [
+    {
+      "deck_id": 1,
+      "resolved_legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "River Ward - Detective on the Hunt",
+        "Royce - Psycho on the Edge"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 2,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 4
+      },
+      "ram_demand": {
+        "Red": 10,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 71
+      },
+      "deficit": {
+        "Red": 8,
+        "Yellow": 67
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 2,
+      "resolved_legends": [
+        "Saburo Arasaka - Stubborn Patriarch",
+        "Yorinobu Arasaka - Embracing Destruction",
+        "Goro Takemura - Hands Unclean"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 2,
+        "Green": 4,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 30,
+        "Green": 47,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Red": 28,
+        "Green": 43
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 3,
+      "resolved_legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Hanako Arasaka - Daughter of the Emperor"
+      ],
+      "unresolved_legends": [
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 2,
+        "Blue": 2,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 15,
+        "Blue": 69,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Green": 13,
+        "Blue": 67
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 4,
+      "resolved_legends": [
+        "Alt Cunningham - Soulkiller Architect",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Streetkid"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 2,
+        "Green": 0,
+        "Blue": 4,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 16,
+        "Green": 0,
+        "Blue": 61,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Red": 14,
+        "Blue": 57
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 5,
+      "resolved_legends": [
+        "Viktor Vektor - Sit Down and Relax",
+        "V - Corporate Exile"
+      ],
+      "unresolved_legends": [
+        "Jackie Welles - Pour One Out For Me"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 2,
+        "Yellow": 2
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 38,
+        "Yellow": 35
+      },
+      "deficit": {
+        "Blue": 36,
+        "Yellow": 33
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 6,
+      "resolved_legends": [
+        "Muamar Reyes - El Capitán",
+        "River Ward - Detective on the Hunt",
+        "Rogue Amendiares - Preem Solo"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 6
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 105
+      },
+      "deficit": {
+        "Yellow": 99
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 7,
+      "resolved_legends": [
+        "Dum Dum - Maelstrom Triggerman",
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 2,
+        "Blue": 0,
+        "Yellow": 4
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 26,
+        "Blue": 0,
+        "Yellow": 53
+      },
+      "deficit": {
+        "Green": 24,
+        "Yellow": 49
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 8,
+      "resolved_legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Judy Álvarez - Braindance Maestro",
+        "V - Corporate Exile"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 6,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 88,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Blue": 82
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 9,
+      "resolved_legends": [
+        "Panam Palmer - Nomad Cavalry",
+        "River Ward - Detective on the Hunt",
+        "Adam Smasher - Ender of Legends"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 2,
+        "Green": 2,
+        "Blue": 0,
+        "Yellow": 2
+      },
+      "ram_demand": {
+        "Red": 16,
+        "Green": 34,
+        "Blue": 0,
+        "Yellow": 16
+      },
+      "deficit": {
+        "Red": 14,
+        "Green": 32,
+        "Yellow": 14
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 10,
+      "resolved_legends": [
+        "Goro Takemura - Vengeful Bodyguard",
+        "Hanako Arasaka - Daughter of the Emperor",
+        "Padre - Man of the Cross"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 6,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 80,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Green": 74
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 11,
+      "resolved_legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Padre - Man of the Cross",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 2,
+        "Green": 2,
+        "Blue": 2,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 13,
+        "Green": 29,
+        "Blue": 16,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Red": 11,
+        "Green": 27,
+        "Blue": 14
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 12,
+      "resolved_legends": [
+        "Evelyn Parker - Beautiful Enigma",
+        "Goro Takemura - Vengeful Bodyguard",
+        "Muamar Reyes - El Capitán"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 2,
+        "Blue": 2,
+        "Yellow": 2
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 26,
+        "Blue": 36,
+        "Yellow": 13
+      },
+      "deficit": {
+        "Green": 24,
+        "Blue": 34,
+        "Yellow": 11
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 13,
+      "resolved_legends": [
+        "Dexter DeShawn - Off the Grid",
+        "Muamar Reyes - El Capitán",
+        "Wakako Okada - Peace and Harmony"
+      ],
+      "unresolved_legends": [],
+      "ram_limits": {
+        "Red": 2,
+        "Green": 0,
+        "Blue": 2,
+        "Yellow": 2
+      },
+      "ram_demand": {
+        "Red": 23,
+        "Green": 0,
+        "Blue": 23,
+        "Yellow": 9
+      },
+      "deficit": {
+        "Red": 21,
+        "Blue": 21,
+        "Yellow": 7
+      },
+      "ram_status": "ILLEGAL"
+    },
+    {
+      "deck_id": 14,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Jackie Welles: Mama's Favorite",
+        "Padre: Man of the Cross",
+        "V: Streetkid"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 3,
+        "Green": 62,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Red": 3,
+        "Green": 62
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 15,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Alt Cunningham: Soulkiller Architect",
+        "Hanako Arasaka: Daughter of the Emperor",
+        "Jackie Welles: Pour One Out For Me"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 19,
+        "Blue": 57,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Green": 19,
+        "Blue": 57
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 16,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Adam Smasher: Ender of Legends",
+        "Dexter DeShawn: Off the Grid",
+        "V: Streetkid"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 63,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Red": 63
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 17,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Muamar Reyes: El Capitán",
+        "River Ward: Detective on the Hunt",
+        "Rogue Amendiares: Preem Solo"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 76
+      },
+      "deficit": {
+        "Yellow": 76
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 18,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "River Ward: Detective on the Hunt",
+        "Rogue Amendiares: Preem Solo",
+        "V: Corporate Exile"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 20,
+        "Yellow": 52
+      },
+      "deficit": {
+        "Blue": 20,
+        "Yellow": 52
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 19,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Hanako Arasaka: Daughter of the Emperor",
+        "Jackie Welles: Mama's Favorite",
+        "V: Corporate Exile"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 57,
+        "Blue": 12,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Green": 57,
+        "Blue": 12
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 20,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Dexter DeShawn: Off the Grid",
+        "Judy Álvarez: Braindance Maestro",
+        "V: Streetkid"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 43,
+        "Green": 0,
+        "Blue": 12,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Red": 43,
+        "Blue": 12
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 21,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Alt Cunningham: Soulkiller Architect",
+        "Jackie Welles: Pour One Out For Me",
+        "V: Streetkid"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 3,
+        "Green": 0,
+        "Blue": 72,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Red": 3,
+        "Blue": 72
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 22,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Goro Takemura: Hands Unclean",
+        "Jackie Welles: Mama's Favorite",
+        "Panam Palmer: Nomad Cavalry"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 67,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "deficit": {
+        "Green": 67
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 23,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Jackie Welles: Mama's Favorite",
+        "Muamar Reyes: El Capitán",
+        "River Ward: Detective on the Hunt"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 26,
+        "Blue": 0,
+        "Yellow": 65
+      },
+      "deficit": {
+        "Green": 26,
+        "Yellow": 65
+      },
+      "ram_status": "INDETERMINATE"
+    },
+    {
+      "deck_id": 24,
+      "resolved_legends": [],
+      "unresolved_legends": [
+        "Jackie Welles: Pour One Out For Me",
+        "Rogue Amendiares: Preem Solo",
+        "V: Corporate Exile"
+      ],
+      "ram_limits": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 0,
+        "Yellow": 0
+      },
+      "ram_demand": {
+        "Red": 0,
+        "Green": 0,
+        "Blue": 50,
+        "Yellow": 17
+      },
+      "deficit": {
+        "Blue": 50,
+        "Yellow": 17
+      },
+      "ram_status": "INDETERMINATE"
+    }
+  ],
+  "main_rows": [
+    {
+      "deck_id": 1,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 2,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 3,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 4,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 5,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 6,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 7,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 8,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 9,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 10,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 11,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 12,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 13,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 14,
+      "main_total": 41,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 6,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Royce: Don't Call Me Simon"
+      ]
+    },
+    {
+      "deck_id": 15,
+      "main_total": 42,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 5,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Dying Night: V's Pistol"
+      ]
+    },
+    {
+      "deck_id": 16,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "explicitly-empty",
+      "sb_total": 0,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 17,
+      "main_total": 42,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 6,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Caliber: Totentanz's Top Dog",
+        "Jackie Welles: Ride or Die Choom"
+      ]
+    },
+    {
+      "deck_id": 18,
+      "main_total": 41,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 5,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Caliber: Totentanz's Top Dog"
+      ]
+    },
+    {
+      "deck_id": 19,
+      "main_total": 42,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 7,
+      "sb_ok": true,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Nadia: Fighting Through Grief"
+      ]
+    },
+    {
+      "deck_id": 20,
+      "main_total": 41,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 6,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Royce: Don't Call Me Simon"
+      ]
+    },
+    {
+      "deck_id": 21,
+      "main_total": 42,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 5,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Royce: Don't Call Me Simon"
+      ]
+    },
+    {
+      "deck_id": 22,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 1,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": []
+    },
+    {
+      "deck_id": 23,
+      "main_total": 42,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 5,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Caliber: Totentanz's Top Dog",
+        "Nadia: Fighting Through Grief"
+      ]
+    },
+    {
+      "deck_id": 24,
+      "main_total": 40,
+      "main_ok": true,
+      "sb_state": "populated",
+      "sb_total": 4,
+      "sb_ok": false,
+      "legends_in_sb": [],
+      "sb_unknown_cards": [
+        "Jackie Welles: Ride or Die Choom",
+        "Rita Wheeler: No Stupid Questions"
+      ]
+    }
+  ],
+  "divergence_rows": [
+    {
+      "deck_id": 3,
+      "slot": 3,
+      "submitted": "Jackie Welles - Pour One Out For Me",
+      "classification": "(b) exists-but-fails-exact-lookup",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 5,
+      "slot": 1,
+      "submitted": "Jackie Welles - Pour One Out For Me",
+      "classification": "(b) exists-but-fails-exact-lookup",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 14,
+      "slot": 1,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 14,
+      "slot": 2,
+      "submitted": "Padre: Man of the Cross",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 14,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 15,
+      "slot": 1,
+      "submitted": "Alt Cunningham: Soulkiller Architect",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 15,
+      "slot": 2,
+      "submitted": "Hanako Arasaka: Daughter of the Emperor",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 15,
+      "slot": 3,
+      "submitted": "Jackie Welles: Pour One Out For Me",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 16,
+      "slot": 1,
+      "submitted": "Adam Smasher: Ender of Legends",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 16,
+      "slot": 2,
+      "submitted": "Dexter DeShawn: Off the Grid",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 16,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 17,
+      "slot": 1,
+      "submitted": "Muamar Reyes: El Capitán",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 17,
+      "slot": 2,
+      "submitted": "River Ward: Detective on the Hunt",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 17,
+      "slot": 3,
+      "submitted": "Rogue Amendiares: Preem Solo",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 18,
+      "slot": 1,
+      "submitted": "River Ward: Detective on the Hunt",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 18,
+      "slot": 2,
+      "submitted": "Rogue Amendiares: Preem Solo",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 18,
+      "slot": 3,
+      "submitted": "V: Corporate Exile",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 19,
+      "slot": 1,
+      "submitted": "Hanako Arasaka: Daughter of the Emperor",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 19,
+      "slot": 2,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 19,
+      "slot": 3,
+      "submitted": "V: Corporate Exile",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 20,
+      "slot": 1,
+      "submitted": "Dexter DeShawn: Off the Grid",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 20,
+      "slot": 2,
+      "submitted": "Judy Álvarez: Braindance Maestro",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 20,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 21,
+      "slot": 1,
+      "submitted": "Alt Cunningham: Soulkiller Architect",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 21,
+      "slot": 2,
+      "submitted": "Jackie Welles: Pour One Out For Me",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 21,
+      "slot": 3,
+      "submitted": "V: Streetkid",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 22,
+      "slot": 1,
+      "submitted": "Goro Takemura: Hands Unclean",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 22,
+      "slot": 2,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 22,
+      "slot": 3,
+      "submitted": "Panam Palmer: Nomad Cavalry",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 23,
+      "slot": 1,
+      "submitted": "Jackie Welles: Mama's Favorite",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 23,
+      "slot": 2,
+      "submitted": "Muamar Reyes: El Capitán",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 23,
+      "slot": 3,
+      "submitted": "River Ward: Detective on the Hunt",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 24,
+      "slot": 1,
+      "submitted": "Jackie Welles: Pour One Out For Me",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 24,
+      "slot": 2,
+      "submitted": "Rogue Amendiares: Preem Solo",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    },
+    {
+      "deck_id": 24,
+      "slot": 3,
+      "submitted": "V: Corporate Exile",
+      "classification": "(a) genuinely-absent-from-DB",
+      "note": "no unique normalized candidate"
+    }
+  ],
+  "bo1_ready": [],
+  "bo1_not_ready": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "bo3_ready": [],
+  "bo3_not_ready": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "sha256": {
+    "deck_files": {
+      "deck_01_Red-Yellow.json": "e5b913f33e292a6aa10f064866b0ea587c6500f056112c7d56993ba73a1c7283",
+      "deck_02_Green-Red.json": "8e5e725b75387fbca3baa48acfeabbe53bd8e8d8c3b85fd16d853c5c9ed38ad6",
+      "deck_03_Blue-Green.json": "af0286f50cc6c9af3c0c63d1994cba259b61c85f63060031347d3b45f656d96c",
+      "deck_04_Blue-Red.json": "c6ec6bb7b8f5b56e242c3df7d7569c79c37a14382ec6907cf28b994b1f3a7188",
+      "deck_05_Blue-Yellow.json": "80e6bba7da8ebdb214a6dcc3f6f60b26c6747c91d546915b1a8e5fdae55e1d9f",
+      "deck_06_Yellow.json": "2fc971818adb47f6572a357b7545bfa1e97dac6e0e23c50311e50e1001d537af",
+      "deck_07_Green-Yellow.json": "8fc67a49d0365ce2bfe21f6747ed548bc2d3a7bbb2fb85a91b67cc50a74018bf",
+      "deck_08_Blue.json": "7e3ca8217e83dc21c0658ff32de1351dcb59f95e2979ff36441512423fe2872e",
+      "deck_09_Green-Red-Yellow.json": "adc2e3c3b4c6be893e20183807a87206fc42f454f346be756086dd7c29f16c8b",
+      "deck_10_Green.json": "b81aed4d1dda1e21c1c8c5c3fae4deb47ce10b3d78ff5b5c87d38104fe4f4d0f",
+      "deck_11_Blue-Green-Red.json": "a256f5a5c6c1d7d418df134253997cef1045cd873401741829418dc93dbbcbae",
+      "deck_12_Blue-Green-Yellow.json": "12bcabc21cd7c855ea1b199fe27762581a66c71795fb3e238de39a45240d354a",
+      "deck_13_Blue-Red-Yellow.json": "b722fe74077d5a3ce61ae7330a5e1937fdc2516977208ca69611b0e9e3337757",
+      "deck_14_Green-Red.json": "ffedb3dae9f6afb3f12894e49b37ba4f7c4d0112b7e7f1a6727976d09c060ab4",
+      "deck_15_Blue-Green-1.json": "8d52f77bc8b14f63219fd579ce5d92cb130d7226e9519c95dd341ed517b6e63b",
+      "deck_16_Red.json": "0c9f7d77a03fea354497c35d2a0b80394d1fe6eb10273007b68072a14ea4a9da",
+      "deck_17_Yellow.json": "1507e25b6c26fc1a6e9354592d3f025e2b59770ca9894fef6c136e455d6115e7",
+      "deck_18_Blue-Yellow-1.json": "a29ebd1056044bd9618d0ac3ededf6da16d9d901d54d6cfb1919f8f3cdd3e5e0",
+      "deck_19_Blue-Green-2.json": "a50498f2bd8f9580e3ff0c01b6544052d2ac71ec3b24a6d4ab692640e7174d91",
+      "deck_20_Blue-Red-1.json": "b7af84bf9ed054bd46da82c4c150079d6f213d8c1ced67d27f100fae4fabae44",
+      "deck_21_Blue-Red-2.json": "f92746540d76baa21dcf5c2f4eea7d9c0b34d949476deda8b9bd90d3c80f11cd",
+      "deck_22_Green.json": "e8ec77c677ea59a404d06dc2e00e745a54678e5f955a4a337e354dd640509b38",
+      "deck_23_Green-Yellow.json": "c69825ffc11da217bf2f82ce18198e6e1ff2404bf093bde3459f8a2337142279",
+      "deck_24_Blue-Yellow-2.json": "c0b63f6663eb6c5baa53fa8216022adfc234b6762183b2f359c4251d503435ce"
+    },
+    "db_files": {
+      "Legend": "8ded4fa58a1fa7246bc4d676bf1e19e4c42a5b4de762e37d66552c636b263d59",
+      "Unit": "cda41d67c241f5649be7005ea849c5cbb0f6364b2966aa7fc82c6c76dc583e3d",
+      "Gear": "a14a45c9b11bf4efb1ae26dfedbab4c70d5e465809142c2fdc889f2aa0aa0c03",
+      "Program": "26b9655076ecc2a3536a3dfb415056cf35650b0c36df924245c9f6f4e512c62d"
+    },
+    "rules_spec": "c9bf3183509c473ad9904e57f4bc21ccd9a532b44ddf29cd117ecdaebe88c353",
+    "engine_deck_py": "ceddfff182871931e186ba3f1015ab7cbd592f10f04b297cdfb5a75bff9aab53",
+    "engine_loader_py": "603b360e28efa10e10b97648dbdd6d0c9bc1de4a47c8a3c2a69d603b15b14651"
+  }
+}

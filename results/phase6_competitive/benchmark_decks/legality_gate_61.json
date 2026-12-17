@@ -1,0 +1,185 @@
+[
+ {
+  "label": "deck_01_Red-Yellow.json",
+  "file": "deck_01_Red-Yellow.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Dum Dum - Maelstrom Triggerman",
+   "River Ward - Detective on the Hunt",
+   "Royce - Psycho on the Edge"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_02_Green-Red.json",
+  "file": "deck_02_Green-Red.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Saburo Arasaka - Stubborn Patriarch",
+   "Yorinobu Arasaka - Embracing Destruction",
+   "Goro Takemura - Hands Unclean"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_03_Blue-Green.json",
+  "file": "deck_03_Blue-Green.json",
+  "legal": false,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Alt Cunningham - Soulkiller Architect",
+   "Hanako Arasaka - Daughter of the Emperor",
+   "Jackie Welles - Pour One Out For Me"
+  ],
+  "issues": [
+   "UNKNOWN_CARD: 'Jackie Welles - Pour One Out For Me' is not in the card database",
+   "RAM_LIMIT: Maman Brigitte - Spirit of Death needs 4 Blue RAM; Legends provide 2",
+   "RAM_LIMIT: MT0D12 Flathead needs 3 Blue RAM; Legends provide 2",
+   "RAM_LIMIT: Pyramid Song needs 3 Blue RAM; Legends provide 2",
+   "RAM_LIMIT: Les Élémens needs 4 Blue RAM; Legends provide 2"
+  ]
+ },
+ {
+  "label": "deck_04_Blue-Red.json",
+  "file": "deck_04_Blue-Red.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Alt Cunningham - Soulkiller Architect",
+   "Judy Álvarez - Braindance Maestro",
+   "V - Streetkid"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_05_Blue-Yellow.json",
+  "file": "deck_05_Blue-Yellow.json",
+  "legal": false,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Jackie Welles - Pour One Out For Me",
+   "Viktor Vektor - Sit Down and Relax",
+   "V - Corporate Exile"
+  ],
+  "issues": [
+   "UNKNOWN_CARD: 'Jackie Welles - Pour One Out For Me' is not in the card database",
+   "RAM_LIMIT: Evelyn Parker - Scheming Siren needs 3 Blue RAM; Legends provide 2",
+   "RAM_LIMIT: MT0D12 Flathead needs 3 Blue RAM; Legends provide 2"
+  ]
+ },
+ {
+  "label": "deck_06_Yellow.json",
+  "file": "deck_06_Yellow.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Muamar Reyes - El Capitán",
+   "River Ward - Detective on the Hunt",
+   "Rogue Amendiares - Preem Solo"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_07_Green-Yellow.json",
+  "file": "deck_07_Green-Yellow.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Dum Dum - Maelstrom Triggerman",
+   "Panam Palmer - Nomad Cavalry",
+   "River Ward - Detective on the Hunt"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_08_Blue.json",
+  "file": "deck_08_Blue.json",
+  "legal": false,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Evelyn Parker - Beautiful Enigma",
+   "Judy Álvarez - Braindance Maestro",
+   "V - Corporate Exile"
+  ],
+  "issues": [
+   "UNKNOWN_CARD: 'Delamain: Rideshare AI' is not in the card database"
+  ]
+ },
+ {
+  "label": "deck_09_Green-Red-Yellow.json",
+  "file": "deck_09_Green-Red-Yellow.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Panam Palmer - Nomad Cavalry",
+   "River Ward - Detective on the Hunt",
+   "Adam Smasher - Ender of Legends"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_10_Green.json",
+  "file": "deck_10_Green.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Goro Takemura - Vengeful Bodyguard",
+   "Hanako Arasaka - Daughter of the Emperor",
+   "Padre - Man of the Cross"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_11_Blue-Green-Red.json",
+  "file": "deck_11_Blue-Green-Red.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Dexter DeShawn - Off the Grid",
+   "Padre - Man of the Cross",
+   "Wakako Okada - Peace and Harmony"
+  ],
+  "issues": []
+ },
+ {
+  "label": "deck_12_Blue-Green-Yellow.json",
+  "file": "deck_12_Blue-Green-Yellow.json",
+  "legal": false,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Evelyn Parker - Beautiful Enigma",
+   "Goro Takemura - Vengeful Bodyguard",
+   "Muamar Reyes - El Capitán"
+  ],
+  "issues": [
+   "RAM_LIMIT: Zetatech Berserk needs 4 Green RAM; Legends provide 2"
+  ]
+ },
+ {
+  "label": "deck_13_Blue-Red-Yellow.json",
+  "file": "deck_13_Blue-Red-Yellow.json",
+  "legal": true,
+  "main_total": 40,
+  "side_total": 0,
+  "legends": [
+   "Dexter DeShawn - Off the Grid",
+   "Muamar Reyes - El Capitán",
+   "Wakako Okada - Peace and Harmony"
+  ],
+  "issues": []
+ }
+]

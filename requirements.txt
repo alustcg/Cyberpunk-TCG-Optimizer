@@ -1,0 +1,9 @@
+# The game engine, agents, tournaments, optimiser and app need only the Python standard library.
+# Training the learned evaluator needs these:
+numpy
+scipy
+scikit-learn
+# Tests:
+pytest
+# Optional: a neural-network evaluator on your GPU (not yet used by the code)
+# torch

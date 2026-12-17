@@ -1,0 +1,38 @@
+{
+  "legends": [
+    "River Ward: Detective on the Hunt",
+    "Rogue Amendiares: Preem Solo",
+    "V: Corporate Exile"
+  ],
+  "main": {
+    "Adrenaline Converter": 3,
+    "Bootleg Black Sapphire Show": 3,
+    "Chrome Reverie": 3,
+    "Dexter DeShawn: One Last Chance": 3,
+    "Floor It": 3,
+    "Live with the Aftermath": 3,
+    "MaxTac Suppression Team": 3,
+    "Mox Inciters": 3,
+    "Nocturne OP55 N1": 3,
+    "Placide: Voodoo Sentinel": 3,
+    "Safety Override": 3,
+    "Zetatech Faceplate": 3,
+    "Lizzy Wizzy: Delicate Weapon": 2,
+    "Psycho Squad": 2,
+    "Augmented Negotiators": 1
+  },
+  "sideboard": {
+    "Caliber: Totentanz's Top Dog": 2,
+    "Heywood Ripperdoc": 2,
+    "Modded Kusanagi": 1
+  },
+  "_provenance": {
+    "submission_no": 18,
+    "phase": "6.2",
+    "colours": [
+      "Blue",
+      "Yellow"
+    ],
+    "unresolved_names": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "legends": [
+    "Jackie Welles: Mama's Favorite",
+    "Padre: Man of the Cross",
+    "V: Streetkid"
+  ],
+  "main": {
+    "(Don't Fear) The Reaper": 3,
+    "Mantis Blades": 3,
+    "MaxTac AV": 3,
+    "MaxTac Squadron": 3,
+    "Memory Relapse": 3,
+    "Meredith Stout: Stone Cold Corpo": 3,
+    "Overwatch: Panam's Gift": 3,
+    "Riot Shield": 3,
+    "Sandevistan": 3,
+    "Wild in the Streets": 3,
+    "Johnny Silverhand: Never Stop Fighting": 2,
+    "Peace Offering": 2,
+    "Pepe Najarro: Working Doubles": 2,
+    "Satori: Sword of Saburo": 2,
+    "Synapse Burnout": 2,
+    "Corpo Security": 1
+  },
+  "sideboard": {
+    "Detonate": 2,
+    "Royce: Don't Call Me Simon": 2,
+    "Take Control": 2
+  },
+  "_provenance": {
+    "submission_no": 14,
+    "phase": "6.2",
+    "colours": [
+      "Green",
+      "Red"
+    ],
+    "unresolved_names": []
+  }
+}

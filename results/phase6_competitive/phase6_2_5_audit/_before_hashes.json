@@ -1,0 +1,494 @@
+{
+  "data_csvs": [
+    {
+      "file": "data\\Gear.csv",
+      "sha256": "a14a45c9b11bf4ef",
+      "size": 4463,
+      "mtime": 1797068581.2783406
+    },
+    {
+      "file": "data\\Legend.csv",
+      "sha256": "8ded4fa58a1fa724",
+      "size": 7960,
+      "mtime": 1797072735.4301121
+    },
+    {
+      "file": "data\\Program.csv",
+      "sha256": "26b9655076ecc2a3",
+      "size": 7364,
+      "mtime": 1797068584.9382467
+    },
+    {
+      "file": "data\\Unit.csv",
+      "sha256": "cda41d67c241f564",
+      "size": 17301,
+      "mtime": 1797068576.57538
+    }
+  ],
+  "benchmark_decks": [
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_01_Red-Yellow.json",
+      "sha256": "e5b913f33e292a6a",
+      "size": 811,
+      "mtime": 1797117240.8805215
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_02_Green-Red.json",
+      "sha256": "8e5e725b75387fbc",
+      "size": 657,
+      "mtime": 1797117240.8810213
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_03_Blue-Green.json",
+      "sha256": "af0286f50cc6c9af",
+      "size": 651,
+      "mtime": 1797117240.8810213
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_04_Blue-Red.json",
+      "sha256": "c6ec6bb7b8f5b56e",
+      "size": 726,
+      "mtime": 1797117240.8810213
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_05_Blue-Yellow.json",
+      "sha256": "80e6bba7da8ebdb2",
+      "size": 696,
+      "mtime": 1797117240.882026
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_06_Yellow.json",
+      "sha256": "2fc971818adb47f6",
+      "size": 690,
+      "mtime": 1797117240.882026
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_07_Green-Yellow.json",
+      "sha256": "8fc67a49d0365ce2",
+      "size": 730,
+      "mtime": 1797117240.8825316
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_08_Blue.json",
+      "sha256": "7e3ca8217e83dc21",
+      "size": 1135,
+      "mtime": 1797117240.8825316
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_09_Green-Red-Yellow.json",
+      "sha256": "adc2e3c3b4c6be89",
+      "size": 719,
+      "mtime": 1797117240.8825316
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_10_Green.json",
+      "sha256": "b81aed4d1dda1e21",
+      "size": 799,
+      "mtime": 1797117240.8835351
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_11_Blue-Green-Red.json",
+      "sha256": "a256f5a5c6c1d7d4",
+      "size": 676,
+      "mtime": 1797117240.8840399
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_12_Blue-Green-Yellow.json",
+      "sha256": "12bcabc21cd7c855",
+      "size": 571,
+      "mtime": 1797117240.8840399
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_13_Blue-Red-Yellow.json",
+      "sha256": "b722fe74077d5a3c",
+      "size": 643,
+      "mtime": 1797117240.884539
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_14_Green-Red.json",
+      "sha256": "ffedb3dae9f6afb3",
+      "size": 892,
+      "mtime": 1797119279.604887
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_15_Blue-Green-1.json",
+      "sha256": "8d52f77bc8b14f63",
+      "size": 1026,
+      "mtime": 1797119279.6053863
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_16_Red.json",
+      "sha256": "0c9f7d77a03fea35",
+      "size": 749,
+      "mtime": 1797119279.605886
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_17_Yellow.json",
+      "sha256": "1507e25b6c26fc1a",
+      "size": 972,
+      "mtime": 1797119279.606386
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_18_Blue-Yellow-1.json",
+      "sha256": "a29ebd1056044bd9",
+      "size": 899,
+      "mtime": 1797119279.606886
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_19_Blue-Green-2.json",
+      "sha256": "a50498f2bd8f9580",
+      "size": 919,
+      "mtime": 1797119279.606886
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_20_Blue-Red-1.json",
+      "sha256": "b7af84bf9ed054bd",
+      "size": 876,
+      "mtime": 1797119279.607386
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_21_Blue-Red-2.json",
+      "sha256": "f92746540d76baa2",
+      "size": 917,
+      "mtime": 1797119279.607886
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_22_Green.json",
+      "sha256": "e8ec77c677ea59a4",
+      "size": 755,
+      "mtime": 1797119279.608386
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_23_Green-Yellow.json",
+      "sha256": "c69825ffc11da217",
+      "size": 944,
+      "mtime": 1797119279.608386
+    },
+    {
+      "file": "results\\phase6_competitive\\benchmark_decks\\deck_24_Blue-Yellow-2.json",
+      "sha256": "c0b63f6663eb6c5b",
+      "size": 972,
+      "mtime": 1797119279.608886
+    }
+  ],
+  "src_ctcg": [
+    {
+      "file": "src\\ctcg\\__init__.py",
+      "sha256": "e3b0c44298fc1c14",
+      "size": 0,
+      "mtime": 1796883873.102376
+    },
+    {
+      "file": "src\\ctcg\\agents\\__init__.py",
+      "sha256": "2ecc299cd8615d6a",
+      "size": 1393,
+      "mtime": 1796883873.1088932
+    },
+    {
+      "file": "src\\ctcg\\agents\\basic.py",
+      "sha256": "c62194ac8429cdfa",
+      "size": 299,
+      "mtime": 1796883873.114408
+    },
+    {
+      "file": "src\\ctcg\\agents\\common.py",
+      "sha256": "c7b7e54c984826f1",
+      "size": 12005,
+      "mtime": 1796883873.1229403
+    },
+    {
+      "file": "src\\ctcg\\agents\\features.py",
+      "sha256": "ccfb5db8db6e4621",
+      "size": 1938,
+      "mtime": 1796883873.1294663
+    },
+    {
+      "file": "src\\ctcg\\agents\\greedy.py",
+      "sha256": "85a3f98f38d4c5f1",
+      "size": 2738,
+      "mtime": 1796883873.1359766
+    },
+    {
+      "file": "src\\ctcg\\agents\\learned.py",
+      "sha256": "be847d7ed3421d2b",
+      "size": 8387,
+      "mtime": 1796883873.144001
+    },
+    {
+      "file": "src\\ctcg\\agents\\mcts.py",
+      "sha256": "a2b5bd0b45521649",
+      "size": 3530,
+      "mtime": 1796883873.150009
+    },
+    {
+      "file": "src\\ctcg\\agents\\tune.py",
+      "sha256": "e146c246bc155e6f",
+      "size": 4951,
+      "mtime": 1796883873.1575289
+    },
+    {
+      "file": "src\\ctcg\\cards\\__init__.py",
+      "sha256": "a831112cf25f60a0",
+      "size": 449,
+      "mtime": 1796883873.1635413
+    },
+    {
+      "file": "src\\ctcg\\cards\\deck.py",
+      "sha256": "ceddfff182871931",
+      "size": 4953,
+      "mtime": 1796883873.1710622
+    },
+    {
+      "file": "src\\ctcg\\cards\\deckgen.py",
+      "sha256": "fe20275b2f6bcec0",
+      "size": 1955,
+      "mtime": 1796883873.178082
+    },
+    {
+      "file": "src\\ctcg\\cards\\deckio.py",
+      "sha256": "87aa3e85570e0aaf",
+      "size": 1010,
+      "mtime": 1796883873.1861007
+    },
+    {
+      "file": "src\\ctcg\\cards\\loader.py",
+      "sha256": "603b360e28efa10e",
+      "size": 5896,
+      "mtime": 1796883873.1926162
+    },
+    {
+      "file": "src\\ctcg\\cards\\models.py",
+      "sha256": "f8d2bc9f3d867e15",
+      "size": 2038,
+      "mtime": 1796883873.200143
+    },
+    {
+      "file": "src\\ctcg\\cards\\report.py",
+      "sha256": "7fd87be4cf83a1bc",
+      "size": 1026,
+      "mtime": 1796883873.207664
+    },
+    {
+      "file": "src\\ctcg\\cards\\validate.py",
+      "sha256": "cf58016c7cdee73c",
+      "size": 3483,
+      "mtime": 1796883873.2141757
+    },
+    {
+      "file": "src\\ctcg\\engine\\__init__.py",
+      "sha256": "11b9fa269b4a5a3e",
+      "size": 335,
+      "mtime": 1796883873.2212
+    },
+    {
+      "file": "src\\ctcg\\engine\\abilities.py",
+      "sha256": "f823fa63fe41fba2",
+      "size": 9928,
+      "mtime": 1796883873.227711
+    },
+    {
+      "file": "src\\ctcg\\engine\\abilities_legends.py",
+      "sha256": "e054930b01154275",
+      "size": 12244,
+      "mtime": 1796883873.2352264
+    },
+    {
+      "file": "src\\ctcg\\engine\\abilities_units.py",
+      "sha256": "a9fcf624d9caaf48",
+      "size": 19528,
+      "mtime": 1796883873.2422445
+    },
+    {
+      "file": "src\\ctcg\\engine\\actions.py",
+      "sha256": "2ec0e70a9709c42c",
+      "size": 1742,
+      "mtime": 1796883873.2492673
+    },
+    {
+      "file": "src\\ctcg\\engine\\effects.py",
+      "sha256": "eb02823d091e4b65",
+      "size": 628,
+      "mtime": 1796883873.2567985
+    },
+    {
+      "file": "src\\ctcg\\engine\\fx.py",
+      "sha256": "35f5dad65e5f2f32",
+      "size": 9889,
+      "mtime": 1796883873.2638197
+    },
+    {
+      "file": "src\\ctcg\\engine\\game.py",
+      "sha256": "7dbaf0710bb1ddba",
+      "size": 51914,
+      "mtime": 1796883873.2713542
+    },
+    {
+      "file": "src\\ctcg\\engine\\programs.py",
+      "sha256": "1078c9d1750e66ec",
+      "size": 14153,
+      "mtime": 1796883873.2778766
+    },
+    {
+      "file": "src\\ctcg\\engine\\state.py",
+      "sha256": "ca300bfb65d8e4ee",
+      "size": 3286,
+      "mtime": 1796883873.2848828
+    },
+    {
+      "file": "src\\ctcg\\engine\\steps.py",
+      "sha256": "15bb61b19aa2b96a",
+      "size": 6268,
+      "mtime": 1796883873.2919126
+    },
+    {
+      "file": "src\\ctcg\\optim\\__init__.py",
+      "sha256": "e3b0c44298fc1c14",
+      "size": 0,
+      "mtime": 1796883873.2974403
+    },
+    {
+      "file": "src\\ctcg\\optim\\genome.py",
+      "sha256": "7fbdc93616300d58",
+      "size": 5664,
+      "mtime": 1796883873.304983
+    },
+    {
+      "file": "src\\ctcg\\optim\\matchup.py",
+      "sha256": "d374b25fd0be4f4b",
+      "size": 5651,
+      "mtime": 1797085919.6953397
+    },
+    {
+      "file": "src\\ctcg\\optim\\optimiser.py",
+      "sha256": "a783ad38f8a4737a",
+      "size": 17739,
+      "mtime": 1797085914.4770727
+    },
+    {
+      "file": "src\\ctcg\\sim\\__init__.py",
+      "sha256": "e3b0c44298fc1c14",
+      "size": 0,
+      "mtime": 1796883873.3250785
+    },
+    {
+      "file": "src\\ctcg\\sim\\benchmark.py",
+      "sha256": "c0e2a10f163ed387",
+      "size": 2623,
+      "mtime": 1796883873.3326006
+    },
+    {
+      "file": "src\\ctcg\\sim\\match.py",
+      "sha256": "081e0444800d8c2d",
+      "size": 5796,
+      "mtime": 1797085874.0394375
+    },
+    {
+      "file": "src\\ctcg\\sim\\runner.py",
+      "sha256": "4a806e15c49d8d8a",
+      "size": 1270,
+      "mtime": 1796883873.346191
+    },
+    {
+      "file": "src\\ctcg\\sim\\tournament.py",
+      "sha256": "541164fc77b5329c",
+      "size": 8557,
+      "mtime": 1796883873.3532114
+    },
+    {
+      "file": "src\\ctcg\\ui\\__init__.py",
+      "sha256": "e3b0c44298fc1c14",
+      "size": 0,
+      "mtime": 1796883873.3592372
+    },
+    {
+      "file": "src\\ctcg\\ui\\__main__.py",
+      "sha256": "ddd60a1df996b2b7",
+      "size": 33,
+      "mtime": 1796883873.3652518
+    },
+    {
+      "file": "src\\ctcg\\ui\\describe.py",
+      "sha256": "0262e3492373eb1f",
+      "size": 4203,
+      "mtime": 1796883873.3722684
+    },
+    {
+      "file": "src\\ctcg\\ui\\server.py",
+      "sha256": "6e835871b0b0d47f",
+      "size": 16406,
+      "mtime": 1796883873.3793104
+    },
+    {
+      "file": "src\\ctcg\\ui\\trace.py",
+      "sha256": "5c6d7fc82c9f6f2f",
+      "size": 1938,
+      "mtime": 1796883873.3863213
+    }
+  ],
+  "phase624": [
+    {
+      "file": "results\\phase6_competitive\\phase6_2_4_generate_outputs.py",
+      "sha256": "321a6886b46550f2",
+      "size": 21382,
+      "mtime": 1797151144.061057
+    },
+    {
+      "file": "results\\phase6_competitive\\PHASE6_2_4_INDEPENDENT_CORRECTION_REPORT.md",
+      "sha256": "a6bff3b6c06d81b1",
+      "size": 11269,
+      "mtime": 1797151145.7877574
+    },
+    {
+      "file": "results\\phase6_competitive\\PHASE6_2_4_STRUCTURED_RESULTS.json",
+      "sha256": "f37ba48d01214e21",
+      "size": 56349,
+      "mtime": 1797150942.0501113
+    },
+    {
+      "file": "results\\phase6_competitive\\PHASE6_2_4_VERIFIED_DECK_POOL.csv",
+      "sha256": "a2762b3e8480c159",
+      "size": 5457,
+      "mtime": 1797151145.7872574
+    },
+    {
+      "file": "results\\phase6_competitive\\phase6_2_4_verify.py",
+      "sha256": "a19f7880c1b2b1b9",
+      "size": 17412,
+      "mtime": 1797150940.1679914
+    }
+  ],
+  "phase624_scripts": [
+    {
+      "file": "results\\phase6_competitive\\phase6_2_4_verify.py",
+      "sha256": "a19f7880c1b2b1b9",
+      "size": 17412,
+      "mtime": 1797150940.1679914
+    }
+  ],
+  "phase625_audit": [
+    {
+      "file": "results\\phase6_competitive\\phase6_2_5_audit\\p625_audit.py",
+      "sha256": "c10d90f51fc3e86b",
+      "size": 25666,
+      "mtime": 1797151956.851891
+    },
+    {
+      "file": "results\\phase6_competitive\\phase6_2_5_audit\\PHASE6_2_5_STRUCTURED_RESULTS.json",
+      "sha256": "86f84d4bd70a5f4b",
+      "size": 317882,
+      "mtime": 1797151958.8457923
+    },
+    {
+      "file": "results\\phase6_competitive\\phase6_2_5_audit\\PHASE6_2_5_VALIDATION_REPORT.md",
+      "sha256": "a8eb3918fb1d408e",
+      "size": 2411,
+      "mtime": 1797151958.8516073
+    },
+    {
+      "file": "results\\phase6_competitive\\phase6_2_5_audit\\probe_loader.py",
+      "sha256": "11b19db8184da76d",
+      "size": 1115,
+      "mtime": 1797152019.6344328
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "legends": [
+  "V - Streetkid",
+  "Dexter DeShawn - Off the Grid",
+  "Kerry Eurodyne - Axe, Attitude, Audience"
+ ],
+ "main": {
+  "Satori - Sword of Saburo": 1,
+  "Appetite for Destruction": 2,
+  "Meredith Stout - Stone Cold Corpo": 3,
+  "Mandibular Upgrade": 1,
+  "Octant": 2,
+  "Kerry Eurodyne - The Last Rockerboy": 2,
+  "Viktor Vektor - You Might Feel a Little Pinch": 2,
+  "Maelstrom Goons": 1,
+  "Rockn' Rockerboy": 1,
+  "Chrome Fang": 2,
+  "The Heist": 1,
+  "Afterparty at Lizzie's": 1,
+  "Ruthless Lowlife": 1,
+  "Trauma Team Operatives": 1,
+  "Viktor Vektor - Drop Your Illusions": 1,
+  "Arasaka Emergency Radioport": 3,
+  "Cyberpsychosis": 3,
+  "Caliber - Totentanz's Top Dog": 1,
+  "Jackie Welles - Ride or Die Choom": 1,
+  "Zetatech Faceplate": 1,
+  "Bonnie and Clyde": 1,
+  "Shattered Memories": 1,
+  "Royce - Don't Call Me Simon": 1,
+  "Mantis Blades": 1,
+  "La Llorona - Ghost of the Past": 1,
+  "Secondhand Bombus": 2,
+  "Japantown Jonin": 1,
+  "V - Roamer of the Badlands": 1
+ },
+ "sideboard": {
+  "Industrial Assembly": 1,
+  "MaxTac Suppression Team": 2,
+  "Mantis Blades": 1,
+  "Rockn' Rockerboy": 1,
+  "Bonnie and Clyde": 1,
+  "La Llorona - Ghost of the Past": 1
+ }
+}

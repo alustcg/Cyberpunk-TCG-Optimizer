@@ -1,0 +1,25 @@
+{
+  "legends": [
+    "Saburo Arasaka - Stubborn Patriarch",
+    "Yorinobu Arasaka - Embracing Destruction",
+    "Goro Takemura - Hands Unclean"
+  ],
+  "main": {
+    "Field Operator": 3,
+    "La Llorona - Ghost of the Past": 2,
+    "Swordwise Huscle": 3,
+    "Goro Takemura - Losing His Way": 3,
+    "MaxTac AV": 2,
+    "Minotaur": 2,
+    "Sandayu Oda - Hanako's Guardian": 3,
+    "Arasaka Emergency Radioport": 3,
+    "Satori - Sword of Saburo": 3,
+    "Sandevistan": 3,
+    "Detonate": 3,
+    "Industrial Assembly": 3,
+    "Peace Offering": 3,
+    "Corporate Surveillance": 2,
+    "Wild in the Streets": 2
+  },
+  "sideboard": {}
+}

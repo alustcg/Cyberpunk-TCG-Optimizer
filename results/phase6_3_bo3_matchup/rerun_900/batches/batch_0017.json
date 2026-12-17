@@ -1,0 +1,907 @@
+{
+  "batch_index": 17,
+  "timestamp": "2026-12-13T15:22:08.977462+00:00",
+  "match_count": 50,
+  "matches": [
+    {
+      "seed": 6400010,
+      "attempts": 1,
+      "ms": 4579,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r10",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 10,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:18:52.783619+00:00"
+    },
+    {
+      "seed": 6401011,
+      "attempts": 1,
+      "ms": 4683,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r11",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 11,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:18:57.467096+00:00"
+    },
+    {
+      "seed": 6400012,
+      "attempts": 1,
+      "ms": 3833,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r12",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 12,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:01.300700+00:00"
+    },
+    {
+      "seed": 6401013,
+      "attempts": 1,
+      "ms": 3488,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r13",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 13,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:04.789073+00:00"
+    },
+    {
+      "seed": 6400014,
+      "attempts": 1,
+      "ms": 4335,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r14",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 14,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:09.124536+00:00"
+    },
+    {
+      "seed": 6401015,
+      "attempts": 1,
+      "ms": 4483,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r15",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 15,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:13.607642+00:00"
+    },
+    {
+      "seed": 6400016,
+      "attempts": 1,
+      "ms": 4339,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r16",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 16,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:17.946874+00:00"
+    },
+    {
+      "seed": 6401017,
+      "attempts": 1,
+      "ms": 5022,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r17",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 17,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:22.969050+00:00"
+    },
+    {
+      "seed": 6400018,
+      "attempts": 1,
+      "ms": 6225,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r18",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 18,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:29.194901+00:00"
+    },
+    {
+      "seed": 6401019,
+      "attempts": 1,
+      "ms": 3876,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r19",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 19,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:33.071021+00:00"
+    },
+    {
+      "seed": 6400020,
+      "attempts": 1,
+      "ms": 5787,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r20",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 20,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:38.859019+00:00"
+    },
+    {
+      "seed": 6401021,
+      "attempts": 1,
+      "ms": 9043,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r21",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 21,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:47.902120+00:00"
+    },
+    {
+      "seed": 6400022,
+      "attempts": 1,
+      "ms": 4587,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r22",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 22,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:52.489298+00:00"
+    },
+    {
+      "seed": 6401023,
+      "attempts": 1,
+      "ms": 1082,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r23",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 23,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:53.572186+00:00"
+    },
+    {
+      "seed": 6400024,
+      "attempts": 1,
+      "ms": 3750,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r24",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 24,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:19:57.322343+00:00"
+    },
+    {
+      "seed": 6401025,
+      "attempts": 1,
+      "ms": 3205,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r25",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 25,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:00.528087+00:00"
+    },
+    {
+      "seed": 6400026,
+      "attempts": 1,
+      "ms": 4826,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r26",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 26,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:05.354811+00:00"
+    },
+    {
+      "seed": 6401027,
+      "attempts": 1,
+      "ms": 8687,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r27",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 27,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:14.042274+00:00"
+    },
+    {
+      "seed": 6400028,
+      "attempts": 1,
+      "ms": 2967,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "13-19-o0-r28",
+      "player0_deck": 13,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 28,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:17.009782+00:00"
+    },
+    {
+      "seed": 6401029,
+      "attempts": 1,
+      "ms": 3991,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-13-o1-r29",
+      "player0_deck": 19,
+      "player1_deck": 13,
+      "orientation": 1,
+      "repetition": 29,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:21.001185+00:00"
+    },
+    {
+      "seed": 6500000,
+      "attempts": 1,
+      "ms": 2915,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r00",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 0,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:23.916989+00:00"
+    },
+    {
+      "seed": 6501001,
+      "attempts": 1,
+      "ms": 1728,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r01",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 1,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:25.645518+00:00"
+    },
+    {
+      "seed": 6500002,
+      "attempts": 1,
+      "ms": 3418,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r02",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 2,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:29.064055+00:00"
+    },
+    {
+      "seed": 6501003,
+      "attempts": 1,
+      "ms": 3797,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r03",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 3,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:32.861875+00:00"
+    },
+    {
+      "seed": 6500004,
+      "attempts": 1,
+      "ms": 2105,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r04",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 4,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:34.967705+00:00"
+    },
+    {
+      "seed": 6501005,
+      "attempts": 1,
+      "ms": 2095,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r05",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 5,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:37.062731+00:00"
+    },
+    {
+      "seed": 6500006,
+      "attempts": 1,
+      "ms": 4042,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r06",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 6,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:41.105128+00:00"
+    },
+    {
+      "seed": 6501007,
+      "attempts": 1,
+      "ms": 1313,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r07",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 7,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:42.418835+00:00"
+    },
+    {
+      "seed": 6500008,
+      "attempts": 1,
+      "ms": 6102,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r08",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 8,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:48.521235+00:00"
+    },
+    {
+      "seed": 6501009,
+      "attempts": 1,
+      "ms": 3259,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r09",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 9,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:51.781100+00:00"
+    },
+    {
+      "seed": 6500010,
+      "attempts": 1,
+      "ms": 6068,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r10",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 10,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:57.849576+00:00"
+    },
+    {
+      "seed": 6501011,
+      "attempts": 1,
+      "ms": 1707,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r11",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 11,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:20:59.557317+00:00"
+    },
+    {
+      "seed": 6500012,
+      "attempts": 1,
+      "ms": 2860,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r12",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 12,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:02.417920+00:00"
+    },
+    {
+      "seed": 6501013,
+      "attempts": 1,
+      "ms": 3388,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r13",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 13,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:05.806113+00:00"
+    },
+    {
+      "seed": 6500014,
+      "attempts": 1,
+      "ms": 1335,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r14",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 14,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:07.141380+00:00"
+    },
+    {
+      "seed": 6501015,
+      "attempts": 1,
+      "ms": 4383,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r15",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 15,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:11.525173+00:00"
+    },
+    {
+      "seed": 6500016,
+      "attempts": 1,
+      "ms": 4847,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r16",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 16,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:16.372520+00:00"
+    },
+    {
+      "seed": 6501017,
+      "attempts": 1,
+      "ms": 5746,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r17",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 17,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:22.118870+00:00"
+    },
+    {
+      "seed": 6500018,
+      "attempts": 1,
+      "ms": 3165,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r18",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 18,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:25.284160+00:00"
+    },
+    {
+      "seed": 6501019,
+      "attempts": 1,
+      "ms": 2885,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r19",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 19,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:28.170063+00:00"
+    },
+    {
+      "seed": 6500020,
+      "attempts": 1,
+      "ms": 5342,
+      "winner": 0,
+      "score": [
+        2,
+        0
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r20",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 20,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:33.512120+00:00"
+    },
+    {
+      "seed": 6501021,
+      "attempts": 1,
+      "ms": 4757,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r21",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 21,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:38.269195+00:00"
+    },
+    {
+      "seed": 6500022,
+      "attempts": 1,
+      "ms": 3200,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r22",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 22,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:41.470055+00:00"
+    },
+    {
+      "seed": 6501023,
+      "attempts": 1,
+      "ms": 1806,
+      "winner": 1,
+      "score": [
+        0,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r23",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 23,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:43.276897+00:00"
+    },
+    {
+      "seed": 6500024,
+      "attempts": 1,
+      "ms": 3619,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r24",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 24,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:46.896693+00:00"
+    },
+    {
+      "seed": 6501025,
+      "attempts": 1,
+      "ms": 4616,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r25",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 25,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:51.512734+00:00"
+    },
+    {
+      "seed": 6500026,
+      "attempts": 1,
+      "ms": 4612,
+      "winner": 0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r26",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 26,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:21:56.124847+00:00"
+    },
+    {
+      "seed": 6501027,
+      "attempts": 1,
+      "ms": 3997,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r27",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 27,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:22:00.122718+00:00"
+    },
+    {
+      "seed": 6500028,
+      "attempts": 1,
+      "ms": 7278,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "16-19-o0-r28",
+      "player0_deck": 16,
+      "player1_deck": 19,
+      "orientation": 0,
+      "repetition": 28,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:22:07.401332+00:00"
+    },
+    {
+      "seed": 6501029,
+      "attempts": 1,
+      "ms": 1575,
+      "winner": 1,
+      "score": [
+        1,
+        2
+      ],
+      "outcome": "decisive",
+      "key": "19-16-o1-r29",
+      "player0_deck": 19,
+      "player1_deck": 16,
+      "orientation": 1,
+      "repetition": 29,
+      "original_exception": null,
+      "timestamp": "2026-12-13T15:22:08.977205+00:00"
+    }
+  ]
+}

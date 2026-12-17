@@ -1,0 +1,168 @@
+================================================================================
+PHASE 6.2.5 — FINAL SHA-256 MANIFEST (FINAL, post-audit-corrections)
+================================================================================
+Generated: 2026-12-13
+Status: ALL DELIVERABLES AND PROTECTED SOURCES VERIFIED
+
+This manifest records the SHA-256 hashes of all Phase 6.2.5 deliverables
+and all protected source files after the final consistency audit
+corrections (Discrepancy 4: engine/rules sideboard divergence).
+
+================================================================================
+SECTION 1: DELIVERABLE FILES
+================================================================================
+Directory: results/phase6_competitive/phase6_2_5_final_verification/
+
+293a6cd24a01b2481584c82bde548c8839befc7284d41f189c5d4e7ecabf9210   PHASE6_2_5_FINAL_DECK_CLASSIFICATION.csv
+f372e9af84bf3298d8576cc06c413089c2736ab2e0eceaee394a8e7468d43127  PHASE6_2_5_FINAL_DISCREPANCY_RESOLUTION.md
+b9a2dad5e2a7b7bb24f452e0792705e97c5a9feed569c3f9424109eaf9d70d70   PHASE6_2_5_FINAL_ENGINE_DIVERGENCES.csv
+7f3a85a5272ff9f6154d4d11aa603285f05331c359c268432080a1ad8849de4e   PHASE6_2_5_FINAL_LEGEND_LEDGER.csv
+86e3dd5d7a261e2dd3f96e1af7bbb9f2727a4ed3063dbc3de8c6c2d9a77b4144   PHASE6_2_5_FINAL_RAM_AUDIT.csv
+f9129b498a5aa7c776b3456144455ff9c781527f4fd4931c986722dee1316478   PHASE6_2_5_FINAL_RESULTS.json
+e05bf75917f714699852dd8ffb3e6c77b40400548ae59c7901e26a007aff9858   PHASE6_2_5_FINAL_SIDEBOARD_AUDIT.csv
+6c6377ebd96e14a45b28fb4256874702fe350721e067d43eb2c1995435804ccc   PHASE6_2_5_FINAL_VALIDATION_REPORT.md
+f7113b4b53ba567b828362976f75bb8bef61e9fcebe65cf286d6bff9343b859f   PHASE6_2_5_FINAL_VERIFICATION_REPORT.md
+712c708644cf336b45070bfd49fb5a45fc78e59652b00452cda12663e3979ccf   _verify_result.json
+d1f328d5edb2a7320f4e0ae4e8bfc5839c6366abe04165a7152e26ec1c3a79ff   p625_final_verify.py
+3e2bc7d10e53d3b426ec87408798d99444aaa3b5a49ab7c93da7abb8a07a640b   p625_results_raw.json
+
+Note: PHASE6_2_5_FINAL_SHA256_MANIFEST.txt is excluded from its own
+hash (self-reference — any recorded value would change the file).
+All 12 deliverable files listed above are final and verified.
+
+================================================================================
+SECTION 2: PROTECTED SOURCE FILES (READ-ONLY, VERIFIED UNCHANGED)
+================================================================================
+
+ceddfff182871931e186ba3f1015ab7cbd592f10f04b297cdfb5a75bff9aab53   src/ctcg/cards/deck.py
+603b360e28efa10e10b97648dbdd6d0c9bc1de4a47c8a3c2a69d603b15b14651   src/ctcg/cards/loader.py
+f8d2bc9f3d867e159227711879e7fba8729d3ac13d3bd14c0c74d5929c472267   src/ctcg/cards/models.py
+8ded4fa58a1fa7246bc4d676bf1e19e4c42a5b4de762e37d66552c636b263d59   data/Legend.csv
+cda41d67c241f5649be7005ea849c5cbb0f6364b2966aa7fc82c6c76dc583e3d   data/Unit.csv
+a14a45c9b11bf4efb1ae26dfedbab4c70d5e465809142c2fdc889f2aa0aa0c03   data/Gear.csv
+26b9655076ecc2a3536a3dfb415056cf35650b0c36df924245c9f6f4e512c62d   data/Program.csv
+12bcabc21cd7c855ea1b199fe27762581a66c71795fb3e238de39a45240d354a   results/phase6_competitive/benchmark_decks/deck_12_Blue-Green-Yellow.json
+c9bf3183509c473ad9904e57f4bc21ccd9a532b44ddf29cd117ecdaebe88c353   docs/RULES_SPEC.md
+24fb03b1e35bf14745859cbd7da7cc84fe73b397d81df6f9fd376ad9fa28035a   docs/OPTIMISER.md
+1852d6d0f0a4d72fd877e1bd37ef76b5beed4da60ea001c91d15b34729004470   docs/UI.md
+
+All 11 protected source files verified UNCHANGED.
+
+================================================================================
+SECTION 3: CHANGE LOG — AUDIT CORRECTIONS APPLIED
+================================================================================
+
+Discrepancy 4: Engine/Rules Sideboard Divergence (sb=1–6)
+
+  Root cause:
+    - `src/ctcg/cards/deck.py:33` — `SIDEBOARD_SIZES = (0, 7)` is a
+      TUPLE membership test (exactly 0 or exactly 7 only).
+    - `src/ctcg/cards/deck.py:66` — `validate_deck()` enforces this.
+    - `docs/RULES_SPEC.md` contains NO sideboard rule (grep: 0 matches).
+    - User-supplied §3.4.4 text permits 0–7 inclusive (a range).
+    - Divergence: 6 decks (14,17,18,20,22,23) with sb=1–6 are
+      rules-LEGAL but engine-rejected.
+
+  Corrections applied (files modified during audit):
+
+  1. PHASE6_2_5_FINAL_DECK_CLASSIFICATION.csv
+     - 6 rows: `bo1_ready` changed YES→NO (decks 14,17,18,20,22,23)
+     - Final: 12 YES / 12 NO
+
+  2. PHASE6_2_5_FINAL_VERIFICATION_REPORT.md
+     - §1 BO1 column: 6 decks changed YES→NO; BO1/BO3 definition note added
+     - §6 Sideboard: three-source provenance (A/B/C); "engine is sole
+       authority" removed
+     - §7 Exact match: case-insensitive lookup explanation added
+     - §8.3(a) and §8.4: REWRITTEN with corrected 4-category analysis;
+       engine-ready count 18→12
+     - §9: disambiguation added (24 tests = audit assertions, not
+       validate_deck calls)
+
+  3. PHASE6_2_5_FINAL_VALIDATION_REPORT.md
+     - Header: disambiguation block added (what the 24 tests are / are NOT)
+     - Tests 13–16: 18→12 decks BO1/BO3 ready; engine-ready clarification
+
+  4. PHASE6_2_5_FINAL_DISCREPANCY_RESOLUTION.md
+     - Discrepancy 4 appended (full sideboard provenance + corrections)
+     - Prior Discrepancy 3 conclusion marked SUPERSEDED
+
+  5. PHASE6_2_5_FINAL_SHA256_MANIFEST.txt
+     - This file: rewritten with final post-edit hashes
+
+================================================================================
+SECTION 4: FINAL RECONCILED TOTALS
+================================================================================
+
+Rules-based classification (PRESERVED UNCHANGED):
+  LEGAL          : 18 decks (01,02,04,06,07,08,09,10,11,12,13,16,17,18,19,20,22,23)
+  INDETERMINATE  :  5 decks (03,05,15,21,24) — Jackie Welles identity
+  ILLEGAL_RAM    :  1 deck  (12) — Zetatech Berserk GREEN deficit
+  TOTAL          : 24 decks
+
+Engine-readiness (CORRECTED from 18 to 12):
+  LEGAL + engine-ready (sb=0 or 7)       : 12 decks
+    01,02,04,06,07,08,09,10,11,13,16,19
+  LEGAL + engine-rejected (sb=1–6)       :  6 decks
+    14,17,18,20,22,23
+  INDETERMINATE                          :  5 decks
+    03,05,15,21,24
+  ILLEGAL_RAM                            :  1 deck
+    12
+
+  BO1 ready: 12 decks
+  BO3 ready: 12 decks (same gate: validate_deck() at deck.py:66)
+
+Sideboard totals (24 decks):
+  sb=0 : 14 decks
+  sb=1 :  1 deck  (deck 22)
+  sb=4 :  1 deck  (deck 24)
+  sb=5 :  3 decks (decks 15,21,23)
+  sb=6 :  4 decks (decks 14,17,18,20)
+  sb=7 :  1 deck  (deck 19)
+
+Legend resolution (72 slots):
+  EXACT                : 37 (case-insensitive match to Legend.csv)
+  VERIFIED_NORMALIZED  : 30 (normalization match to Legend.csv)
+  UNRESOLVED           :  5 (Jackie Welles — INDETERMINATE)
+  TOTAL                : 72
+
+Validation: 15 PASS / 9 FAIL (validate_deck())
+  15 pass: 01,02,03,04,05,06,07,08,09,10,11,13,16,19,12
+  9 fail:  14(sb=6), 15(sb=5), 17(sb=6), 18(sb=5), 20(sb=6),
+           21(sb=5), 22(sb=1), 23(sb=5), 24(sb=4)
+
+================================================================================
+SECTION 5: REMAINING LIMITATIONS
+================================================================================
+
+1. 5 INDETERMINATE decks (03,05,15,21,24) cannot be loaded into the
+   engine due to unresolved Jackie Welles legend identity
+   (`Pour One Out For Me` — dash in 03/05, colon in 15/21/24).
+   These decks are blocked until the legend identity is resolved by the user.
+
+2. 6 engine-rejected decks (14,17,18,20,22,23) are rules-LEGAL but
+   cannot be loaded due to `SIDEBOARD_SIZES = (0, 7)` tuple
+   membership. These decks would need their sideboard totals changed
+   to 0 or 7 to pass engine validation.
+
+3. 1 ILLEGAL_RAM deck (12) — `Zetatech Berserk` GREEN card count
+   exceeds RAM capacity. This is a hard rules violation.
+
+4. The engine's `SIDEBOARD_SIZES = (0, 7)` tuple is stricter than the
+   user-supplied §3.4.4 text (0–7 inclusive). This is a documented
+   engine/rules divergence, not a bug in the verification pipeline.
+
+5. No simulations, matches, benchmarks, GA runs, optimizer runs, or
+   auto-repair were performed during this phase. Phase 7 is NOT
+   started.
+
+================================================================================
+PHASE 6.2.5 STATUS: DELIVERED — AWAITING USER APPROVAL
+================================================================================
+Do NOT mark Phase 6.2.5 COMPLETE until the user confirms all
+deliverables are acceptable.
+
+================================================================================
+END OF MANIFEST
+================================================================================

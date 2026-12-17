@@ -1,0 +1,24 @@
+{
+  "legends": [
+    "Evelyn Parker - Beautiful Enigma",
+    "Goro Takemura - Vengeful Bodyguard",
+    "Muamar Reyes - El Capitán"
+  ],
+  "main": {
+    "Augmented Negotiators": 3,
+    "Maelstrom Goons": 2,
+    "Mox Inciters": 3,
+    "Maelstrom Zealots": 2,
+    "Psycho Squad": 3,
+    "Rita Wheeler - No Stupid Questions": 3,
+    "Riot Shield": 3,
+    "Zetatech Faceplate": 3,
+    "NetWatch Netdriver": 3,
+    "Zetatech Berserk": 3,
+    "Floor It": 3,
+    "Reboot Optics": 3,
+    "Take Control": 3,
+    "Unlikely Bond": 3
+  },
+  "sideboard": {}
+}

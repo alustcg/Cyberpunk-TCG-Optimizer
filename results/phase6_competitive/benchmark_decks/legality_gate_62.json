@@ -1,0 +1,211 @@
+[
+  {
+    "label": "deck_14",
+    "file": "deck_14_Green-Red.json",
+    "submission_no": 14,
+    "legal": false,
+    "main_total": 41,
+    "side_total": 6,
+    "legends": [
+      "Jackie Welles: Mama's Favorite",
+      "Padre: Man of the Cross",
+      "V: Streetkid"
+    ],
+    "unresolved_names": [],
+    "issues": [
+      "SIDEBOARD_SIZE: sideboard has 6 cards (must be 0 or 7)"
+    ]
+  },
+  {
+    "label": "deck_15",
+    "file": "deck_15_Blue-Green-1.json",
+    "submission_no": 15,
+    "legal": false,
+    "main_total": 42,
+    "side_total": 5,
+    "legends": [
+      "Alt Cunningham: Soulkiller Architect",
+      "Hanako Arasaka: Daughter of the Emperor",
+      "Jackie Welles: Pour One Out For Me"
+    ],
+    "unresolved_names": [
+      "Jackie Welles: Pour One Out For Me"
+    ],
+    "issues": [
+      "UNKNOWN_CARD: 'jackie welles: pour one out for me' is not in the card database",
+      "SIDEBOARD_SIZE: sideboard has 5 cards (must be 0 or 7)",
+      "RAM_LIMIT: Les Élémens needs 4 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Pyramid Song needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Three Mouths, One Desire needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Maman Brigitte - Spirit of Death needs 4 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Towerfall needs 4 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: MT0D12 Flathead needs 3 Blue RAM; Legends provide 2"
+    ]
+  },
+  {
+    "label": "deck_16",
+    "file": "deck_16_Red.json",
+    "submission_no": 16,
+    "legal": true,
+    "main_total": 40,
+    "side_total": 0,
+    "legends": [
+      "Adam Smasher: Ender of Legends",
+      "Dexter DeShawn: Off the Grid",
+      "V: Streetkid"
+    ],
+    "unresolved_names": [],
+    "issues": []
+  },
+  {
+    "label": "deck_17",
+    "file": "deck_17_Yellow.json",
+    "submission_no": 17,
+    "legal": false,
+    "main_total": 42,
+    "side_total": 6,
+    "legends": [
+      "Muamar Reyes: El Capitán",
+      "River Ward: Detective on the Hunt",
+      "Rogue Amendiares: Preem Solo"
+    ],
+    "unresolved_names": [],
+    "issues": [
+      "SIDEBOARD_SIZE: sideboard has 6 cards (must be 0 or 7)"
+    ]
+  },
+  {
+    "label": "deck_18",
+    "file": "deck_18_Blue-Yellow-1.json",
+    "submission_no": 18,
+    "legal": false,
+    "main_total": 41,
+    "side_total": 5,
+    "legends": [
+      "River Ward: Detective on the Hunt",
+      "Rogue Amendiares: Preem Solo",
+      "V: Corporate Exile"
+    ],
+    "unresolved_names": [],
+    "issues": [
+      "SIDEBOARD_SIZE: sideboard has 5 cards (must be 0 or 7)"
+    ]
+  },
+  {
+    "label": "deck_19",
+    "file": "deck_19_Blue-Green-2.json",
+    "submission_no": 19,
+    "legal": true,
+    "main_total": 42,
+    "side_total": 7,
+    "legends": [
+      "Hanako Arasaka: Daughter of the Emperor",
+      "Jackie Welles: Mama's Favorite",
+      "V: Corporate Exile"
+    ],
+    "unresolved_names": [],
+    "issues": []
+  },
+  {
+    "label": "deck_20",
+    "file": "deck_20_Blue-Red-1.json",
+    "submission_no": 20,
+    "legal": false,
+    "main_total": 41,
+    "side_total": 6,
+    "legends": [
+      "Dexter DeShawn: Off the Grid",
+      "Judy Álvarez: Braindance Maestro",
+      "V: Streetkid"
+    ],
+    "unresolved_names": [],
+    "issues": [
+      "SIDEBOARD_SIZE: sideboard has 6 cards (must be 0 or 7)"
+    ]
+  },
+  {
+    "label": "deck_21",
+    "file": "deck_21_Blue-Red-2.json",
+    "submission_no": 21,
+    "legal": false,
+    "main_total": 42,
+    "side_total": 5,
+    "legends": [
+      "Alt Cunningham: Soulkiller Architect",
+      "Jackie Welles: Pour One Out For Me",
+      "V: Streetkid"
+    ],
+    "unresolved_names": [
+      "Jackie Welles: Pour One Out For Me"
+    ],
+    "issues": [
+      "UNKNOWN_CARD: 'jackie welles: pour one out for me' is not in the card database",
+      "SIDEBOARD_SIZE: sideboard has 5 cards (must be 0 or 7)",
+      "RAM_LIMIT: Les Élémens needs 4 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: MT0D12 Flathead needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Pyramid Song needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Three Mouths, One Desire needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Towerfall needs 4 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Maman Brigitte - Spirit of Death needs 4 Blue RAM; Legends provide 2"
+    ]
+  },
+  {
+    "label": "deck_22",
+    "file": "deck_22_Green.json",
+    "submission_no": 22,
+    "legal": false,
+    "main_total": 40,
+    "side_total": 1,
+    "legends": [
+      "Goro Takemura: Hands Unclean",
+      "Jackie Welles: Mama's Favorite",
+      "Panam Palmer: Nomad Cavalry"
+    ],
+    "unresolved_names": [],
+    "issues": [
+      "SIDEBOARD_SIZE: sideboard has 1 cards (must be 0 or 7)"
+    ]
+  },
+  {
+    "label": "deck_23",
+    "file": "deck_23_Green-Yellow.json",
+    "submission_no": 23,
+    "legal": false,
+    "main_total": 42,
+    "side_total": 5,
+    "legends": [
+      "Jackie Welles: Mama's Favorite",
+      "Muamar Reyes: El Capitán",
+      "River Ward: Detective on the Hunt"
+    ],
+    "unresolved_names": [],
+    "issues": [
+      "SIDEBOARD_SIZE: sideboard has 5 cards (must be 0 or 7)"
+    ]
+  },
+  {
+    "label": "deck_24",
+    "file": "deck_24_Blue-Yellow-2.json",
+    "submission_no": 24,
+    "legal": false,
+    "main_total": 40,
+    "side_total": 4,
+    "legends": [
+      "Jackie Welles: Pour One Out For Me",
+      "Rogue Amendiares: Preem Solo",
+      "V: Corporate Exile"
+    ],
+    "unresolved_names": [
+      "Jackie Welles: Pour One Out For Me"
+    ],
+    "issues": [
+      "UNKNOWN_CARD: 'jackie welles: pour one out for me' is not in the card database",
+      "SIDEBOARD_SIZE: sideboard has 4 cards (must be 0 or 7)",
+      "RAM_LIMIT: Evelyn Parker - Scheming Siren needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Les Élémens needs 4 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Pyramid Song needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Three Mouths, One Desire needs 3 Blue RAM; Legends provide 2",
+      "RAM_LIMIT: Towerfall needs 4 Blue RAM; Legends provide 2"
+    ]
+  }
+]

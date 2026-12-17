@@ -1,0 +1,73 @@
+deck_no,file,legend_name_in_deck,resolution_status,resolved_card_name,card_type,ram_colour,ram_value,verified,notes
+1,deck_01_Red-Yellow.json,Dum Dum - Maelstrom Triggerman,EXACT_MATCH,Dum Dum - Maelstrom Triggerman,Legend,Yellow,2,True,
+1,deck_01_Red-Yellow.json,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,Legend,Yellow,2,True,
+1,deck_01_Red-Yellow.json,Royce - Psycho on the Edge,EXACT_MATCH,Royce - Psycho on the Edge,Legend,Red,2,True,
+2,deck_02_Green-Red.json,Saburo Arasaka - Stubborn Patriarch,EXACT_MATCH,Saburo Arasaka - Stubborn Patriarch,Legend,Green,2,True,
+2,deck_02_Green-Red.json,Yorinobu Arasaka - Embracing Destruction,EXACT_MATCH,Yorinobu Arasaka - Embracing Destruction,Legend,Red,2,True,
+2,deck_02_Green-Red.json,Goro Takemura - Hands Unclean,EXACT_MATCH,Goro Takemura - Hands Unclean,Legend,Green,2,True,
+3,deck_03_Blue-Green.json,Alt Cunningham - Soulkiller Architect,EXACT_MATCH,Alt Cunningham - Soulkiller Architect,Legend,Blue,2,True,
+3,deck_03_Blue-Green.json,Hanako Arasaka - Daughter of the Emperor,EXACT_MATCH,Hanako Arasaka - Daughter of the Emperor,Legend,Green,2,True,
+3,deck_03_Blue-Green.json,Jackie Welles - Pour One Out For Me,UNRESOLVED,,,,,,Jackie Welles ambiguity - UNRESOLVED (INDETERMINATE)
+4,deck_04_Blue-Red.json,Alt Cunningham - Soulkiller Architect,EXACT_MATCH,Alt Cunningham - Soulkiller Architect,Legend,Blue,2,True,
+4,deck_04_Blue-Red.json,Judy Álvarez - Braindance Maestro,EXACT_MATCH,Judy Álvarez - Braindance Maestro,Legend,Blue,2,True,
+4,deck_04_Blue-Red.json,V - Streetkid,EXACT_MATCH,V - Streetkid,Legend,Red,2,True,
+5,deck_05_Blue-Yellow.json,Jackie Welles - Pour One Out For Me,UNRESOLVED,,,,,,Jackie Welles ambiguity - UNRESOLVED (INDETERMINATE)
+5,deck_05_Blue-Yellow.json,Viktor Vektor - Sit Down and Relax,EXACT_MATCH,Viktor Vektor - Sit Down and Relax,Legend,Yellow,2,True,
+5,deck_05_Blue-Yellow.json,V - Corporate Exile,EXACT_MATCH,V - Corporate Exile,Legend,Blue,2,True,
+6,deck_06_Yellow.json,Muamar Reyes - El Capitán,EXACT_MATCH,Muamar Reyes - El Capitán,Legend,Yellow,2,True,
+6,deck_06_Yellow.json,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,Legend,Yellow,2,True,
+6,deck_06_Yellow.json,Rogue Amendiares - Preem Solo,EXACT_MATCH,Rogue Amendiares - Preem Solo,Legend,Yellow,2,True,
+7,deck_07_Green-Yellow.json,Dum Dum - Maelstrom Triggerman,EXACT_MATCH,Dum Dum - Maelstrom Triggerman,Legend,Yellow,2,True,
+7,deck_07_Green-Yellow.json,Panam Palmer - Nomad Cavalry,EXACT_MATCH,Panam Palmer - Nomad Cavalry,Legend,Green,2,True,
+7,deck_07_Green-Yellow.json,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,Legend,Yellow,2,True,
+8,deck_08_Blue.json,Evelyn Parker - Beautiful Enigma,EXACT_MATCH,Evelyn Parker - Beautiful Enigma,Legend,Blue,2,True,
+8,deck_08_Blue.json,Judy Álvarez - Braindance Maestro,EXACT_MATCH,Judy Álvarez - Braindance Maestro,Legend,Blue,2,True,
+8,deck_08_Blue.json,V - Corporate Exile,EXACT_MATCH,V - Corporate Exile,Legend,Blue,2,True,
+9,deck_09_Green-Red-Yellow.json,Panam Palmer - Nomad Cavalry,EXACT_MATCH,Panam Palmer - Nomad Cavalry,Legend,Green,2,True,
+9,deck_09_Green-Red-Yellow.json,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,Legend,Yellow,2,True,
+9,deck_09_Green-Red-Yellow.json,Adam Smasher - Ender of Legends,EXACT_MATCH,Adam Smasher - Ender of Legends,Legend,Red,2,True,
+10,deck_10_Green.json,Goro Takemura - Vengeful Bodyguard,EXACT_MATCH,Goro Takemura - Vengeful Bodyguard,Legend,Green,2,True,
+10,deck_10_Green.json,Hanako Arasaka - Daughter of the Emperor,EXACT_MATCH,Hanako Arasaka - Daughter of the Emperor,Legend,Green,2,True,
+10,deck_10_Green.json,Padre - Man of the Cross,EXACT_MATCH,Padre - Man of the Cross,Legend,Green,2,True,
+11,deck_11_Blue-Green-Red.json,Dexter DeShawn - Off the Grid,EXACT_MATCH,Dexter DeShawn - Off the Grid,Legend,Red,2,True,
+11,deck_11_Blue-Green-Red.json,Padre - Man of the Cross,EXACT_MATCH,Padre - Man of the Cross,Legend,Green,2,True,
+11,deck_11_Blue-Green-Red.json,Wakako Okada - Peace and Harmony,EXACT_MATCH,Wakako Okada - Peace and Harmony,Legend,Blue,2,True,
+12,deck_12_Blue-Green-Yellow.json,Evelyn Parker - Beautiful Enigma,EXACT_MATCH,Evelyn Parker - Beautiful Enigma,Legend,Blue,2,True,
+12,deck_12_Blue-Green-Yellow.json,Goro Takemura - Vengeful Bodyguard,EXACT_MATCH,Goro Takemura - Vengeful Bodyguard,Legend,Green,2,True,
+12,deck_12_Blue-Green-Yellow.json,Muamar Reyes - El Capitán,EXACT_MATCH,Muamar Reyes - El Capitán,Legend,Yellow,2,True,
+13,deck_13_Blue-Red-Yellow.json,Dexter DeShawn - Off the Grid,EXACT_MATCH,Dexter DeShawn - Off the Grid,Legend,Red,2,True,
+13,deck_13_Blue-Red-Yellow.json,Muamar Reyes - El Capitán,EXACT_MATCH,Muamar Reyes - El Capitán,Legend,Yellow,2,True,
+13,deck_13_Blue-Red-Yellow.json,Wakako Okada - Peace and Harmony,EXACT_MATCH,Wakako Okada - Peace and Harmony,Legend,Blue,2,True,
+14,deck_14_Green-Red.json,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,Legend,Green,2,True,Colon-to-dash normalization verified
+14,deck_14_Green-Red.json,Padre: Man of the Cross,VERIFIED_NORMALIZED_MATCH,Padre - Man of the Cross,Legend,Green,2,True,Colon-to-dash normalization verified
+14,deck_14_Green-Red.json,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,Legend,Red,2,True,Colon-to-dash normalization verified
+15,deck_15_Blue-Green-1.json,Alt Cunningham: Soulkiller Architect,VERIFIED_NORMALIZED_MATCH,Alt Cunningham - Soulkiller Architect,Legend,Blue,2,True,Colon-to-dash normalization verified
+15,deck_15_Blue-Green-1.json,Hanako Arasaka: Daughter of the Emperor,VERIFIED_NORMALIZED_MATCH,Hanako Arasaka - Daughter of the Emperor,Legend,Green,2,True,Colon-to-dash normalization verified
+15,deck_15_Blue-Green-1.json,Jackie Welles: Pour One Out For Me,UNRESOLVED,,,,,,Jackie Welles ambiguity - UNRESOLVED (INDETERMINATE)
+16,deck_16_Red.json,Adam Smasher: Ender of Legends,VERIFIED_NORMALIZED_MATCH,Adam Smasher - Ender of Legends,Legend,Red,2,True,Colon-to-dash normalization verified
+16,deck_16_Red.json,Dexter DeShawn: Off the Grid,VERIFIED_NORMALIZED_MATCH,Dexter DeShawn - Off the Grid,Legend,Red,2,True,Colon-to-dash normalization verified
+16,deck_16_Red.json,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,Legend,Red,2,True,Colon-to-dash normalization verified
+17,deck_17_Yellow.json,Muamar Reyes: El Capitán,VERIFIED_NORMALIZED_MATCH,Muamar Reyes - El Capitán,Legend,Yellow,2,True,Colon-to-dash normalization verified
+17,deck_17_Yellow.json,River Ward: Detective on the Hunt,VERIFIED_NORMALIZED_MATCH,River Ward - Detective on the Hunt,Legend,Yellow,2,True,Colon-to-dash normalization verified
+17,deck_17_Yellow.json,Rogue Amendiares: Preem Solo,VERIFIED_NORMALIZED_MATCH,Rogue Amendiares - Preem Solo,Legend,Yellow,2,True,Colon-to-dash normalization verified
+18,deck_18_Blue-Yellow-1.json,River Ward: Detective on the Hunt,VERIFIED_NORMALIZED_MATCH,River Ward - Detective on the Hunt,Legend,Yellow,2,True,Colon-to-dash normalization verified
+18,deck_18_Blue-Yellow-1.json,Rogue Amendiares: Preem Solo,VERIFIED_NORMALIZED_MATCH,Rogue Amendiares - Preem Solo,Legend,Yellow,2,True,Colon-to-dash normalization verified
+18,deck_18_Blue-Yellow-1.json,V: Corporate Exile,VERIFIED_NORMALIZED_MATCH,V - Corporate Exile,Legend,Blue,2,True,Colon-to-dash normalization verified
+19,deck_19_Blue-Green-2.json,Hanako Arasaka: Daughter of the Emperor,VERIFIED_NORMALIZED_MATCH,Hanako Arasaka - Daughter of the Emperor,Legend,Green,2,True,Colon-to-dash normalization verified
+19,deck_19_Blue-Green-2.json,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,Legend,Green,2,True,Colon-to-dash normalization verified
+19,deck_19_Blue-Green-2.json,V: Corporate Exile,VERIFIED_NORMALIZED_MATCH,V - Corporate Exile,Legend,Blue,2,True,Colon-to-dash normalization verified
+20,deck_20_Blue-Red-1.json,Dexter DeShawn: Off the Grid,VERIFIED_NORMALIZED_MATCH,Dexter DeShawn - Off the Grid,Legend,Red,2,True,Colon-to-dash normalization verified
+20,deck_20_Blue-Red-1.json,Judy Álvarez: Braindance Maestro,VERIFIED_NORMALIZED_MATCH,Judy Álvarez - Braindance Maestro,Legend,Blue,2,True,Colon-to-dash normalization verified
+20,deck_20_Blue-Red-1.json,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,Legend,Red,2,True,Colon-to-dash normalization verified
+21,deck_21_Blue-Red-2.json,Alt Cunningham: Soulkiller Architect,VERIFIED_NORMALIZED_MATCH,Alt Cunningham - Soulkiller Architect,Legend,Blue,2,True,Colon-to-dash normalization verified
+21,deck_21_Blue-Red-2.json,Jackie Welles: Pour One Out For Me,UNRESOLVED,,,,,,Jackie Welles ambiguity - UNRESOLVED (INDETERMINATE)
+21,deck_21_Blue-Red-2.json,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,Legend,Red,2,True,Colon-to-dash normalization verified
+22,deck_22_Green.json,Goro Takemura: Hands Unclean,VERIFIED_NORMALIZED_MATCH,Goro Takemura - Hands Unclean,Legend,Green,2,True,Colon-to-dash normalization verified
+22,deck_22_Green.json,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,Legend,Green,2,True,Colon-to-dash normalization verified
+22,deck_22_Green.json,Panam Palmer: Nomad Cavalry,VERIFIED_NORMALIZED_MATCH,Panam Palmer - Nomad Cavalry,Legend,Green,2,True,Colon-to-dash normalization verified
+23,deck_23_Green-Yellow.json,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,Legend,Green,2,True,Colon-to-dash normalization verified
+23,deck_23_Green-Yellow.json,Muamar Reyes: El Capitán,VERIFIED_NORMALIZED_MATCH,Muamar Reyes - El Capitán,Legend,Yellow,2,True,Colon-to-dash normalization verified
+23,deck_23_Green-Yellow.json,River Ward: Detective on the Hunt,VERIFIED_NORMALIZED_MATCH,River Ward - Detective on the Hunt,Legend,Yellow,2,True,Colon-to-dash normalization verified
+24,deck_24_Blue-Yellow-2.json,Jackie Welles: Pour One Out For Me,UNRESOLVED,,,,,,Jackie Welles ambiguity - UNRESOLVED (INDETERMINATE)
+24,deck_24_Blue-Yellow-2.json,Rogue Amendiares: Preem Solo,VERIFIED_NORMALIZED_MATCH,Rogue Amendiares - Preem Solo,Legend,Yellow,2,True,Colon-to-dash normalization verified
+24,deck_24_Blue-Yellow-2.json,V: Corporate Exile,VERIFIED_NORMALIZED_MATCH,V - Corporate Exile,Legend,Blue,2,True,Colon-to-dash normalization verified

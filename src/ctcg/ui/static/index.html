@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cyberpunk TCG Optimizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>CYBERPUNK <span>TCG</span> OPTIMIZER</h1>
+  <nav id="tabs">
+    <button data-tab="cards" class="active">Cards</button>
+    <button data-tab="decks">Deck Builder</button>
+    <button data-tab="game">Game Viewer</button>
+    <button data-tab="optim">Optimiser</button>
+  </nav>
+  <div id="status"></div>
+</header>
+<div id="error" class="error" hidden></div>
+
+<main>
+<section id="tab-cards" class="tab">
+  <div class="toolbar">
+    <input id="c-search" placeholder="Search name, text, trait...">
+    <select id="c-type"><option value="">All types</option><option>Legend</option><option>Unit</option><option>Gear</option><option>Program</option></select>
+    <select id="c-colour"><option value="">Any colour</option><option>Red</option><option>Green</option><option>Blue</option><option>Yellow</option></select>
+    <label><input type="checkbox" id="c-sell"> sellable only</label>
+    <span id="c-count" class="muted"></span>
+  </div>
+  <div class="split">
+    <div id="c-grid" class="grid"></div>
+    <aside id="c-detail" class="detail"><p class="muted">Select a card.</p></aside>
+  </div>
+</section>
+
+<section id="tab-decks" class="tab" hidden>
+  <div class="toolbar">
+    <input id="d-name" placeholder="Deck name">
+    <button id="d-save">Save</button>
+    <select id="d-load"><option value="">Load a deck...</option></select>
+    <button id="d-delete">Delete</button>
+    <button id="d-new">New</button>
+    <button id="d-random">Random (keeps chosen Legends)</button>
+    <button id="d-export">Export JSON</button>
+    <button id="d-import">Import JSON</button>
+  </div>
+  <div class="split">
+    <div class="pane">
+      <div class="toolbar">
+        <input id="p-search" placeholder="Search cards...">
+        <select id="p-type"><option value="">All</option><option>Legend</option><option>Unit</option><option>Gear</option><option>Program</option></select>
+        <label><input type="checkbox" id="p-legal"> only cards legal for my Legends</label>
+      </div>
+      <div id="p-list" class="list"></div>
+    </div>
+    <div class="pane">
+      <h3>Legends</h3><div id="d-legends" class="chips"></div>
+      <h3>Main deck <span id="d-main-n" class="muted"></span></h3><div id="d-main" class="list"></div>
+      <h3>Sideboard <span id="d-side-n" class="muted"></span></h3><div id="d-side" class="list"></div>
+      <h3>Check</h3><div id="d-check"></div>
+      <textarea id="d-json" hidden rows="8" placeholder="Deck JSON"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="tab-game" class="tab" hidden>
+  <div class="toolbar">
+    <label>Player 0 <select id="g-deck0"></select> <select id="g-agent0"></select></label>
+    <label>Player 1 <select id="g-deck1"></select> <select id="g-agent1"></select></label>
+    <label>Seed <input id="g-seed" type="number" value="1" style="width:5em"></label>
+    <label>First <select id="g-first"><option value="random">random</option><option value="0">player 0</option><option value="1">player 1</option></select></label>
+    <label><input type="checkbox" id="g-explain"> explain decisions</label>
+    <button id="g-play">Play game</button>
+    <span id="g-status" class="muted"></span>
+  </div>
+  <div id="g-view" hidden>
+    <div class="toolbar">
+      <button id="g-prev">&#9664;</button><button id="g-playpause">Play</button><button id="g-next">&#9654;</button>
+      <input id="g-slider" type="range" min="0" max="0" value="0" style="flex:1">
+      <span id="g-pos" class="muted"></span>
+      <label><input type="checkbox" id="g-hands" checked> show hands</label>
+    </div>
+    <div class="split">
+      <div id="g-board"></div>
+      <aside class="detail">
+        <h3>This decision</h3><div id="g-decision"></div>
+        <h3>Game log</h3><div id="g-log" class="log"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="tab-optim" class="tab" hidden>
+  <div class="split">
+    <div class="pane">
+      <h3>Start a run</h3>
+      <div id="o-form" class="form"></div>
+      <button id="o-start">Start</button> <button id="o-stop">Stop selected</button>
+      <h3>Runs</h3><div id="o-runs" class="list"></div>
+    </div>
+    <div class="pane" style="flex:2">
+      <h3 id="o-title">No run selected</h3>
+      <svg id="o-chart" width="640" height="260"></svg>
+      <div id="o-best"></div>
+      <h3>Report</h3><pre id="o-report" class="report"></pre>
+      <h3>Log</h3><pre id="o-log" class="report"></pre>
+    </div>
+  </div>
+</section>
+</main>
+<div id="hover" hidden><img alt=""></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

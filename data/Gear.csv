@@ -1,0 +1,50 @@
+card_name,card_type,image_id,image_file,eddie_symbol,sell_tag,cost_eddies,ram_value,power,ram_colour,current_traits,current_keywords,current_rules_text
+Adrenaline Converter,Gear,image_538,../../raw/card_images/image_538.png,TRUE,TRUE,2,4,+3,Yellow,Cyberware; Medtech,.,"(Equip to a friendly Unit or face-up Legend.)
+
+If a Rival controls at least 2 more Gigs than you, this Unit has ADRENALINE. (This Unit can attack the turn it's played)"
+Arasaka Emergency Radioport,Gear,image_114,../../raw/card_images/image_114.png,TRUE,TRUE,2,2,+2,Red,Arasaka; Cyberware,,"(Equip to a friendly Unit or face-up Legend.)
+
+When this Unit or Legend is spent, you may look at a friendly face-down Legend. If that Legend is ARASAKA or has GO SOLO, you may Call it for free. (You may only Call a Legend once per turn.)"
+Deadman Transmitter,Gear,image_118,../../raw/card_images/image_118.png,TRUE,TRUE,3,3,+1,Red,Cyberware; Trauma Team,,"(Equip to a friendly Unit or face-up Legend.)
+
+If this Unit would be defeated, defeat its ""DEADMAN TRANSMITTER"" instead."
+Dying Night - V's Pistol,Gear,image_250,../../raw/card_images/image_250.png,TRUE,TRUE,2,2,+2,Blue,Merc; Weapon,Attack,"(Equip to a friendly Unit or face-up Legend.)
+
+ATTACK Decrease a Gig by up to 2. At the end of your turn, if this Unit is named ""V"", ready 2 Eddies."
+Gorilla Arms,Gear,image_542,../../raw/card_images/image_542.png,TRUE,TRUE,4,3,+3,Yellow,Cyberware,,"(Equip to a friendly Unit or face-up Legend.)
+
+The first time this Unit steals 1 or more Gigs each turn, steal a rival Gig with a value not shared by a friendly Gig."
+Kiroshi Optics,Gear,image_534,../../raw/card_images/image_534.png,TRUE,TRUE,1,1,+1,Yellow,Cyberware,Attack,"(Equip to a friendly Unit or face-up Legend.)
+
+ATTACK Look at a friendly face-down Legend. (Don't reveal it.)"
+Mandibular Upgrade,Gear,image_536,../../raw/card_images/image_536.png,TRUE,TRUE,1,2,+0,Yellow,Cyberware,Blocker,"(Equip to a friendly Unit or face-up Legend.)
+
+BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)"
+Mantis Blades,Gear,image_112,../../raw/card_images/image_112.png,TRUE,TRUE,1,1,+2,Red,Cyberware,,(Equip to a friendly Unit or face-up Legend.)
+NetWatch Netdriver,Gear,image_252,../../raw/card_images/image_252.png,TRUE,TRUE,3,2,+2,Blue,Cyberware; Netrunner; Netwatch,,"(Equip to a friendly Unit or face-up Legend.)
+
+When this Unit or Legend is spent, draw 1."
+Overwatch - Panam's Gift,Gear,image_388,../../raw/card_images/image_388.png,TRUE,TRUE,4,4,+4,Green,Weapon,Quick,"(Equip to a friendly Unit or face-up Legend.)
+
+QUICK Pay 1 Eddies, Spend: Discard 1. Defeat a spent rival Unit with cost equal to or less than the discarded card's cost."
+Riot Shield,Gear,image_384,../../raw/card_images/image_384.png,TRUE,TRUE,2,2,+1,Green,Weapon,Blocker,"(Equip to a friendly Unit or face-up Legend.)
+
+BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)
+
+Rivals must pay +2 Eddies to use GO SOLO."
+Sandevistan,Gear,image_386,../../raw/card_images/image_386.png,TRUE,TRUE,3,3,+2,Green,Cyberware,,"(Equip to a friendly Unit or face-up Legend.)
+
+At the end of your turn, ready this Unit or Legend."
+Satori - Sword of Saburo,Gear,image_116,../../raw/card_images/image_116.png,TRUE,TRUE,2,1,+2,Red,Arasaka; Weapon,,"(Equip to a friendly Unit or face-up Legend.)
+
+When this Unit wins a fight against a rival Unit, draw 1."
+Tetratronic Rippler,Gear,image_248,../../raw/card_images/image_248.png,TRUE,TRUE,1,2,+1,Blue,Cyberware,,"(Equip to a friendly Unit or face-up Legend.)
+
+When this Unit or Legend is spent, search the top card of your deck. You may trash it. (Otherwise, keep it on the top of your deck.)"
+The Relic - Experimental Biochip,Gear,image_544,../../raw/card_images/image_544.png,TRUE,TRUE,5,4,+3,Yellow,Arasaka; Cyberware,Defeated,"(Equip to a friendly Unit or face-up Legend.)
+
+DEFEATED Play another Unit with cost 9 or less from your trash for free. Then, bottom-deck this Unit."
+Zetatech Berserk,Gear,image_390,../../raw/card_images/image_390.png,TRUE,TRUE,6,4,+3,Green,Cyberware; Zetatech,,"Play this Gear for -1 Eddies for each friendly face-up Legend, to a minimum of 1 Eddies."
+Zetatech Faceplate,Gear,image_540,../../raw/card_images/image_540.png,TRUE,TRUE,2,2,+2,Yellow,Cyberware; Zetatech,,"(Equip to a friendly Unit or face-up Legend.)
+
+When this Unit or Legend is spent, adjust a Gig by up to 1. Then, if you control 3 or more Gigs with different values, draw 1."

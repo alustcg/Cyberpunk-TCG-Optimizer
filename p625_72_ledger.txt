@@ -1,0 +1,98 @@
+Deck 01:
+  'Dum Dum - Maelstrom Triggerman' => EXACT -> Dum Dum (YELLOW/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+  'Royce - Psycho on the Edge' => EXACT -> Royce (RED/2)
+Deck 02:
+  'Saburo Arasaka - Stubborn Patriarch' => EXACT -> Saburo Arasaka (GREEN/2)
+  'Yorinobu Arasaka - Embracing Destruction' => EXACT -> Yorinobu Arasaka (RED/2)
+  'Goro Takemura - Hands Unclean' => EXACT -> Goro Takemura (GREEN/2)
+Deck 03:
+  'Alt Cunningham - Soulkiller Architect' => EXACT -> Alt Cunningham (BLUE/2)
+  'Hanako Arasaka - Daughter of the Emperor' => EXACT -> Hanako Arasaka (GREEN/2)
+  'Jackie Welles - Pour One Out For Me' => UNRESOLVED
+Deck 04:
+  'Alt Cunningham - Soulkiller Architect' => EXACT -> Alt Cunningham (BLUE/2)
+  'Judy Álvarez - Braindance Maestro' => EXACT -> Judy Álvarez (BLUE/2)
+  'V - Streetkid' => EXACT -> V (RED/2)
+Deck 05:
+  'Jackie Welles - Pour One Out For Me' => UNRESOLVED
+  'Viktor Vektor - Sit Down and Relax' => EXACT -> Viktor Vektor (YELLOW/2)
+  'V - Corporate Exile' => EXACT -> V (BLUE/2)
+Deck 06:
+  'Muamar Reyes - El Capitán' => EXACT -> Muamar Reyes (YELLOW/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+  'Rogue Amendiares - Preem Solo' => EXACT -> Rogue Amendiares (YELLOW/2)
+Deck 07:
+  'Dum Dum - Maelstrom Triggerman' => EXACT -> Dum Dum (YELLOW/2)
+  'Panam Palmer - Nomad Cavalry' => EXACT -> Panam Palmer (GREEN/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+Deck 08:
+  'Evelyn Parker - Beautiful Enigma' => EXACT -> Evelyn Parker (BLUE/2)
+  'Judy Álvarez - Braindance Maestro' => EXACT -> Judy Álvarez (BLUE/2)
+  'V - Corporate Exile' => EXACT -> V (BLUE/2)
+Deck 09:
+  'Panam Palmer - Nomad Cavalry' => EXACT -> Panam Palmer (GREEN/2)
+  'River Ward - Detective on the Hunt' => EXACT -> River Ward (YELLOW/2)
+  'Adam Smasher - Ender of Legends' => EXACT -> Adam Smasher (RED/2)
+Deck 10:
+  'Goro Takemura - Vengeful Bodyguard' => EXACT -> Goro Takemura (GREEN/2)
+  'Hanako Arasaka - Daughter of the Emperor' => EXACT -> Hanako Arasaka (GREEN/2)
+  'Padre - Man of the Cross' => EXACT -> Padre (GREEN/2)
+Deck 11:
+  'Dexter DeShawn - Off the Grid' => EXACT -> Dexter DeShawn (RED/2)
+  'Padre - Man of the Cross' => EXACT -> Padre (GREEN/2)
+  'Wakako Okada - Peace and Harmony' => EXACT -> Wakako Okada (BLUE/2)
+Deck 12:
+  'Evelyn Parker - Beautiful Enigma' => EXACT -> Evelyn Parker (BLUE/2)
+  'Goro Takemura - Vengeful Bodyguard' => EXACT -> Goro Takemura (GREEN/2)
+  'Muamar Reyes - El Capitán' => EXACT -> Muamar Reyes (YELLOW/2)
+Deck 13:
+  'Dexter DeShawn - Off the Grid' => EXACT -> Dexter DeShawn (RED/2)
+  'Muamar Reyes - El Capitán' => EXACT -> Muamar Reyes (YELLOW/2)
+  'Wakako Okada - Peace and Harmony' => EXACT -> Wakako Okada (BLUE/2)
+Deck 14:
+  "Jackie Welles: Mama's Favorite" => UNRESOLVED
+  'Padre: Man of the Cross' => UNRESOLVED
+  'V: Streetkid' => UNRESOLVED
+Deck 15:
+  'Alt Cunningham: Soulkiller Architect' => UNRESOLVED
+  'Hanako Arasaka: Daughter of the Emperor' => UNRESOLVED
+  'Jackie Welles: Pour One Out For Me' => UNRESOLVED
+Deck 16:
+  'Adam Smasher: Ender of Legends' => UNRESOLVED
+  'Dexter DeShawn: Off the Grid' => UNRESOLVED
+  'V: Streetkid' => UNRESOLVED
+Deck 17:
+  'Muamar Reyes: El Capitán' => UNRESOLVED
+  'River Ward: Detective on the Hunt' => UNRESOLVED
+  'Rogue Amendiares: Preem Solo' => UNRESOLVED
+Deck 18:
+  'River Ward: Detective on the Hunt' => UNRESOLVED
+  'Rogue Amendiares: Preem Solo' => UNRESOLVED
+  'V: Corporate Exile' => UNRESOLVED
+Deck 19:
+  'Hanako Arasaka: Daughter of the Emperor' => UNRESOLVED
+  "Jackie Welles: Mama's Favorite" => UNRESOLVED
+  'V: Corporate Exile' => UNRESOLVED
+Deck 20:
+  'Dexter DeShawn: Off the Grid' => UNRESOLVED
+  'Judy Álvarez: Braindance Maestro' => UNRESOLVED
+  'V: Streetkid' => UNRESOLVED
+Deck 21:
+  'Alt Cunningham: Soulkiller Architect' => UNRESOLVED
+  'Jackie Welles: Pour One Out For Me' => UNRESOLVED
+  'V: Streetkid' => UNRESOLVED
+Deck 22:
+  'Goro Takemura: Hands Unclean' => UNRESOLVED
+  "Jackie Welles: Mama's Favorite" => UNRESOLVED
+  'Panam Palmer: Nomad Cavalry' => UNRESOLVED
+Deck 23:
+  "Jackie Welles: Mama's Favorite" => UNRESOLVED
+  'Muamar Reyes: El Capitán' => UNRESOLVED
+  'River Ward: Detective on the Hunt' => UNRESOLVED
+Deck 24:
+  'Jackie Welles: Pour One Out For Me' => UNRESOLVED
+  'Rogue Amendiares: Preem Solo' => UNRESOLVED
+  'V: Corporate Exile' => UNRESOLVED
+
+TOTALS: EXACT=37 NORMALIZED=0 UNRESOLVED=35 SUM=72

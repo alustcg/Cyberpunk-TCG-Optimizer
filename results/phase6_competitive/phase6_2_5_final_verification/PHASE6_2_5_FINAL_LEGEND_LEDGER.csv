@@ -1,0 +1,73 @@
+deck_number,legend_submitted,resolution_status,db_card,ram_colour,ram_value
+01,Dum Dum - Maelstrom Triggerman,EXACT_MATCH,Dum Dum - Maelstrom Triggerman,YELLOW,2
+01,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,YELLOW,2
+01,Royce - Psycho on the Edge,EXACT_MATCH,Royce - Psycho on the Edge,RED,2
+02,Saburo Arasaka - Stubborn Patriarch,EXACT_MATCH,Saburo Arasaka - Stubborn Patriarch,GREEN,2
+02,Yorinobu Arasaka - Embracing Destruction,EXACT_MATCH,Yorinobu Arasaka - Embracing Destruction,RED,2
+02,Goro Takemura - Hands Unclean,EXACT_MATCH,Goro Takemura - Hands Unclean,GREEN,2
+03,Alt Cunningham - Soulkiller Architect,EXACT_MATCH,Alt Cunningham - Soulkiller Architect,BLUE,2
+03,Hanako Arasaka - Daughter of the Emperor,EXACT_MATCH,Hanako Arasaka - Daughter of the Emperor,GREEN,2
+03,Jackie Welles - Pour One Out For Me,UNRESOLVED,N/A,UNRESOLVED,UNRESOLVED
+04,Alt Cunningham - Soulkiller Architect,EXACT_MATCH,Alt Cunningham - Soulkiller Architect,BLUE,2
+04,Judy Álvarez - Braindance Maestro,EXACT_MATCH,Judy Álvarez - Braindance Maestro,BLUE,2
+04,V - Streetkid,EXACT_MATCH,V - Streetkid,RED,2
+05,Jackie Welles - Pour One Out For Me,UNRESOLVED,N/A,UNRESOLVED,UNRESOLVED
+05,Viktor Vektor - Sit Down and Relax,EXACT_MATCH,Viktor Vektor - Sit Down and Relax,YELLOW,2
+05,V - Corporate Exile,EXACT_MATCH,V - Corporate Exile,BLUE,2
+06,Muamar Reyes - El Capitán,EXACT_MATCH,Muamar Reyes - El Capitán,YELLOW,2
+06,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,YELLOW,2
+06,Rogue Amendiares - Preem Solo,EXACT_MATCH,Rogue Amendiares - Preem Solo,YELLOW,2
+07,Dum Dum - Maelstrom Triggerman,EXACT_MATCH,Dum Dum - Maelstrom Triggerman,YELLOW,2
+07,Panam Palmer - Nomad Cavalry,EXACT_MATCH,Panam Palmer - Nomad Cavalry,GREEN,2
+07,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,YELLOW,2
+08,Evelyn Parker - Beautiful Enigma,EXACT_MATCH,Evelyn Parker - Beautiful Enigma,BLUE,2
+08,Judy Álvarez - Braindance Maestro,EXACT_MATCH,Judy Álvarez - Braindance Maestro,BLUE,2
+08,V - Corporate Exile,EXACT_MATCH,V - Corporate Exile,BLUE,2
+09,Panam Palmer - Nomad Cavalry,EXACT_MATCH,Panam Palmer - Nomad Cavalry,GREEN,2
+09,River Ward - Detective on the Hunt,EXACT_MATCH,River Ward - Detective on the Hunt,YELLOW,2
+09,Adam Smasher - Ender of Legends,EXACT_MATCH,Adam Smasher - Ender of Legends,RED,2
+10,Goro Takemura - Vengeful Bodyguard,EXACT_MATCH,Goro Takemura - Vengeful Bodyguard,GREEN,2
+10,Hanako Arasaka - Daughter of the Emperor,EXACT_MATCH,Hanako Arasaka - Daughter of the Emperor,GREEN,2
+10,Padre - Man of the Cross,EXACT_MATCH,Padre - Man of the Cross,GREEN,2
+11,Dexter DeShawn - Off the Grid,EXACT_MATCH,Dexter DeShawn - Off the Grid,RED,2
+11,Padre - Man of the Cross,EXACT_MATCH,Padre - Man of the Cross,GREEN,2
+11,Wakako Okada - Peace and Harmony,EXACT_MATCH,Wakako Okada - Peace and Harmony,BLUE,2
+12,Evelyn Parker - Beautiful Enigma,EXACT_MATCH,Evelyn Parker - Beautiful Enigma,BLUE,2
+12,Goro Takemura - Vengeful Bodyguard,EXACT_MATCH,Goro Takemura - Vengeful Bodyguard,GREEN,2
+12,Muamar Reyes - El Capitán,EXACT_MATCH,Muamar Reyes - El Capitán,YELLOW,2
+13,Dexter DeShawn - Off the Grid,EXACT_MATCH,Dexter DeShawn - Off the Grid,RED,2
+13,Muamar Reyes - El Capitán,EXACT_MATCH,Muamar Reyes - El Capitán,YELLOW,2
+13,Wakako Okada - Peace and Harmony,EXACT_MATCH,Wakako Okada - Peace and Harmony,BLUE,2
+14,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,GREEN,2
+14,Padre: Man of the Cross,VERIFIED_NORMALIZED_MATCH,Padre - Man of the Cross,GREEN,2
+14,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,RED,2
+15,Alt Cunningham: Soulkiller Architect,VERIFIED_NORMALIZED_MATCH,Alt Cunningham - Soulkiller Architect,BLUE,2
+15,Hanako Arasaka: Daughter of the Emperor,VERIFIED_NORMALIZED_MATCH,Hanako Arasaka - Daughter of the Emperor,GREEN,2
+15,Jackie Welles: Pour One Out For Me,UNRESOLVED,N/A,UNRESOLVED,UNRESOLVED
+16,Adam Smasher: Ender of Legends,VERIFIED_NORMALIZED_MATCH,Adam Smasher - Ender of Legends,RED,2
+16,Dexter DeShawn: Off the Grid,VERIFIED_NORMALIZED_MATCH,Dexter DeShawn - Off the Grid,RED,2
+16,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,RED,2
+17,Muamar Reyes: El Capitán,VERIFIED_NORMALIZED_MATCH,Muamar Reyes - El Capitán,YELLOW,2
+17,River Ward: Detective on the Hunt,VERIFIED_NORMALIZED_MATCH,River Ward - Detective on the Hunt,YELLOW,2
+17,Rogue Amendiares: Preem Solo,VERIFIED_NORMALIZED_MATCH,Rogue Amendiares - Preem Solo,YELLOW,2
+18,River Ward: Detective on the Hunt,VERIFIED_NORMALIZED_MATCH,River Ward - Detective on the Hunt,YELLOW,2
+18,Rogue Amendiares: Preem Solo,VERIFIED_NORMALIZED_MATCH,Rogue Amendiares - Preem Solo,YELLOW,2
+18,V: Corporate Exile,VERIFIED_NORMALIZED_MATCH,V - Corporate Exile,BLUE,2
+19,Hanako Arasaka: Daughter of the Emperor,VERIFIED_NORMALIZED_MATCH,Hanako Arasaka - Daughter of the Emperor,GREEN,2
+19,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,GREEN,2
+19,V: Corporate Exile,VERIFIED_NORMALIZED_MATCH,V - Corporate Exile,BLUE,2
+20,Dexter DeShawn: Off the Grid,VERIFIED_NORMALIZED_MATCH,Dexter DeShawn - Off the Grid,RED,2
+20,Judy Álvarez: Braindance Maestro,VERIFIED_NORMALIZED_MATCH,Judy Álvarez - Braindance Maestro,BLUE,2
+20,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,RED,2
+21,Alt Cunningham: Soulkiller Architect,VERIFIED_NORMALIZED_MATCH,Alt Cunningham - Soulkiller Architect,BLUE,2
+21,Jackie Welles: Pour One Out For Me,UNRESOLVED,N/A,UNRESOLVED,UNRESOLVED
+21,V: Streetkid,VERIFIED_NORMALIZED_MATCH,V - Streetkid,RED,2
+22,Goro Takemura: Hands Unclean,VERIFIED_NORMALIZED_MATCH,Goro Takemura - Hands Unclean,GREEN,2
+22,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,GREEN,2
+22,Panam Palmer: Nomad Cavalry,VERIFIED_NORMALIZED_MATCH,Panam Palmer - Nomad Cavalry,GREEN,2
+23,Jackie Welles: Mama's Favorite,VERIFIED_NORMALIZED_MATCH,Jackie Welles - Mama's Favorite,GREEN,2
+23,Muamar Reyes: El Capitán,VERIFIED_NORMALIZED_MATCH,Muamar Reyes - El Capitán,YELLOW,2
+23,River Ward: Detective on the Hunt,VERIFIED_NORMALIZED_MATCH,River Ward - Detective on the Hunt,YELLOW,2
+24,Jackie Welles: Pour One Out For Me,UNRESOLVED,N/A,UNRESOLVED,UNRESOLVED
+24,Rogue Amendiares: Preem Solo,VERIFIED_NORMALIZED_MATCH,Rogue Amendiares - Preem Solo,YELLOW,2
+24,V: Corporate Exile,VERIFIED_NORMALIZED_MATCH,V - Corporate Exile,BLUE,2
