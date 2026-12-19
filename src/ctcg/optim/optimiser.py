@@ -18,12 +18,14 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..cards import CardDB, Deck, load_cards, validate_deck
-from ..cards.deckgen import random_deck
+from ..cards import Card, CardType, CardDB, Deck, load_cards, validate_deck
+from ..cards.deck import LEGEND_COUNT, MAIN_MAX, MAX_COPIES
+from ..cards.deckgen import legal_pool, random_deck
 from ..cards.deckio import deck_from_dict, deck_to_dict, load_decks
 from ..sim.match import play_match
 from ..sim.tournament import wilson
-from .genome import crossover, diff, key, mutate
+from . import InfeasibleDeckError, CheckpointIdentityError
+from .genome import _add, _random_card, copy_deck, crossover, diff, key, mutate, repair
 from .matchup import MatchupTable, TableSideboard
 
 _DB_CACHE: dict[str, CardDB] = {}
@@ -54,6 +56,324 @@ def evaluate_task(task: tuple) -> dict:
     return {"ci": ci, "oi": oi, "points": points, "matches": matches, "records": records}
 
 
+def mutate_constrained(deck: Deck, db: CardDB, rng: random.Random,
+                       mandatory: list[str]) -> Deck:
+    """Constrained mutation: 1-2 operations via rng.randint(1, 2).
+
+    Operations:
+      - "body": swap one main card, swap one sideboard card, or move a card between main and
+        sideboard (size-preserving; the same op types as mutate(), restricted to legal cards).
+      - "free_legend": replace one FREE Legend with another legal Legend (deduplicated by Card.name,
+        distinct Card.name against the other two Legends, not a mandatory Card.name).
+
+    Mandatory Legends are never touched. repair() is called with explicit targets (main_target,
+    side_target) to preserve the deck's current zone sizes.
+    """
+    d = copy_deck(deck)
+    mand_names = {db.get(m).name for m in mandatory}
+    mand_fullnames = set(mandatory)
+    body_ops = ["swap_main", "swap_side", "main_side"]
+
+    k = rng.randint(1, 2)          # 1 or 2 operations (v37: randint, not random()<0.25)
+    for _ in range(k):
+        # Recompute free_indices each iteration: a prior free_legend op may have changed
+        # which indices are free (v37: indices depend on current d.legends, not the original).
+        free_indices = [i for i, l in enumerate(d.legends) if l not in mand_fullnames]
+        can_body = (d.main or d.sideboard)
+        can_free = bool(free_indices)
+        if can_body and can_free:
+            op = rng.choice(["body", "free_legend"])
+        elif can_body:
+            op = "body"
+        elif can_free:
+            op = "free_legend"
+        else:
+            break                   # no legal operation available (should not happen for a valid deck)
+
+        if op == "body":
+            sub_ops = [o for o in body_ops
+                       if (o != "main_side" or (d.main and d.sideboard))]
+            sub = rng.choice(sorted(sub_ops))     # sorted for determinism (v37 §12)
+            if sub == "swap_main" and d.main:
+                out = rng.choice(sorted(d.main))   # sorted for determinism
+                new = _random_card(d, legal_pool(db, d.legends), rng, exclude=out)
+                if new:
+                    _add(d.main, out, -1); _add(d.main, new)
+            elif sub == "swap_side" and d.sideboard:
+                out = rng.choice(sorted(d.sideboard))
+                new = _random_card(d, legal_pool(db, d.legends), rng, exclude=out)
+                if new:
+                    _add(d.sideboard, out, -1); _add(d.sideboard, new)
+            elif sub == "main_side" and d.main and d.sideboard:
+                m, s = rng.choice(sorted(d.main)), rng.choice(sorted(d.sideboard))
+                if m != s:
+                    _add(d.main, m, -1); _add(d.sideboard, m)
+                    _add(d.sideboard, s, -1); _add(d.main, s)
+        else:  # free_legend
+            i = rng.choice(free_indices)
+            names = {db.get(l).name for j, l in enumerate(d.legends) if j != i}
+            # Deduplicate by Card.name before selection (v37 §1): the db.legends pool contains
+            # collision groups (Goro Takemura, Jackie Welles, V) — keep the first occurrence
+            # of each Card.name in db.legends order (deterministic).
+            options: list[str] = []
+            seen_opt_names: set[str] = set()
+            for lg in db.legends:
+                if lg.name in names or lg.full_name in mand_fullnames:
+                    continue
+                if lg.name in seen_opt_names:
+                    continue        # duplicate Card.name: dedup
+                seen_opt_names.add(lg.name)
+                options.append(lg.full_name)
+            if options:
+                d.legends[i] = rng.choice(options)
+
+    # v46 (F1): pre-`repair()` capacity check — computed on the POST-removal deck state.
+    # repair() removes BEFORE it refills (genome.py:41–56): (a) out-of-pool cards are deleted
+    # from both zones (L41–44), (b) over-3 copies are trimmed, main zone first (L45–49), and
+    # (c) main is trimmed to MAIN_MAX then both zones to their targets (L52–56). Only then does
+    # it refill (L57–62), adding a card only while _total(d, c) < 3 (L61), guarded at 5000.
+    # So the refill demand is `target − (zone size after removals)` — NOT `target − pre-removal
+    # size` (the v42-F5/v45 defect), and addable copies must be counted on the post-removal state.
+    # v45's over-MAX_COPIES raise is removed: repair() trims over-3 deterministically (L45–49),
+    # so an over-3 child is repairable, not infeasible.
+    main_target = sum(deck.main.values())          # parent's zone sizes (v37 §4.3)
+    side_target = sum(deck.sideboard.values())
+
+    if len(d.legends) != LEGEND_COUNT:             # repair() never touches d.legends
+        raise InfeasibleDeckError(
+            f"mutation produced {len(d.legends)} legends (expected {LEGEND_COUNT})",
+            reason="pool_insufficient",
+        )
+
+    pool = legal_pool(db, d.legends)
+    allowed = {c.full_name for c in pool}
+
+    # v49 (F1): model repair()'s removals in their EXACT order (genome.py:41–56):
+    #   (a) out-of-pool deletion from both zones                    (L41–44)
+    #   (b) over-3 trim, main zone first, then sideboard            (L45–49)
+    #   (c) main trimmed to MAIN_MAX, then to main_target;
+    #       sideboard trimmed to side_target                        (L52–56)
+    # (a)–(b) are deterministic. Step (c) removes copies one at a time via rng.choice
+    # (L53, L55), so WHICH cards it removes is random — but after (b) every card's total
+    # is <= MAX_COPIES and the refill gate is _total < 3 (L61), so EACH copy removed by
+    # (c) releases exactly one addable copy (headroom 3 -> 2 -> 1 -> 0), independent of
+    # which card. The deterministic pre-check therefore needs only the COUNT of copies (c)
+    # removes, not their identities. v47 folded (c) into the `required` bound via
+    # min(S0, MAIN_MAX, target) WITHOUT adding back the copies (c) frees, so a zone ABOVE
+    # its target while the other is BELOW it (reachable in crossover, §4.2) was rejected
+    # although repair() would have refilled it.
+    def _post_removal(main: dict[str, int], side: dict[str, int]):
+        m = {n: c for n, c in main.items() if n in allowed}          # (a) genome.py:41–44
+        s = {n: c for n, c in side.items() if n in allowed}          # (a) genome.py:41–44
+        for name in list(m):                        # (b) main zone trimmed first (L45–49)
+            over = m[name] + s.get(name, 0) - MAX_COPIES
+            if over > 0:
+                m[name] -= min(over, m[name])
+                if m[name] <= 0:
+                    del m[name]
+        for name in list(s):                        # (b) sideboard zone second
+            over = m.get(name, 0) + s[name] - MAX_COPIES
+            if over > 0:
+                s[name] -= min(over, s[name])
+                if s[name] <= 0:
+                    del s[name]
+        return m, s
+
+    main_after, side_after = _post_removal(d.main, d.sideboard)
+    s0_main = sum(main_after.values())
+    s0_side = sum(side_after.values())
+
+    # (c) final zone sizes after the MAIN_MAX/target trims (genome.py:52–56, in order:
+    # main to MAIN_MAX, then main to main_target, then sideboard to side_target —
+    # the composition of successive "trim to X" steps is min(S0, ...) regardless of order).
+    s_main_final = min(s0_main, MAIN_MAX, main_target)
+    s_side_final = min(s0_side, side_target)
+    required_main = max(0, main_target - s_main_final)
+    required_side = max(0, side_target - s_side_final)
+    required = required_main + required_side
+    freed_by_trim = (s0_main - s_main_final) + (s0_side - s_side_final)   # copies (c) removes
+
+    # addable copies under the shared 3-copy limit: pool cards with post-(a)+(b) total < 3
+    # contribute (3 - total) each (the exact refill gate, genome.py:61), PLUS one addable
+    # copy released per copy removed by the (c) trims (freed_by_trim above).
+    addable = 0
+    for c in pool:
+        t = main_after.get(c.full_name, 0) + side_after.get(c.full_name, 0)
+        if t < MAX_COPIES:
+            addable += MAX_COPIES - t
+
+    if addable + freed_by_trim < required:
+        raise InfeasibleDeckError(
+            f"post-removal main/side sizes {s0_main}/{s0_side} (final {s_main_final}/"
+            f"{s_side_final}) cannot be refilled to targets {main_target}/{side_target}: "
+            f"need {required} copies, pool ({len(pool)} cards) offers {addable} addable "
+            f"plus {freed_by_trim} freed by the MAIN_MAX/target trims",
+            reason="pool_insufficient",
+            required_copies=required,
+            addable_copies=addable,
+            pool_size=len(pool),
+            main_after=s0_main,
+            side_after=s0_side,
+            main_target=main_target,
+            side_target=side_target,
+            freed_by_trim=freed_by_trim,
+        )
+
+    # repair with explicit targets to preserve zone sizes (v37 §4.3).
+    return repair(d, db, rng, main_target=main_target, side_target=side_target)
+
+
+def crossover_constrained(a: Deck, b: Deck, db: CardDB, rng: random.Random,
+                          mandatory: list[str]) -> Deck:
+    """Constrained crossover: body cards from union of both parents (sorted), free Legends from a
+    deduplicated-by-Card.name union pool, mandatory Legends inherited from parent a (deterministic).
+
+    repair() is called with main_target=sum(a.main.values()) and side_target=sum(a.sideboard.values())
+    (v37 §4.3).
+    """
+    mand_fullnames = set(mandatory)
+    mand_names = {db.get(m).name for m in mandatory}
+
+    # --- Legends: mandatory from parent a (deterministic), free from a deduplicated union pool.
+    #     v37: free-Legend pool is deduplicated by Card.name before sampling (v37 §1).
+    free_pool: list[Card] = []
+    seen_names: set[str] = set()
+    for lg in (list(a.legends) + list(b.legends)):
+        card = db.get(lg)
+        if card is None or card.card_type != CardType.LEGEND:
+            continue
+        if card.full_name in mand_fullnames:
+            continue                     # mandatory: already fixed
+        if card.name in mand_names:
+            continue                     # mandatory's Card.name: exclude
+        if card.name in seen_names:
+            continue                     # duplicate Card.name: dedup (v37 §1)
+        seen_names.add(card.name)
+        free_pool.append(card)
+
+    k = 3 - len(mandatory)
+    if k == 0:
+        legends = list(mandatory)
+    else:
+        if len(free_pool) < k:
+            raise ValueError(
+                f"crossover: only {len(free_pool)} distinct-name free Legends available, "
+                f"need {k}")
+        # Sort pool by full_name before sampling (v37 §12 determinism audit).
+        pool_sorted = sorted(free_pool, key=lambda c: c.full_name)
+        if len(free_pool) == k:
+            chosen = pool_sorted          # no stochasticity needed (only one way to choose)
+        else:
+            chosen = rng.sample(pool_sorted, k)   # deterministic for fixed seed
+        legends = list(mandatory) + [c.full_name for c in chosen]
+
+    d = Deck(legends=legends, main={}, sideboard={})
+
+    # --- Body cards: union of both parents, sorted for determinism (v37 §12).
+    for zone_name in ("main", "sideboard"):
+        pa, pb = getattr(a, zone_name), getattr(b, zone_name)
+        out = getattr(d, zone_name)
+        for name in sorted(set(pa) | set(pb)):     # v37: sorted (was set(...) in v36)
+            n = pa.get(name, 0) if rng.random() < 0.5 else pb.get(name, 0)
+            if n:
+                out[name] = n
+
+    # v46 (F1): pre-`repair()` capacity check — computed on the POST-removal deck state.
+    # repair() removes BEFORE it refills (genome.py:41–56): (a) out-of-pool cards are deleted
+    # from both zones (L41–44), (b) over-3 copies are trimmed, main zone first (L45–49), and
+    # (c) main is trimmed to MAIN_MAX then both zones to their targets (L52–56). Only then does
+    # it refill (L57–62), adding a card only while _total(d, c) < 3 (L61), guarded at 5000.
+    # So the refill demand is `target − (zone size after removals)` — NOT `target − pre-removal
+    # size` (the v42-F5/v45 defect), and addable copies must be counted on the post-removal state.
+    # v45's over-MAX_COPIES raise is removed: repair() trims over-3 deterministically (L45–49),
+    # so an over-3 child is repairable, not infeasible.
+    main_target = sum(a.main.values())              # parent a's zone sizes (v37 §4.3)
+    side_target = sum(a.sideboard.values())
+
+    if len(d.legends) != LEGEND_COUNT:             # repair() never touches d.legends
+        raise InfeasibleDeckError(
+            f"crossover produced {len(d.legends)} legends (expected {LEGEND_COUNT})",
+            reason="pool_insufficient",
+        )
+
+    pool = legal_pool(db, d.legends)
+    allowed = {c.full_name for c in pool}
+
+    # v49 (F1): model repair()'s removals in their EXACT order (genome.py:41–56):
+    #   (a) out-of-pool deletion from both zones                    (L41–44)
+    #   (b) over-3 trim, main zone first, then sideboard            (L45–49)
+    #   (c) main trimmed to MAIN_MAX, then to main_target;
+    #       sideboard trimmed to side_target                        (L52–56)
+    # (a)–(b) are deterministic. Step (c) removes copies one at a time via rng.choice
+    # (L53, L55), so WHICH cards it removes is random — but after (b) every card's total
+    # is <= MAX_COPIES and the refill gate is _total < 3 (L61), so EACH copy removed by
+    # (c) releases exactly one addable copy (headroom 3 -> 2 -> 1 -> 0), independent of
+    # which card. The deterministic pre-check therefore needs only the COUNT of copies (c)
+    # removes, not their identities. v47 folded (c) into the `required` bound via
+    # min(S0, MAIN_MAX, target) WITHOUT adding back the copies (c) frees, so a zone ABOVE
+    # its target while the other is BELOW it (reachable in crossover, §4.2) was rejected
+    # although repair() would have refilled it.
+    def _post_removal(main: dict[str, int], side: dict[str, int]):
+        m = {n: c for n, c in main.items() if n in allowed}          # (a) genome.py:41–44
+        s = {n: c for n, c in side.items() if n in allowed}          # (a) genome.py:41–44
+        for name in list(m):                        # (b) main zone trimmed first (L45–49)
+            over = m[name] + s.get(name, 0) - MAX_COPIES
+            if over > 0:
+                m[name] -= min(over, m[name])
+                if m[name] <= 0:
+                    del m[name]
+        for name in list(s):                        # (b) sideboard zone second
+            over = m.get(name, 0) + s[name] - MAX_COPIES
+            if over > 0:
+                s[name] -= min(over, s[name])
+                if s[name] <= 0:
+                    del s[name]
+        return m, s
+
+    main_after, side_after = _post_removal(d.main, d.sideboard)
+    s0_main = sum(main_after.values())
+    s0_side = sum(side_after.values())
+
+    # (c) final zone sizes after the MAIN_MAX/target trims (genome.py:52–56, in order:
+    # main to MAIN_MAX, then main to main_target, then sideboard to side_target —
+    # the composition of successive "trim to X" steps is min(S0, ...) regardless of order).
+    s_main_final = min(s0_main, MAIN_MAX, main_target)
+    s_side_final = min(s0_side, side_target)
+    required_main = max(0, main_target - s_main_final)
+    required_side = max(0, side_target - s_side_final)
+    required = required_main + required_side
+    freed_by_trim = (s0_main - s_main_final) + (s0_side - s_side_final)   # copies (c) removes
+
+    # addable copies under the shared 3-copy limit: pool cards with post-(a)+(b) total < 3
+    # contribute (3 - total) each (the exact refill gate, genome.py:61), PLUS one addable
+    # copy released per copy removed by the (c) trims (freed_by_trim above).
+    addable = 0
+    for c in pool:
+        t = main_after.get(c.full_name, 0) + side_after.get(c.full_name, 0)
+        if t < MAX_COPIES:
+            addable += MAX_COPIES - t
+
+    if addable + freed_by_trim < required:
+        raise InfeasibleDeckError(
+            f"post-removal main/side sizes {s0_main}/{s0_side} (final {s_main_final}/"
+            f"{s_side_final}) cannot be refilled to targets {main_target}/{side_target}: "
+            f"need {required} copies, pool ({len(pool)} cards) offers {addable} addable "
+            f"plus {freed_by_trim} freed by the MAIN_MAX/target trims after crossover",
+            reason="pool_insufficient",
+            required_copies=required,
+            addable_copies=addable,
+            pool_size=len(pool),
+            main_after=s0_main,
+            side_after=s0_side,
+            main_target=main_target,
+            side_target=side_target,
+            freed_by_trim=freed_by_trim,
+        )
+
+    # repair with explicit targets (v37 §4.3).
+    return repair(d, db, rng, main_target=main_target, side_target=side_target)
+
+
 @dataclass
 class Config:
     data_dir: str = "data"
@@ -75,12 +395,63 @@ class Config:
     seed_decks: list = field(default_factory=list)        # decks to start from
     benchmark_decks: list = field(default_factory=list)   # decks that stay in every gauntlet
     paired_report: bool = True                            # include the bounded paired sideboarding report in finish()
+    mandatory_legends: list[str] | None = None    # 1-3 mandatory Legends (card ids or full names)
+    max_init_attempts: int = 200                  # finite attempt budget for constrained initialisation
+
+    def __post_init__(self) -> None:
+        # Structural validation only — no DB access here (Config holds no DB reference).
+        if self.population < 1:
+            raise ValueError("population must be >= 1")
+        if self.max_init_attempts < 1:
+            raise ValueError("max_init_attempts must be >= 1")
+        ml = self.mandatory_legends
+        if ml is not None:
+            if not isinstance(ml, (list, tuple)) or not 1 <= len(ml) <= 3:
+                raise ValueError("mandatory_legends must be a list of 1, 2, or 3 Legends")
+            names = []
+            for entry in ml:
+                if not isinstance(entry, str) or not entry.strip():
+                    raise ValueError("each mandatory Legend must be a non-empty string")
+                names.append(entry.strip().split(" - ")[0].strip())   # Card.name portion (models.py:24)
+            if len(set(names)) != len(names):
+                raise ValueError("mandatory Legends must have distinct Card.name values")
 
 
 class Optimiser:
     def __init__(self, cfg: Config) -> None:
         self.cfg = cfg
         self.db = _db(str(cfg.data_dir))
+        # Stage 2: resolve mandatory Legends against the DB (db.get returns Card | None; it never raises).
+        # Identity: each resolved Card's full_name is the canonical mandatory identity (models.py:24).
+        # Distinctness: Card.name must be distinct (validate_deck LEGEND_DUPLICATE_NAME, deck.py:56-59).
+        # A different row with the same Card.name (e.g. "V - Streetkid" vs "V - Corporate Exile")
+        # does NOT satisfy a mandatory pin — only the exact full_name match counts.
+        if cfg.mandatory_legends is None:
+            self.mandatory: list[str] | None = None
+        else:
+            resolved: list[str] = []
+            seen_names: set[str] = set()
+            seen_fullnames: set[str] = set()
+            for entry in cfg.mandatory_legends:
+                card = self.db.get(entry.strip())
+                if card is None:
+                    raise InfeasibleDeckError(f"mandatory Legend not found in DB: {entry!r}",
+                                              reason="infeasible")
+                if card.card_type != CardType.LEGEND:
+                    raise InfeasibleDeckError(f"{card.full_name!r} is not a Legend", reason="infeasible")
+                if card.name in seen_names:
+                    raise InfeasibleDeckError(
+                        f"duplicate mandatory Legend name {card.name!r} "
+                        f"({card.full_name!r} conflicts with an earlier entry)",
+                        reason="infeasible")
+                if card.full_name in seen_fullnames:
+                    raise InfeasibleDeckError(
+                        f"duplicate mandatory Legend {card.full_name!r}",
+                        reason="infeasible")
+                seen_names.add(card.name)
+                seen_fullnames.add(card.full_name)
+                resolved.append(card.full_name)          # canonical identity (models.py:24)
+            self.mandatory = resolved
         self.rng = random.Random(cfg.seed)
         self.out = Path(cfg.out)
         self.out.mkdir(parents=True, exist_ok=True)
@@ -124,27 +495,189 @@ class Optimiser:
 
     # ------------------------------------------------------------------ search
     def _init_population(self) -> None:
+        if self.mandatory is None:
+            self._init_population_unconstrained()       # original loop, unchanged RNG call order
+        else:
+            self._init_population_constrained()
+
+    def _init_population_unconstrained(self) -> None:
         c = self.cfg
         self.population = [d for d in c.seed_decks if not validate_deck(d, self.db)]
         while len(self.population) < c.population:
             self.population.append(random_deck(self.db, self.rng, 40, 7))
         self.initial = list(self.population)
 
+    def _init_population_constrained(self) -> dict:
+        c = self.cfg
+        assert c.mandatory_legends is not None and self.mandatory is not None
+        diag = {"requested": c.population, "accepted": 0, "generated": 0,
+                "duplicate_rejections": 0, "infeasible_combinations": 0, "attempts": 0,
+                "free_slot_count": 3 - len(self.mandatory)}
+        seen: set[tuple] = set()                          # shared key() set for seeds AND generated decks
+
+        # 1) seed decks: must already contain the full mandatory set (exact full_name identity)
+        #    and be structurally legal; deduplicated by key(); capped at c.population.
+        for sd in c.seed_decks:
+            if len(self.population) >= c.population:
+                break                                     # never accept more than c.population
+            if validate_deck(sd, self.db):
+                continue                                  # illegal seed: skip
+            if not self._deck_mandatory_ok(sd):
+                diag["infeasible_combinations"] += 1      # seed lacks mandatory Legends
+                continue
+            k = key(sd)
+            if k in seen:
+                diag["duplicate_rejections"] += 1         # seed duplicates an earlier seed or gen deck
+                continue
+            seen.add(k)
+            self.population.append(sd)
+            diag["accepted"] += 1
+
+        # 2) bounded generation loop (replaces the unbounded while-loop of v35/v36).
+        budget = c.max_init_attempts
+        while len(self.population) < c.population and diag["attempts"] < budget:
+            diag["attempts"] += 1
+            legends = self._random_free_legends()
+            if legends is None:
+                diag["infeasible_combinations"] += 1
+                continue
+            try:
+                d = random_deck(self.db, self.rng, 40, 7, legends=legends)
+            except ValueError:
+                # Proven structural infeasibility of THIS combination (deckgen.py:28-31).
+                diag["infeasible_combinations"] += 1
+                continue
+            diag["generated"] += 1
+            k = key(d)
+            if k in seen:
+                diag["duplicate_rejections"] += 1
+                continue
+            seen.add(k)
+            self.population.append(d)
+            diag["accepted"] += 1
+
+        if len(self.population) < c.population:
+            # v41: `reason` is a KEYWORD-ONLY argument of InfeasibleDeckError
+            # (signature pinned in §2.1: __init__(self, message, *, reason="infeasible", **details)).
+            # The `*` barrier forbids passing `reason` positionally (TypeError); call sites must use
+            # reason="...". **diag binds into **details and is stored as exc.details.
+            if diag["generated"] == 0 and diag["infeasible_combinations"] == diag["attempts"]:
+                raise InfeasibleDeckError(
+                    f"every mandatory-Legend combination sampled is structurally infeasible "
+                    f"({diag['infeasible_combinations']} of {diag['attempts']} attempts raised "
+                    f"'not enough legal cards for these Legends')",
+                    reason="infeasible", **diag)
+            raise InfeasibleDeckError(
+                f"could not build a population of {c.population}: {len(self.population)} accepted "
+                f"within the {budget}-attempt budget (legal candidates may exist)",
+                reason="budget_exhausted", **diag)
+        self.initial = list(self.population)
+        self.init_diagnostics = diag
+        return diag
+
+    def _deck_mandatory_ok(self, deck: Deck) -> bool:
+        """True iff deck.legends contain the exact canonical full_name of every mandatory Legend.
+
+        v37: compares full_name (exact identity), not Card.name. A different row with the same
+        Card.name (e.g. 'V - Streetkid' when 'V - Corporate Exile' is mandatory) does NOT satisfy
+        the pin. Also requires exactly three distinct Card.name values (validate_deck LEGEND rule).
+        """
+        got_fullnames: set[str] = set()
+        got_names: set[str] = set()
+        for entry in deck.legends:
+            card = self.db.get(entry)
+            if card is None or card.card_type != CardType.LEGEND:
+                return False
+            got_fullnames.add(card.full_name)
+            got_names.add(card.name)
+        # Exact mandatory identity (full_name match).
+        need_fullnames = set(self.mandatory)
+        if not need_fullnames <= got_fullnames:
+            return False
+        # Three distinct Card.name (validate_deck LEGEND_DUPLICATE_NAME, deck.py:56-59).
+        if len(got_names) != 3:
+            return False
+        return True
+
+    def _random_free_legends(self) -> list[str] | None:
+        """Sample (3 - len(mandatory)) free Legends, deduplicated by Card.name before sampling.
+
+        v37: the pool is deduplicated by Card.name (known collision groups: Goro Takemura,
+        Jackie Welles, V). rng.sample then selects k distinct-by-name candidates. Returns None
+        when fewer than k distinct-name candidates exist (caller counts it infeasible).
+        """
+        k = 3 - len(self.mandatory)
+        mand_fullnames = set(self.mandatory)
+        mand_names = {self.db.get(m).name for m in self.mandatory}
+        # Deduplicate by Card.name: keep the first occurrence (deterministic order from db.cards).
+        pool: list[Card] = []
+        seen_names: set[str] = set()
+        for lg in self.db.legends:                        # db.legends: list, loader.py:108-110
+            if lg.name in mand_names:
+                continue                                  # mandatory: exclude
+            if lg.full_name in mand_fullnames:
+                continue                                  # exact mandatory row: exclude
+            if lg.name in seen_names:
+                continue                                  # duplicate Card.name: dedup
+            seen_names.add(lg.name)
+            pool.append(lg)
+        if k == 0:
+            return list(self.mandatory)
+        if len(pool) < k:
+            return None
+        chosen = self.rng.sample(pool, k)          # k distinct-by-name candidates (pool already deduped)
+        return list(self.mandatory) + [lg.full_name for lg in chosen]
+
     def _breed(self) -> list[tuple[Deck, Deck | None]]:
-        """Children with the parent they came from."""
         kids = []
 
         def pick():
             cands = self.rng.sample(range(len(self.population)), min(3, len(self.population)))
             return self.population[max(cands, key=lambda i: self.fitness[i] if self.fitness else 0)]
+
+        max_attempts = self.cfg.offspring * 3   # v41: finite budget (stated maximum)
+        attempts = 0
         while len(kids) < self.cfg.offspring:
+            if self.mandatory is not None:
+                # Constrained: bounded attempt budget (v41).
+                # Check BEFORE incrementing so the stated maximum is never exceeded and
+                # attempts_used reports the exact number of attempts actually performed.
+                # v42 (F6): the check also runs BEFORE parent selection (`a = pick()`)
+                # so an exhausted budget consumes NO RNG state — `pick()`'s
+                # `self.rng.sample` is never reached once the budget is spent.
+                # (v41 placed the check AFTER `a = pick()`, so the final iteration
+                # still consumed RNG state for an attempt that is never performed.)
+                if attempts >= max_attempts:
+                    raise InfeasibleDeckError(
+                        f"constrained breeding failed after {attempts} attempts",
+                        reason="breeding_exhausted",
+                        offspring_requested=self.cfg.offspring,
+                        attempts_used=attempts,
+                    )
             a = pick()
-            if self.rng.random() < 0.25 and len(self.population) > 1:
-                kid = crossover(a, pick(), self.db, self.rng)
+            if self.mandatory is not None:
+                attempts += 1
+                try:
+                    if self.rng.random() < 0.25 and len(self.population) > 1:
+                        kid = crossover_constrained(a, pick(), self.db, self.rng, self.mandatory)
+                    else:
+                        kid = mutate_constrained(a, self.db, self.rng, self.mandatory)
+                except AssertionError:
+                    # v41: AssertionError from constrained operators = unhandled defect.
+                    # Do NOT convert to InfeasibleDeckError; let it propagate.
+                    raise
+                if not validate_deck(kid, self.db):   # v41: accept only a LEGAL child
+                    if key(kid) != key(a):
+                        kids.append((kid, a))
+                # else: child invalid — retry (budget already incremented above)
             else:
-                kid = mutate(a, self.db, self.rng)
-            if key(kid) != key(a):
-                kids.append((kid, a))
+                # Unconstrained: original code, unchanged (genome.py:75-111, 114-124).
+                if self.rng.random() < 0.25 and len(self.population) > 1:
+                    kid = crossover(a, pick(), self.db, self.rng)
+                else:
+                    kid = mutate(a, self.db, self.rng)
+                if key(kid) != key(a):
+                    kids.append((kid, a))
         return kids
 
     def step(self) -> dict:
@@ -235,8 +768,10 @@ class Optimiser:
         return run_paired_report(self.db)
 
     def _save_generation(self, gen: int, row: dict, best: Deck, prev_best: Deck | None) -> None:
-        rec = {**row, "best_deck": deck_to_dict(best), "change_vs_previous_best": diff(prev_best, best) if prev_best else None,
-               "population": [{"fitness": round(f, 4), **deck_to_dict(d)} for d, f in zip(self.population, self.fitness)]}
+        rec = {**row, "best_deck": deck_to_dict(best),
+               "change_vs_previous_best": diff(prev_best, best) if prev_best else None,
+               "population": [{"fitness": round(f, 4), **deck_to_dict(d)}
+                              for d, f in zip(self.population, self.fitness)]}
         (self.out / f"gen_{gen:03d}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
         with open(self.out / "history.csv", "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=["generation", "best", "mean", "holdout", "children",
@@ -244,10 +779,16 @@ class Optimiser:
             w.writeheader()
             for r in self.history:
                 w.writerow({k: r.get(k, "") for k in w.fieldnames})
-        ck = {"generation": gen, "population": [deck_to_dict(d) for d in self.population],
-              "fitness": self.fitness, "hof": [deck_to_dict(d) for d in self.hof],
-              "table": self.table.to_dict(), "history": self.history,
+        ck = {"generation": gen,
+              "population": [deck_to_dict(d) for d in self.population],
+              "fitness": self.fitness,
+              "hof": [deck_to_dict(d) for d in self.hof],
+              "table": self.table.to_dict(),
+              "history": self.history,
               "initial": [deck_to_dict(d) for d in self.initial]}
+        # v37: constrained checkpoint carries the mandatory Legends (sorted full_name).
+        if self.mandatory is not None:
+            ck["legends"] = sorted(self.mandatory)
         (self.out / "checkpoint.json").write_text(json.dumps(ck, ensure_ascii=False), encoding="utf-8")
 
     def _load(self) -> None:
@@ -259,6 +800,86 @@ class Optimiser:
         self.table = MatchupTable.from_dict(ck["table"])
         self.history = ck["history"]
         self.initial = [deck_from_dict(d) for d in ck.get("initial", [])]
+
+        # v39: constrained checkpoint verification (population, HOF, initial).
+        if self.mandatory is not None:
+            # v58 (F5): the 'initial' key is REQUIRED on constrained checkpoints.
+            # _save_generation() ALWAYS writes it (optimiser.py:247–251), so a missing key
+            # means a hand-built or foreign checkpoint: reject loudly with the typed
+            # CheckpointIdentityError — never default to [] (which would silently verify an
+            # empty initial collection). The unconstrained path keeps its tolerant
+            # ck.get("initial", []) read (legacy checkpoints).
+            if "initial" not in ck:
+                raise CheckpointIdentityError(
+                    "constrained checkpoint must carry the 'initial' key "
+                    "(the initial population snapshot)",
+                    reason="missing_initial_key",
+                    requested=sorted(self.mandatory))
+            saved_legends = ck.get("legends")
+            if saved_legends is None:
+                raise CheckpointIdentityError(
+                    "constrained checkpoint must carry the 'legends' key (mandatory set)",
+                    reason="missing_legends_key",
+                    requested=sorted(self.mandatory))
+            saved_fullnames = set(saved_legends)
+            if saved_fullnames != set(self.mandatory):
+                raise CheckpointIdentityError(
+                    f"checkpoint identity mismatch: requested={sorted(self.mandatory)}, saved={sorted(saved_legends)}",
+                    reason="legends_mismatch",
+                    requested=sorted(self.mandatory), saved=sorted(saved_legends))
+            # Verify every deck in population, HOF, and initial.
+            for label, decks in (("population", self.population),
+                                  ("hall-of-fame", self.hof),
+                                  ("initial", self.initial)):
+                for i, deck in enumerate(decks):
+                    self._verify_checkpoint_deck(deck, label, i)
+        else:
+            # Unconstrained: reject a checkpoint that carries the 'legends' key.
+            if "legends" in ck:
+                raise CheckpointIdentityError(
+                    "unconstrained optimiser received a constrained checkpoint (has 'legends' key)",
+                    reason="stray_legends_key",
+                    saved=ck["legends"])
+
+    def _verify_checkpoint_deck(self, deck: Deck, label: str, index: int) -> None:
+        """Verify a single checkpoint deck against the mandatory set and structural legality."""
+        mand_fullnames = set(self.mandatory)
+        got_fullnames: set[str] = set()
+        got_names: set[str] = set()
+        for entry in deck.legends:
+            card = self.db.get(entry)
+            if card is None:
+                raise CheckpointIdentityError(
+                    f"{label}[{index}]: Legend {entry!r} not found in DB",
+                    reason="legend_not_in_db",
+                    label=label, index=index, entry=entry)
+            if card.card_type != CardType.LEGEND:
+                raise CheckpointIdentityError(
+                    f"{label}[{index}]: {entry!r} is not a Legend (card_type={card.card_type.value})",
+                    reason="legend_not_a_legend",
+                    label=label, index=index, entry=entry, card_type=card.card_type.value)
+            got_fullnames.add(card.full_name)
+            got_names.add(card.name)
+        # Exact mandatory membership (full_name identity).
+        missing = mand_fullnames - got_fullnames
+        if missing:
+            raise CheckpointIdentityError(
+                f"{label}[{index}]: missing mandatory Legends {sorted(missing)}",
+                reason="missing_mandatory",
+                label=label, index=index, missing=sorted(missing))
+        # Three distinct Card.name.
+        if len(got_names) != 3:
+            raise CheckpointIdentityError(
+                f"{label}[{index}]: expected 3 distinct Card.name, got {len(got_names)}: {sorted(got_names)}",
+                reason="not_three_distinct_names",
+                label=label, index=index, got_names=sorted(got_names))
+        # Structural legality.
+        problems = validate_deck(deck, self.db)
+        if problems:
+            raise CheckpointIdentityError(
+                f"{label}[{index}]: structurally illegal: {problems}",
+                reason="structurally_illegal",
+                label=label, index=index, problems=[str(p) for p in problems])
 
     def card_diagnostics(self, deck: Deck, min_games: int = 4) -> list[dict]:
         """Per card in the deck: how often it was played and how games went when it was / wasn't played.
@@ -332,13 +953,15 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--seed-decks", help="JSON file of starting decks (see ctcg.cards.deckio)")
     ap.add_argument("--benchmark-decks", help="JSON file of decks that stay in every gauntlet")
     ap.add_argument("--no-paired-report", action="store_true", help="skip the bounded paired sideboarding report in finish()")
+    ap.add_argument("--legends", nargs="+", default=None, help="1-3 mandatory Legends (card ids or full names)")
     a = ap.parse_args(argv)
     cfg = Config(data_dir=a.data, fmt=a.fmt, agent=a.agent, population=a.population, offspring=a.offspring,
                  generations=a.generations, gauntlet=a.gauntlet, matches=a.matches, holdout=a.holdout,
                  holdout_matches=a.holdout_matches, holdout_every=a.holdout_every, hof=a.hof, seed=a.seed, workers=a.workers, out=a.out, resume=a.resume,
                  seed_decks=load_decks(a.seed_decks)[0] if a.seed_decks else [],
                  benchmark_decks=load_decks(a.benchmark_decks)[0] if a.benchmark_decks else [],
-                 paired_report=not a.no_paired_report)
+                 paired_report=not a.no_paired_report,
+                 mandatory_legends=a.legends)
     res = Optimiser(cfg).run()
     print(f"\nChampion holdout win rate {res['holdout_winrate'] * 100:.1f}% ±{res['holdout_ci95'] * 100:.1f}  "
           f"-> {cfg.out}/best_deck.json, report.md")
