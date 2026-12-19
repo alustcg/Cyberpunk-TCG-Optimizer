@@ -1,0 +1,48 @@
+"""Optimiser public API and exceptions.
+
+Import order matters: the exceptions are defined BEFORE `from .optimiser import ...` so that
+`optimiser.py` can `from . import InfeasibleDeckError, CheckpointIdentityError` at module top level
+without hitting a circular-import / AttributeError (the package is partially initialised when
+`optimiser` is imported, but the exceptions are already present in the package namespace).
+"""
+from __future__ import annotations
+
+
+class InfeasibleDeckError(RuntimeError):
+    """Raised when a mandatory-Legend configuration cannot produce a legal deck.
+
+    v40: `reason` is one of the fixed identifiers:
+      - "infeasible"          — a mandatory Legend is missing/invalid (Config init)
+      - "pool_insufficient"   — the legal pool is too small to reach the required zone sizes
+                                (init; and the pre-`repair()` capacity check, v46: post-removal
+                                addable copies < required refill)
+      - "budget_exhausted"    — init attempt budget exhausted without a legal deck
+      - "breeding_exhausted"  — _breed() attempt budget exhausted without a legal child (v40)
+    """
+
+    def __init__(self, message: str, *, reason: str = "infeasible", **details) -> None:
+        super().__init__(message)
+        self.reason = reason                      # "infeasible" | "pool_insufficient" | "budget_exhausted" | "breeding_exhausted"
+        self.details = details                    # diagnostics dict
+
+
+class CheckpointIdentityError(RuntimeError):
+    """Raised when a checkpoint's saved identity does not match the requested mandatory Legends,
+    or when a deck in the checkpoint fails mandatory-membership / structural-legality verification.
+
+    Explicit constructor (v39): stores `message`, `reason`, and `details` as instance attributes.
+    `reason` is one of the fixed rejection-case identifiers (see §8.7 call-site table).
+    `details` carries structured diagnostic data (requested/saved sets, label, index, problems).
+    Distinct from `InfeasibleDeckError` (init-time infeasibility) and from each other."""
+
+    def __init__(self, message: str, *, reason: str = "identity_mismatch", **details) -> None:
+        super().__init__(message)
+        self.reason = reason
+        self.details = details
+
+
+# --- imports AFTER the exception definitions (safe: they are already in the package namespace) ---
+from .optimiser import Config, Optimiser        # noqa: F401  (public re-export)
+from . import genome                             # noqa: F401  (mutate/crossover/repair/key for tests)
+
+__all__ = ["Config", "Optimiser", "InfeasibleDeckError", "CheckpointIdentityError"]

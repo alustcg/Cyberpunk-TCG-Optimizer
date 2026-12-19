@@ -1,14 +1,23 @@
 import json
+import os
+import pathlib
 import random
+import shutil
+import subprocess
+import sys
+import time
 
 import pytest
 
-from ctcg.cards import CardType, validate_deck
-from ctcg.cards.deckgen import random_deck
+from ctcg.cards import CardType, Deck, validate_deck
+from ctcg.cards.deckgen import legal_pool, random_deck
+from ctcg.cards.loader import CardDB
+from ctcg.cards.models import Card, Colour
 from ctcg.engine import Game
-from ctcg.optim.genome import crossover, diff, key, mutate, repair
+from ctcg.optim import InfeasibleDeckError
+from ctcg.optim.genome import copy_deck, crossover, diff, key, mutate, repair
 from ctcg.optim.matchup import MatchupTable, NoSideboard, TableSideboard
-from ctcg.optim.optimiser import Config, Optimiser
+from ctcg.optim.optimiser import Config, Optimiser, crossover_constrained, mutate_constrained
 from ctcg.sim.match import play_match
 from helpers import get_db
 
@@ -439,3 +448,1268 @@ def test_paired_report_lands_in_optimiser_finish_output(tmp_path):
     from ctcg.optim import paired_report as pr
     assert rep["sideboard_paired_report"]["label"] == pr._LABEL
     assert rep["sideboard_paired_report"]["total_rounds"] == pr.TOTAL_ROUNDS
+
+
+# ------------------------------------------------------------------------------ Stage 2: ScriptedRng (v59 §9, verbatim)
+class ScriptedRngExhaustedError(RuntimeError):
+    """Raised when a scripted queue is exhausted. A silent default would mask a bug where the code
+    under test consumes more RNG than the test anticipated; failing loudly is the safe behaviour."""
+    def __init__(self, method: str, calls: int):
+        super().__init__(
+            f"ScriptedRng.{method} exhausted after {calls} scripted value(s); "
+            f"add more scripted values or the code under test is consuming unexpected RNG.")
+
+
+class ScriptedRngUnsupportedMethodError(RuntimeError):
+    """Raised when a constrained code path calls an RNG method that ScriptedRng does not support
+    (shuffle, or weighted choices). Distinct from ScriptedRngExhaustedError: the method exists in
+    the random.Random API but is intentionally unsupported in the constrained test path."""
+    def __init__(self, method: str, detail: str = ""):
+        super().__init__(
+            f"ScriptedRng.{method} is not supported in the constrained test path. {detail}".strip())
+
+class ScriptedRng:
+    """Deterministic RNG test double with per-method scripted queues, strict validation, and
+    fail-loud exhaustion. Injected into the constrained code paths under test."""
+
+    def __init__(self,
+                 randint=None, choice=None, sample=None,
+                 random=None, choices=None, randrange=None):
+        # Each queue is a list; pop(0) returns the next scripted value.
+        self._q = {
+            "randint":   list(randint   or []),
+            "choice":    list(choice    or []),
+            "sample":    list(sample    or []),
+            "random":    list(random    or []),
+            "choices":   list(choices   or []),
+            "randrange": list(randrange or []),
+        }
+        # v40: separate attempted-call and consumed-value counters for unambiguous
+        # exhaustion accounting. _calls[method] = number of times _next was invoked for
+        # this method (attempted). _consumed[method] = number of values successfully
+        # popped from the queue (consumed).
+        self._calls = {k: 0 for k in self._q}
+        self._consumed = {k: 0 for k in self._q}
+
+    def _next(self, method: str, expected):
+        q = self._q[method]
+        self._calls[method] += 1          # attempted
+        if not q:
+            raise ScriptedRngExhaustedError(method, self._calls[method])
+        value = q.pop(0)
+        self._consumed[method] += 1       # consumed
+        if not expected(value):
+            raise ValueError(f"ScriptedRng.{method}: scripted value {value!r} failed validation")
+        return value
+
+    def randint(self, a, b):
+        # v40: reject booleans (bool is a subclass of int; True/False would otherwise pass
+        # isinstance(v, int) and corrupt the randint contract).
+        if isinstance(a, bool) or isinstance(b, bool):
+            raise TypeError(f"ScriptedRng.randint: bounds a={a!r} b={b!r} must be int, not bool")
+        # v47: validate bounds before consuming a scripted value.
+        if not isinstance(a, int) or not isinstance(b, int):
+            raise TypeError(f"ScriptedRng.randint: bounds a={a!r} b={b!r} must be int")
+        if a > b:
+            raise ValueError(f"ScriptedRng.randint: a={a} must be <= b={b} (empty range)")
+        return self._next("randint", lambda v: isinstance(v, int) and not isinstance(v, bool) and a <= v <= b)
+
+    def choice(self, seq):
+        seq = list(seq)
+        # v47: validate seq before consuming a scripted value.
+        if not seq:
+            raise ValueError("ScriptedRng.choice: seq must be non-empty")
+        return self._next("choice", lambda v: v in seq)
+
+    def sample(self, seq, k):
+        seq = list(seq)
+        # v47: validate k before consuming a scripted value. k must be int (not bool),
+        # non-negative, and <= len(seq); otherwise the scripted value would be impossible
+        # to validate and the error message would be confusing.
+        if isinstance(k, bool) or not isinstance(k, int):
+            raise TypeError(f"ScriptedRng.sample: k={k!r} must be int, not bool or another type")
+        if k < 0:
+            raise ValueError(f"ScriptedRng.sample: k={k} must be non-negative")
+        if k > len(seq):
+            raise ValueError(f"ScriptedRng.sample: k={k} exceeds len(seq)={len(seq)}")
+        def ok(v):
+            if not (isinstance(v, (list, tuple)) and len(v) == k and all(x in seq for x in v)):
+                return False
+            # v39: deduplicate by value equality, not id() (id() is unreliable for small ints,
+            # strings, and other interned/immutable objects; value equality is the correct check).
+            try:
+                return len(set(v)) == len(v)
+            except TypeError:
+                # Unhashable elements: fall back to O(k^2) pairwise comparison.
+                for i in range(len(v)):
+                    for j in range(i + 1, len(v)):
+                        if v[i] == v[j]:
+                            return False
+                return True
+        return list(self._next("sample", ok))
+
+    def random(self):
+        return self._next("random", lambda v: isinstance(v, float) and 0.0 <= v < 1.0)
+
+    def choices(self, pop, weights=None, k=1):
+        pop = list(pop)
+        # v40: reject boolean k (bool is a subclass of int; True/False would otherwise pass
+        # isinstance(k, int) and corrupt the choices contract).
+        if isinstance(k, bool):
+            raise TypeError(f"ScriptedRng.choices: k={k!r} must be int, not bool")
+        # v48 (F4): validate k type and non-negativity before consuming a scripted value.
+        # choices() samples WITH replacement, so k may EXCEED len(pop); the only lower bound
+        # is k >= 0. (v47 incorrectly added a k <= len(pop) check — removed in v48.)
+        if not isinstance(k, int):
+            raise TypeError(f"ScriptedRng.choices: k={k!r} must be int")
+        if k < 0:
+            raise ValueError(f"ScriptedRng.choices: k={k} must be non-negative")
+        # v39: distinguish weighted-unsupported from exhausted.
+        if weights is not None:
+            raise ScriptedRngUnsupportedMethodError(
+                "choices", "weighted choices are not supported in the constrained test path; "
+                          "the constrained path must not use weighted sampling")
+        def ok(v):
+            return isinstance(v, (list, tuple)) and len(v) == k and all(x in pop for x in v)
+        return list(self._next("choices", ok))
+
+    def randrange(self, n):
+        # v40: reject booleans (bool is a subclass of int; True/False would otherwise pass
+        # isinstance(v, int) and corrupt the randrange contract).
+        if isinstance(n, bool):
+            raise TypeError(f"ScriptedRng.randrange: bound n={n!r} must be int, not bool")
+        # v47: validate bound before consuming a scripted value.
+        if not isinstance(n, int):
+            raise TypeError(f"ScriptedRng.randrange: bound n={n!r} must be int")
+        if n <= 0:
+            raise ValueError(f"ScriptedRng.randrange: n={n} must be positive (empty range)")
+        return self._next("randrange", lambda v: isinstance(v, int) and not isinstance(v, bool) and 0 <= v < n)
+
+    # API completeness (not used by constrained paths); fail-loud if a constrained path reaches it.
+    def shuffle(self, x):
+        # v39: raise ScriptedRngUnsupportedMethodError (not ScriptedRngExhaustedError).
+        # shuffle() is a valid random.Random method; it is not "exhausted" — it is unsupported.
+        raise ScriptedRngUnsupportedMethodError(
+            "shuffle", "constrained paths must not call rng.shuffle()")
+
+    def seed(self, value=None):
+        pass  # no-op: determinism comes from the scripted queues, not a seed
+
+
+# ============================================================================
+# v59 §10.2 chunk 1 — rows 1-8 (8 functions / 9 cases)
+# ============================================================================
+VCE = "V - Corporate Exile"
+HANAKO = "Hanako Arasaka - Daughter of the Emperor"
+GORO = "Goro Takemura - Hands Unclean"
+ALT = "Alt Cunningham - Soulkiller Architect"
+EVELYN = "Evelyn Parker - Beautiful Enigma"
+
+
+# -- row 1 ------------------------------------------------------------------
+def test_random_free_legends_deduplicates_by_name(tmp_path):
+    db = get_db()
+    # Guard against a vacuous test: the pool genuinely contains a collision group.
+    assert len([lg for lg in db.legends if lg.name == "V"]) >= 2
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=[HANAKO]))
+    assert len(opt.mandatory) == 1
+    for seed in range(25):
+        opt.rng = random.Random(seed)
+        res = opt._random_free_legends()
+        assert res is not None and len(res) == 3
+        names = {db.get(n).name for n in res}
+        assert len(names) == 3                    # 3 distinct Card.name despite collision groups
+        assert "Hanako Arasaka" in names          # the mandatory Legend is always present
+
+
+# -- row 2 ------------------------------------------------------------------
+def test_mandatory_identity_rejects_same_name_different_row(tmp_path):
+    db = get_db()
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=[VCE]))
+    streetkid = random_deck(db, random.Random(1), 40, 7, legends=["V - Streetkid", HANAKO, GORO])
+    assert validate_deck(streetkid, db) == []
+    assert opt._deck_mandatory_ok(streetkid) is False   # same Card.name "V", different row: reject
+    corporate = random_deck(db, random.Random(2), 40, 7, legends=[VCE, HANAKO, GORO])
+    assert validate_deck(corporate, db) == []
+    assert opt._deck_mandatory_ok(corporate) is True    # exact full_name identity: accept
+
+
+# -- row 3 ------------------------------------------------------------------
+def test_mutation_constrained_uses_randint_1_2():
+    db = get_db()
+    d = random_deck(db, random.Random(2), 40, 7, legends=[VCE, HANAKO, GORO])
+    assert d.main.get("Corporate Surveillance") == 1          # fixture precondition (single-op budget)
+    new_name = "Corpo Security"
+    assert d.main.get(new_name, 0) + d.sideboard.get(new_name, 0) < 3    # _random_card pick gate
+    new_card = db.get(new_name)
+    assert new_card is not None
+    # The ScriptedRng queue is sized for EXACTLY ONE operation: a second op would exhaust it.
+    rng = ScriptedRng(randint=[1], choice=["body", "swap_main", "Corporate Surveillance", new_card])
+    child = mutate_constrained(d, db, rng, [VCE])
+    assert rng._consumed["randint"] == 1                     # randint(1, 2) called once -> op count 1, not 3
+    assert child.legends == d.legends                        # mandatory Legends never touched
+    assert sum(child.main.values()) == 40 and sum(child.sideboard.values()) == 7
+    assert child.main.get("Corporate Surveillance", 0) == 0
+    assert child.main.get(new_name, 0) == 1                  # exactly one op applied: the scripted swap
+    assert validate_deck(child, db) == []
+    assert key(child) != key(d)
+
+
+# -- row 4 ------------------------------------------------------------------
+def test_mutation_constrained_legend_rotation_in_budget():
+    db = get_db()
+    d = random_deck(db, random.Random(1), 40, 7, legends=[VCE, ALT, EVELYN])
+    # Rotation queue sized for EXACTLY ONE op (rotation is one of the <= 2 ops, not a 3rd):
+    # op="free_legend", free slot index 1 (replaces ALT), replacement = HANAKO.
+    rng = ScriptedRng(randint=[1], choice=["free_legend", 1, HANAKO])
+    child = mutate_constrained(d, db, rng, [VCE])
+    assert rng._consumed["randint"] == 1
+    assert child.legends == [VCE, HANAKO, EVELYN]
+    assert sum(child.main.values()) == 40 and sum(child.sideboard.values()) == 7
+    assert validate_deck(child, db) == []                    # zero-removal rotation: body stays legal
+
+
+# -- rows 5-6 (shared helper) -----------------------------------------------
+def _two_subprocess_outputs(script: str, root: pathlib.Path) -> list[bytes]:
+    env = os.environ.copy()
+    env["PYTHONHASHSEED"] = "0"
+    env["PYTHONPATH"] = str(root / "src") + os.pathsep + env.get("PYTHONPATH", "")
+    outs = []
+    for _ in range(2):
+        r = subprocess.run([sys.executable, "-c", script], capture_output=True, env=env, cwd=str(root))
+        assert r.returncode == 0, r.stderr.decode(errors="replace")
+        outs.append(r.stdout)
+    return outs
+
+
+def test_mutate_constrained_deterministic_across_processes():
+    root = pathlib.Path(__file__).resolve().parents[1]
+    script = "\n".join([
+        "import random, sys",
+        "from ctcg.cards import load_cards",
+        "from ctcg.cards.deckgen import random_deck",
+        "from ctcg.optim.genome import key",
+        "from ctcg.optim.optimiser import mutate_constrained",
+        f"db = load_cards({str(root / 'data')!r})",
+        f'legends = ["{VCE}", "{HANAKO}", "{GORO}"]',
+        "d = random_deck(db, random.Random(2), 40, 7, legends=legends)",
+        f'child = mutate_constrained(d, db, random.Random(123), ["{VCE}"])',
+        "sys.stdout.write(repr(key(child)))",
+    ])
+    a, b = _two_subprocess_outputs(script, root)
+    assert a and a == b                                      # non-empty; byte-for-byte identical key()
+
+
+def test_crossover_constrained_deterministic_across_processes():
+    root = pathlib.Path(__file__).resolve().parents[1]
+    script = "\n".join([
+        "import random, sys",
+        "from ctcg.cards import load_cards",
+        "from ctcg.cards.deckgen import random_deck",
+        "from ctcg.optim.genome import key",
+        "from ctcg.optim.optimiser import crossover_constrained",
+        f"db = load_cards({str(root / 'data')!r})",
+        f'legA = ["{VCE}", "{HANAKO}", "{GORO}"]',
+        f'legB = ["{VCE}", "{ALT}", "{EVELYN}"]',
+        "a = random_deck(db, random.Random(2), 40, 7, legends=legA)",
+        "b = random_deck(db, random.Random(3), 40, 7, legends=legB)",
+        f'child = crossover_constrained(a, b, db, random.Random(42), ["{VCE}"])',
+        "sys.stdout.write(repr(key(child)))",
+    ])
+    a, b = _two_subprocess_outputs(script, root)
+    assert a and a == b
+
+
+# -- row 7 ------------------------------------------------------------------
+def test_seed_dedup_and_capping(tmp_path):
+    db = get_db()
+    triples = [[VCE, HANAKO, GORO], [VCE, HANAKO, ALT], [VCE, EVELYN, GORO], [VCE, EVELYN, ALT]]
+    d1, d2, d3, d4 = (random_deck(db, random.Random(1), 40, 7, legends=t) for t in triples)
+    assert len({key(d1), key(d2), key(d3), key(d4)}) == 4   # fixture: 4 distinct decks
+    # 5 seeds (d1 duplicated) against a population cap of 3: accept d1, d2, d3;
+    # reject the d1 duplicate; the cap is reached before d4 is even considered.
+    opt = Optimiser(small_config(tmp_path, population=3, mandatory_legends=[VCE],
+                                 seed_decks=[d1, d1, d2, d3, d4]))
+    opt._init_population_constrained()
+    pop = opt.population
+    assert len(pop) == 3                                     # capped at cfg.population
+    ks = [key(d) for d in pop]
+    assert len(set(ks)) == 3                                 # deduplicated by key()
+    assert ks.count(key(d1)) == 1                            # duplicate seed rejected exactly once
+    assert key(d4) not in set(ks)                            # cap reached before d4
+    assert all(validate_deck(d, db) == [] for d in pop)
+
+
+# -- row 8 ------------------------------------------------------------------
+def _synth_card(name, ctype, ram_value=None, ram_colour=None):
+    return Card(card_id=name.lower().replace(" ", "_"), full_name=name,
+                name=name.split(" - ")[0] if " - " in name else name,
+                subtitle="x" if " - " in name else "", card_type=ctype, image_id="", image_file="",
+                cost=1, ram_value=ram_value, ram_colour=ram_colour, power=1, traits=(), keywords=(),
+                rules_text="", sell_tag=False)
+
+
+def _synth_db(cards):
+    return CardDB(cards={c.card_id: c for c in cards},
+                  by_full_name={c.full_name.lower(): c for c in cards})
+
+
+def _r27_legends(red_limit):
+    """Three distinct-name synthetic Legends; only the first carries RAM (RED limit)."""
+    return [_synth_card("Lego One - Prime", CardType.LEGEND, red_limit, Colour.RED),
+            _synth_card("Lego Two - Prime", CardType.LEGEND, None, None),
+            _synth_card("Lego Three - Prime", CardType.LEGEND, None, None)]
+
+
+def _r27_body(name, ram):
+    return _synth_card(name, CardType.UNIT, ram, Colour.RED)
+
+
+@pytest.mark.parametrize("case", ["infeasible", "budget_exhausted"])
+def test_init_infeasible_vs_budget_exhausted(tmp_path, case):
+    db = get_db()
+    opt = Optimiser(small_config(tmp_path, population=4, mandatory_legends=[VCE],
+                                 max_init_attempts=5))
+    if case == "infeasible":
+        # All three Legends carry no RAM limits -> zero RAM limits -> empty legal pool ->
+        # every mandatory-Legend combination is structurally infeasible.
+        v = _synth_card("V - Corporate Exile", CardType.LEGEND, None, None)
+        g = _synth_card("Goro Takemura - X", CardType.LEGEND, None, None)
+        h = _synth_card("Hanako Arasaka - X", CardType.LEGEND, None, None)
+        opt.db = _synth_db([v, g, h])
+        opt.rng = ScriptedRng(sample=[[g, h]] * 5)
+        with pytest.raises(InfeasibleDeckError) as exc:
+            opt._init_population_constrained()
+        assert exc.value.reason == "infeasible"
+        assert exc.value.details == {"requested": 4, "accepted": 0, "generated": 0,
+                                     "duplicate_rejections": 0, "infeasible_combinations": 5,
+                                     "attempts": 5, "free_slot_count": 2}
+        assert opt.population == []
+    else:
+        # One mandatory Legend + 47 distinct body cards; the 47-card choice cycle makes
+        # EVERY attempt generate the SAME deck -> 1 accepted, 4 duplicate rejections,
+        # budget exhausted with at least one legal deck generated.
+        mand = _synth_card("V - Corporate Exile", CardType.LEGEND, 20, Colour.RED)
+        g2 = _synth_card("Goro Takemura - X", CardType.LEGEND, 1, Colour.RED)
+        h2 = _synth_card("Hanako Arasaka - X", CardType.LEGEND, 1, Colour.RED)
+        body = [_synth_card(f"C{i:02d}", CardType.UNIT, 1, Colour.RED) for i in range(47)]
+        opt.db = _synth_db([mand, g2, h2] + body)
+        opt.rng = ScriptedRng(sample=[[g2, h2]] * 5, choice=[body[i % 47] for i in range(5 * 47)])
+        with pytest.raises(InfeasibleDeckError) as exc:
+            opt._init_population_constrained()
+        assert exc.value.reason == "budget_exhausted"
+        assert exc.value.details == {"requested": 4, "accepted": 1, "generated": 5,
+                                     "duplicate_rejections": 4, "infeasible_combinations": 0,
+                                     "attempts": 5, "free_slot_count": 2}
+        assert len(opt.population) == 1
+        assert validate_deck(opt.population[0], opt.db) == []    # the accepted deck is legal
+
+
+# ============================================================================
+# v59 §10.2 chunk 2 — rows 9-23 (15 functions / 17 collected cases:
+# 6 harness-verify functions + 9 checkpoint functions of which one ×3)
+# ============================================================================
+import hashlib
+
+import baseline_harness
+from ctcg.cards.deckio import deck_to_dict
+from ctcg.optim import CheckpointIdentityError
+
+MAND = [VCE]                                  # the mandatory full_name set for this chunk's fixtures
+VALID_TRIPLE = [VCE, HANAKO, GORO]
+
+
+def _mand_db_deck(seed=7):
+    """A legal deck carrying the mandatory set (deterministic)."""
+    d = random_deck(get_db(), random.Random(seed), 40, 7, legends=VALID_TRIPLE)
+    assert validate_deck(d, get_db()) == []
+    return d
+
+
+def _write_ck(out_dir, ck):
+    """Write a hand-built checkpoint JSON (creating the out dir; _load only reads it)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "checkpoint.json").write_text(json.dumps(ck), encoding="utf-8")
+
+
+def _gen_row():
+    return {"generation": 1, "best": 0.5, "mean": 0.5, "holdout": None, "children": 0,
+            "children_beating_parent": 0, "gauntlet": 0, "matchup_games": 0, "seconds": 0.0}
+
+
+def _checkpoint(pop, hof=None, initial=None):
+    """A well-formed 7-key checkpoint dict (the pre-constraint shape, optimiser.py:782-788)."""
+    return {"generation": 1,
+            "population": [deck_to_dict(d) for d in pop],
+            "fitness": [0.5] * len(pop),
+            "hof": [deck_to_dict(d) for d in (hof or [])],
+            "table": MatchupTable().to_dict(),
+            "history": [],
+            "initial": [deck_to_dict(d) for d in (initial or [])]}
+
+
+# -- row 9 ------------------------------------------------------------------
+def test_harness_stage3_full_collection_verify(tmp_path):
+    db = get_db()
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    pop = [random_deck(db, random.Random(10 + i), 40, 7, legends=VALID_TRIPLE) for i in range(3)]
+    hof = [random_deck(db, random.Random(20), 40, 7, legends=VALID_TRIPLE)]
+    initial = [random_deck(db, random.Random(30), 40, 7, legends=VALID_TRIPLE)]
+    best = pop[1]
+    opt.population, opt.hof, opt.initial = pop, hof, initial
+    # Stage 3 verifies the ENTIRE collection (population + HOF + best + initial), not just best:
+    decks = [deck_to_dict(d) for d in list(opt.population) + list(opt.hof) + [best] + list(opt.initial)]
+    assert len(decks) == len(pop) + len(hof) + 1 + len(initial)
+    failures = baseline_harness._verify_constrained_collection(decks, opt.mandatory, db)
+    assert failures == []                             # every deck in all four collections verified
+    assert sorted(opt.mandatory) == MAND
+
+
+# -- row 10 -----------------------------------------------------------------
+def test_verify_rejects_invalid_deck_in_population():
+    deck = deck_to_dict(_mand_db_deck())
+    deck["main"]["Not A Real Card (unknown to the DB)"] = 1     # unknown card in main
+    failures = baseline_harness._verify_constrained_collection([deck], MAND, get_db())
+    assert failures
+    assert any("deck[0]" in f for f in failures)               # names the deck index
+    assert any("validate_deck" in f for f in failures)         # surfaced as a structural failure
+
+
+# -- row 11 -----------------------------------------------------------------
+def test_verify_rejects_invalid_deck_in_hof():
+    deck = deck_to_dict(_mand_db_deck())
+    deck["legends"] = [VCE, HANAKO]                            # an HOF deck with only 2 Legends
+    failures = baseline_harness._verify_constrained_collection([deck], MAND, get_db())
+    assert failures
+    assert any("deck[0]" in f and "expected 3 distinct Card.name" in f for f in failures)
+
+
+# -- row 12 -----------------------------------------------------------------
+def test_verify_rejects_invalid_deck_in_initial():
+    deck = deck_to_dict(_mand_db_deck())
+    deck["main"][VCE] = deck["main"].get(VCE, 0) + 1           # a Legend inside main (illegal)
+    failures = baseline_harness._verify_constrained_collection([deck], MAND, get_db())
+    assert failures
+    assert any("deck[0]" in f and "validate_deck" in f for f in failures)
+
+
+# -- row 13 -----------------------------------------------------------------
+def test_verify_rejects_structurally_legal_deck_missing_mandatory_legend():
+    db = get_db()
+    d = random_deck(db, random.Random(1), 40, 7, legends=[ALT, EVELYN, GORO])
+    assert validate_deck(d, db) == []                          # fixture: structurally legal
+    failures = baseline_harness._verify_constrained_collection([deck_to_dict(d)], MAND, db)
+    assert failures
+    assert any("deck[0]" in f and "missing mandatory Legends" in f for f in failures)
+
+
+# -- row 14 -----------------------------------------------------------------
+def test_verify_catches_unexpected_error_propagation():
+    # main is the scalar 42: deckio.py's dict(d["main"]) raises TypeError ('int' object is not
+    # iterable). The helper catches ONLY (ValueError, KeyError) — the TypeError propagates.
+    with pytest.raises(TypeError):
+        baseline_harness._verify_constrained_collection(
+            [{"legends": VALID_TRIPLE, "main": 42, "sideboard": {}}], MAND, get_db())
+
+
+# -- rows 15-23: §8.7 checkpoint suite (9 functions / 11 cases) --------------
+def test_checkpoint_constrained_accept_when_legends_match(tmp_path):
+    d1, d2 = _mand_db_deck(7), _mand_db_deck(8)
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    opt.population, opt.fitness, opt.hof, opt.initial = [d1, d2], [0.5, 0.4], [d1], [d2]
+    opt._save_generation(1, _gen_row(), d1, None)
+    ck = json.loads((tmp_path / "o" / "checkpoint.json").read_text(encoding="utf-8"))
+    assert ck["legends"] == sorted(MAND)
+    opt2 = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    opt2._load()                                    # must be ACCEPTED (no CheckpointIdentityError)
+    assert opt2.generation == 1
+    assert [key(d) for d in opt2.population] == [key(d1), key(d2)]
+    assert [key(d) for d in opt2.hof] == [key(d1)]
+    assert [key(d) for d in opt2.initial] == [key(d2)]
+    db = get_db()
+    for coll in (opt2.population, opt2.hof, opt2.initial):    # population+HOF+initial verified
+        for d in coll:
+            assert validate_deck(d, db) == []
+            assert set(MAND) <= {db.get(l).full_name for l in d.legends}
+
+
+def test_checkpoint_constrained_reject_missing_legends_key(tmp_path):
+    ck = _checkpoint([_mand_db_deck()], initial=[_mand_db_deck()])
+    assert "legends" not in ck                            # foreign/hand-built checkpoint
+    _write_ck(tmp_path / "o", ck)
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    with pytest.raises(CheckpointIdentityError) as exc:
+        opt._load()
+    assert exc.value.reason == "missing_legends_key"
+    assert exc.value.details == {"requested": sorted(MAND)}
+
+
+def test_checkpoint_constrained_reject_wrong_legends(tmp_path):
+    ck = _checkpoint([_mand_db_deck()], initial=[_mand_db_deck()])
+    ck["legends"] = [HANAKO, GORO, ALT]                   # present, but != the mandatory set
+    _write_ck(tmp_path / "o", ck)
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    with pytest.raises(CheckpointIdentityError) as exc:
+        opt._load()
+    assert exc.value.reason == "legends_mismatch"
+    assert exc.value.details == {"requested": sorted(MAND), "saved": sorted([HANAKO, GORO, ALT])}
+
+
+def test_checkpoint_unconstrained_reject_stray_legends_key(tmp_path):
+    ck = _checkpoint([_mand_db_deck()], initial=[_mand_db_deck()])
+    ck["legends"] = sorted(MAND)                          # stray key on an unconstrained checkpoint
+    _write_ck(tmp_path / "o", ck)
+    opt = Optimiser(small_config(tmp_path))               # mandatory_legends=None
+    assert opt.mandatory is None
+    with pytest.raises(CheckpointIdentityError) as exc:
+        opt._load()
+    assert exc.value.reason == "stray_legends_key"
+    assert exc.value.details == {"saved": sorted(MAND)}
+
+
+def test_checkpoint_unconstrained_accept_7_key_format(tmp_path):
+    ck = _checkpoint([_mand_db_deck()], initial=[_mand_db_deck()])
+    assert set(ck) == {"generation", "population", "fitness", "hof", "table", "history", "initial"}
+    _write_ck(tmp_path / "o", ck)
+    opt = Optimiser(small_config(tmp_path))               # unconstrained: the 7-key form is valid
+    opt._load()
+    assert len(opt.population) == 1 and key(opt.population[0]) == key(_mand_db_deck())
+    assert len(opt.initial) == 1 and key(opt.initial[0]) == key(_mand_db_deck())
+
+
+def test_checkpoint_verify_all_collections(tmp_path):
+    d1, d2, d3 = _mand_db_deck(7), _mand_db_deck(8), _mand_db_deck(9)
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    opt.population, opt.fitness, opt.hof, opt.initial = [d1, d2], [0.5, 0.4], [d3], [d1]
+    opt._save_generation(1, _gen_row(), d1, None)
+    opt2 = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    calls = []
+    real_verify = opt2._verify_checkpoint_deck
+    def spy(deck, label, index):
+        calls.append((label, index))
+        return real_verify(deck, label, index)
+    opt2._verify_checkpoint_deck = spy
+    opt2._load()
+    # population, HOF and initial are EACH verified per-deck — not just one collection:
+    assert calls == [("population", 0), ("population", 1), ("hall-of-fame", 0), ("initial", 0)]
+    db = get_db()
+    for coll in (opt2.population, opt2.hof, opt2.initial):
+        for d in coll:
+            assert validate_deck(d, db) == []
+            assert len({db.get(l).name for l in d.legends}) == 3
+            assert set(MAND) <= {db.get(l).full_name for l in d.legends}
+
+
+def test_checkpoint_save_generation_adds_legends_key_constrained(tmp_path):
+    d = _mand_db_deck()
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    opt.population, opt.fitness, opt.hof, opt.initial = [d], [0.5], [], [d]
+    opt._save_generation(0, _gen_row(), d, None)
+    ck = json.loads((tmp_path / "o" / "checkpoint.json").read_text(encoding="utf-8"))
+    assert len(ck) == 8                                    # the 7 base keys + the 8th 'legends' key
+    assert sorted(ck) == ["fitness", "generation", "history", "hof", "initial",
+                          "legends", "population", "table"]
+    assert ck["legends"] == sorted(MAND)
+    # contrast: an unconstrained save keeps the 7-key shape (no 'legends' key)
+    opt_u = Optimiser(small_config(tmp_path, out=str(tmp_path / "u")))
+    opt_u.population, opt_u.fitness, opt_u.hof, opt_u.initial = [d], [0.5], [], [d]
+    opt_u._save_generation(0, _gen_row(), d, None)
+    ck_u = json.loads((tmp_path / "u" / "checkpoint.json").read_text(encoding="utf-8"))
+    assert "legends" not in ck_u and len(ck_u) == 7
+
+
+@pytest.mark.parametrize("direction", ["missing_legends_key", "legends_mismatch", "stray_legends_key"])
+def test_checkpoint_rejection_is_not_silent_canonicalisation(tmp_path, direction):
+    ck = _checkpoint([_mand_db_deck()], initial=[_mand_db_deck()])
+    if direction == "missing_legends_key":
+        ck.pop("legends", None)
+        expected = ("missing_legends_key", {"requested": sorted(MAND)})
+        constrained = True
+    elif direction == "legends_mismatch":
+        ck["legends"] = [HANAKO, GORO, ALT]
+        expected = ("legends_mismatch", {"requested": sorted(MAND), "saved": sorted([HANAKO, GORO, ALT])})
+        constrained = True
+    else:  # stray_legends_key
+        ck["legends"] = sorted(MAND)
+        expected = ("stray_legends_key", {"saved": sorted(MAND)})
+        constrained = False
+    _write_ck(tmp_path / "o", ck)
+    before = hashlib.sha256((tmp_path / "o" / "checkpoint.json").read_bytes()).hexdigest()
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND if constrained else None))
+    with pytest.raises(CheckpointIdentityError) as exc:
+        opt._load()
+    assert exc.value.reason == expected[0]
+    assert exc.value.details == expected[1]                # structured details per §8.8
+    assert str(exc.value)                                  # a real message is attached
+    # rejection, not canonicalisation: the on-disk checkpoint is byte-identical after the failed load
+    after = hashlib.sha256((tmp_path / "o" / "checkpoint.json").read_bytes()).hexdigest()
+    assert after == before
+
+
+def test_checkpoint_constrained_reject_missing_initial_key(tmp_path):
+    ck = _checkpoint([_mand_db_deck()], initial=[_mand_db_deck()])
+    del ck["initial"]                                      # _save_generation always writes it; missing = foreign
+    ck["legends"] = sorted(MAND)
+    _write_ck(tmp_path / "o", ck)
+    before = hashlib.sha256((tmp_path / "o" / "checkpoint.json").read_bytes()).hexdigest()
+    opt = Optimiser(small_config(tmp_path, mandatory_legends=MAND))
+    with pytest.raises(CheckpointIdentityError) as exc:
+        opt._load()
+    assert exc.value.reason == "missing_initial_key"
+    assert exc.value.details["requested"] == sorted(MAND)
+    assert str(exc.value)
+    after = hashlib.sha256((tmp_path / "o" / "checkpoint.json").read_bytes()).hexdigest()
+    assert after == before                                 # non-destructive: file untouched
+
+
+# ============================================================================
+# v59 §10.2 chunk 3 — rows 24-26 (3 functions / 3 cases)
+# ============================================================================
+
+# -- row 24 -----------------------------------------------------------------
+def test_scripted_rng_fail_loud_exhaustion():
+    # (a) queue exhaustion -> ScriptedRngExhaustedError (no silent default).
+    #     v40: the message reports the *attempted* call count = consumed + 1.
+    rng = ScriptedRng(randint=[1])
+    assert rng.randint(1, 2) == 1                    # consumes the single scripted value (consumed=1)
+    with pytest.raises(ScriptedRngExhaustedError) as exc:
+        rng.randint(1, 2)                            # queue empty now -> fail loud
+    # consumed=1, so the exhaustion message reports attempted = consumed + 1 = 2:
+    assert "ScriptedRng.randint exhausted after 2 scripted value(s)" in str(exc.value)
+    assert "add more scripted values" in str(exc.value)
+    assert isinstance(exc.value, RuntimeError)
+
+    # (b) a scripted value that fails validation -> ValueError (not exhaustion, not silent):
+    rng2 = ScriptedRng(randint=[9])                  # 9 is outside [1, 2]
+    with pytest.raises(ValueError) as exc2:
+        rng2.randint(1, 2)
+    assert "ScriptedRng.randint: scripted value 9 failed validation" in str(exc2.value)
+
+    # the two failure modes are distinct exception types:
+    assert not isinstance(exc.value, ValueError)
+    assert not isinstance(exc2.value, ScriptedRngExhaustedError)
+
+
+# -- row 25 -----------------------------------------------------------------
+def test_scripted_rng_shuffle_raises_unsupported():
+    rng = ScriptedRng()
+    with pytest.raises(ScriptedRngUnsupportedMethodError) as exc:
+        rng.shuffle([1, 2, 3])
+    # unsupported, NOT exhaustion:
+    assert not isinstance(exc.value, ScriptedRngExhaustedError)
+    assert "ScriptedRng.shuffle" in str(exc.value)
+    assert "not supported" in str(exc.value)
+
+
+# -- row 26 -----------------------------------------------------------------
+def test_scripted_rng_weighted_choices_raises_unsupported():
+    rng = ScriptedRng()                              # empty choices queue
+    with pytest.raises(ScriptedRngUnsupportedMethodError) as exc:
+        rng.choices([1, 2], weights=[1, 1], k=1)
+    # the weighted check runs before any queue access, so even an empty queue
+    # yields the unsupported error (proving it is distinct from exhaustion):
+    assert not isinstance(exc.value, ScriptedRngExhaustedError)
+    assert "ScriptedRng.choices" in str(exc.value)
+    assert "weighted choices are not supported" in str(exc.value)
+
+
+# -- row 27 ------------------------------------------------------------------
+# The pre-repair() capacity check must be computed on the POST-removal deck state
+# (what repair() sees after (a) out-of-pool deletion and (b) over-3 trims), and it
+# must credit the copies freed by the (c) MAIN_MAX/target trims (freed_by_trim).
+#
+# Parent-legality note: mutation ops are size-preserving and never touch the
+# Legends, so a post-mutation deck can only contain an out-of-pool card if the
+# parent already did. The reject cases (and mutate_accept, whose required=1 comes
+# from the (a) deletion) therefore start from a deliberately ILLEGAL parent whose
+# main holds P1 (RED 11 > the 10 limit): that is the only way repair step (a) —
+# the deletion the pre-check models — removes any copies. crossover_accept uses
+# two fully VALID parents. Row 27 pins the capacity arithmetic, not parent
+# legality; validate_deck is asserted on every accepted child.
+def _r27_reject_spy(calls):
+    def spy(*args, **kwargs):
+        calls.append((args, kwargs))
+        raise AssertionError("repair() must not be called when the pre-check rejects")
+    return spy
+
+
+@pytest.mark.parametrize("case", ["mutate_reject", "mutate_accept",
+                                  "crossover_reject", "crossover_accept"])
+def test_pre_repair_capacity_check_uses_post_removal_state(monkeypatch, case):
+    import ctcg.optim.optimiser as optmod
+
+    legends = _r27_legends(10)                       # L1 carries the only RAM limit: RED 10
+    ln = [lg.full_name for lg in legends]
+    mand = [ln[0], ln[1]]                            # L3 is the free Legend slot
+
+    if case == "mutate_reject":
+        # Parent main {P1:3 (OUT-OF-POOL), P2..P15:3} (45), side {S1:3}.
+        # Scripted body op "main_side" swaps P1 (main) with S1 (side): main 45, side 3.
+        # (a) deletes P1 (both zones) -> main 43, side 2; (b) no over-3 (S1 total 3).
+        # required = (45-43)+(3-2) = 3; freed_by_trim = 0; addable = 0 (all 15 in-pool
+        # cards sit at 3 copies) -> 0 + 0 < 3 -> reject, repair never called.
+        p1 = _r27_body("P1", 11)
+        bodies = [p1] + [_r27_body(f"P{i}", 5) for i in range(2, 16)] + [_r27_body("S1", 5)]
+        db = _synth_db(bodies + legends)
+        parent = Deck(legends=ln,
+                      main={p1.full_name: 3, **{f"P{i}": 3 for i in range(2, 16)}},
+                      sideboard={"S1": 3})
+        rng = ScriptedRng(randint=[1], choice=["body", "main_side", "P1", "S1"])
+        calls = []
+        monkeypatch.setattr(optmod, "repair", _r27_reject_spy(calls))
+        with pytest.raises(InfeasibleDeckError) as exc:
+            mutate_constrained(parent, db, rng, mand)
+        assert exc.value.reason == "pool_insufficient"
+        d = exc.value.details
+        assert d == {"required_copies": 3, "addable_copies": 0, "freed_by_trim": 0,
+                     "pool_size": 15, "main_after": 43, "side_after": 2,
+                     "main_target": 45, "side_target": 3}
+        assert all(type(v) is int for v in d.values())
+        assert calls == []
+        return
+
+    if case == "mutate_accept":
+        # Same parent + NEW (in-pool, absent). Scripted "swap_main" swaps P1 for NEW:
+        # main {P1:2, P2..P15 x3, NEW:1}. (a) deletes P1 -> main 43, side 3.
+        # required = 45-43 = 2; freed_by_trim = 0; addable = 2 (NEW has 1 of 3) ->
+        # 2 >= 2 -> accept. The REAL repair() refills main to 45 with two NEW copies.
+        p1 = _r27_body("P1", 11)
+        new = _r27_body("NEW", 5)
+        bodies = [p1, new] + [_r27_body(f"P{i}", 5) for i in range(2, 16)] + [_r27_body("S1", 5)]
+        db = _synth_db(bodies + legends)
+        parent = Deck(legends=ln,
+                      main={p1.full_name: 3, **{f"P{i}": 3 for i in range(2, 16)}},
+                      sideboard={"S1": 3})
+        # choices: "body", "swap_main", "P1", NEW (mutation's _random_card),
+        # NEW + NEW (the two refill draws the real repair() needs)
+        rng = ScriptedRng(randint=[1], choice=["body", "swap_main", "P1", new, new, new])
+        calls = []
+        real = optmod.repair
+
+        def spy(*args, **kwargs):
+            calls.append((args, kwargs))
+            return real(*args, **kwargs)
+        monkeypatch.setattr(optmod, "repair", spy)
+        child = mutate_constrained(parent, db, rng, mand)
+        assert len(calls) == 1
+        assert calls[0][1] == {"main_target": 45, "side_target": 3}
+        assert validate_deck(child, db) == []
+        assert sum(child.main.values()) == 45 and sum(child.sideboard.values()) == 3
+        assert child.main[new.full_name] == 3          # 1 from the swap + 2 refill draws
+        return
+
+    if case == "crossover_reject":
+        # Parents A=B: main {X:3 (OUT-OF-POOL), B01..B13:3} (42), side {B14:3}.
+        # Legends are fixed to [L1, L2, L3] (k=1 free slot == 1 distinct free Legend,
+        # so no rng.sample), hence only a parent-borne out-of-pool card can make step
+        # (a) non-empty. All 15 rng.random() draws < 0.5 -> child inherits A exactly.
+        # (a) deletes X -> main 39, side 3. required = 3; freed_by_trim = 0; addable = 0
+        # (all 14 in-pool cards at 3 copies) -> 0 + 0 < 3 -> reject, repair never called.
+        x = _r27_body("X", 11)
+        bodies = [x] + [_r27_body(f"B{i:02d}", 5) for i in range(1, 15)]
+        db = _synth_db(bodies + legends)
+        a = Deck(legends=ln, main={x.full_name: 3, **{f"B{i:02d}": 3 for i in range(1, 14)}},
+                 sideboard={"B14": 3})
+        b = copy_deck(a)
+        rng = ScriptedRng(random=[0.3] * 15)          # 14 main names + 1 side name
+        calls = []
+        monkeypatch.setattr(optmod, "repair", _r27_reject_spy(calls))
+        with pytest.raises(InfeasibleDeckError) as exc:
+            crossover_constrained(a, b, db, rng, mand)
+        assert exc.value.reason == "pool_insufficient"
+        d = exc.value.details
+        assert d == {"required_copies": 3, "addable_copies": 0, "freed_by_trim": 0,
+                     "pool_size": 14, "main_after": 39, "side_after": 3,
+                     "main_target": 42, "side_target": 3}
+        assert all(type(v) is int for v in d.values())
+        assert calls == []
+        return
+
+    # case == "crossover_accept" — the §4.2 worked example (plan row 27, authoritative).
+    # VALID parents. A: main B01..B14 x3 (42), side {B15:3, B16:3} (6).
+    # B: main B01..B15 x3 (45), side {B16:3} (3). Targets from A: 42/6.
+    # Child: main B01..B15 x3 (45), side {B16:3} (3) -> s0 45/3 -> finals 42/3.
+    #   required_copies = 0 + 3 = 3
+    #   freed_by_trim   = (45-42) + (3-3) = 3      <- the copies (c) removes from main
+    #   addable_copies  = 0 (all 16 in-pool cards are already at 3 copies)
+    # 0 + 3 >= 3 -> accept. A v47-style check that ignored freed_by_trim would compute
+    # 0 < 3 and REJECT this child although the real repair() can fix it: trim 3 copies
+    # from main (freeing headroom) and refill the sideboard with exactly those cards.
+    bodies = [_r27_body(f"B{i:02d}", 5) for i in range(1, 17)]
+    by = {c.full_name: c for c in bodies}
+    db = _synth_db(bodies + legends)
+    a = Deck(legends=ln, main={f"B{i:02d}": 3 for i in range(1, 15)},
+             sideboard={"B15": 3, "B16": 3})
+    b = Deck(legends=ln, main={f"B{i:02d}": 3 for i in range(1, 16)},
+             sideboard={"B16": 3})
+    # 17 draws: B01..B14 -> A (0.3); B15 main -> B (0.7, =3); B15 side -> B (0.7, =0,
+    # dropped); B16 side -> A (0.3, =3). Then repair trims main B15/B14/B13 (one copy
+    # each) and refills the sideboard with B15/B14/B13 from the pool.
+    rng = ScriptedRng(random=[0.3] * 14 + [0.7, 0.7, 0.3],
+                      choice=["B15", "B14", "B13", by["B15"], by["B14"], by["B13"]])
+    calls = []
+    real = optmod.repair
+
+    def spy(*args, **kwargs):
+        calls.append((args, kwargs))
+        return real(*args, **kwargs)
+    monkeypatch.setattr(optmod, "repair", spy)
+    child = crossover_constrained(a, b, db, rng, mand)
+    assert len(calls) == 1
+    assert calls[0][1] == {"main_target": 42, "side_target": 6}
+    assert validate_deck(child, db) == []
+    assert sum(child.main.values()) == 42 and sum(child.sideboard.values()) == 6
+    # the real repair() trimmed three DISTINCT main cards and reused them on the sideboard:
+    for n in ("B13", "B14", "B15"):
+        assert child.main[n] == 2 and child.sideboard[n] == 1
+
+
+# -- row 28 ------------------------------------------------------------------
+# _validate_out_dir_location (baseline_harness.py): out_dir is validated against a
+# project root established INDEPENDENTLY of Git, and the snapshot-directory exclusion
+# runs FIRST, unconditionally, before any Git probe. In-root locations are accepted
+# ONLY when git check-ignore proves them ignored (fail-closed otherwise); the three
+# Git situations (repo detected / positively no-repo / ambiguous failure) are
+# DISTINCT states with DISTINCT messages.
+def _r28_make_run(calls, responses):
+    """subprocess.run stand-in: records every call, returns/raises scripted responses in order."""
+    def fake_run(args, **kwargs):
+        calls.append((list(args), kwargs))
+        r = responses.pop(0)
+        if isinstance(r, BaseException):
+            raise r
+        return r
+    return fake_run
+
+
+def _r28_proc(rc, stdout="", stderr=""):
+    import subprocess
+    return subprocess.CompletedProcess(args=[], returncode=rc, stdout=stdout, stderr=stderr)
+
+
+@pytest.mark.parametrize("case", [
+    "outside_root_accepted", "snapshot_exclusion_unconditional",
+    "repo_ignored_accepted", "repo_not_ignored_rejected",
+    "checkignore_unavailable_rejected", "not_a_repo_rejected", "ambiguous_git_rejected"])
+def test_validate_out_dir_location_situations(monkeypatch, tmp_path, case):
+    import baseline_harness as bh
+    monkeypatch.delenv("PROVENANCE_SNAPSHOT", raising=False)
+    calls = []
+
+    def no_git(*a, **kw):
+        calls.append((a, kw))
+        raise AssertionError("subprocess.run must not be called in this case")
+
+    if case == "outside_root_accepted":
+        # tmp_path is outside the project root: accepted with NO Git probe at all,
+        # independent of any repository state.
+        monkeypatch.setattr("subprocess.run", no_git)
+        assert bh._validate_out_dir_location(tmp_path / "out") is None
+        assert calls == []
+        return
+
+    if case == "snapshot_exclusion_unconditional":
+        # The snapshot exclusion runs FIRST, before any Git probe: a location inside
+        # the preserved snapshot directory is rejected even though no Git subprocess
+        # ever gets the chance to run (proving the check is unconditional).
+        snap = tmp_path / "snap"
+        snap.mkdir()
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", str(snap))
+        monkeypatch.setattr("subprocess.run", no_git)
+        with pytest.raises(FileExistsError, match="inside the provenance snapshot"):
+            bh._validate_out_dir_location(snap / "out")
+        assert calls == []
+        return
+
+    if case == "repo_ignored_accepted":
+        # SITUATION 1 positive: rev-parse rc 0 (repo detected) and check-ignore rc 0
+        # (ignore PROVEN) -> accepted, exactly two git calls, both at the project root.
+        probe = _r28_proc(0, stdout="C:/repo\n")
+        ci = _r28_proc(0)
+        monkeypatch.setattr("subprocess.run", _r28_make_run(calls, [probe, ci]))
+        out = bh._PROJECT_ROOT / "out28"
+        assert bh._validate_out_dir_location(out) is None
+        assert [c[0] for c in calls] == [
+            ["git", "rev-parse", "--show-toplevel"],
+            ["git", "check-ignore", "-q", str(out.resolve())]]
+        assert all(c[1].get("cwd") == bh._PROJECT_ROOT for c in calls)
+        return
+
+    if case == "repo_not_ignored_rejected":
+        # SITUATION 1 negative: repo detected but check-ignore rc != 0 — a failed
+        # check-ignore is NOT proof of ignore: REJECTED (fail-closed).
+        monkeypatch.setattr("subprocess.run",
+                            _r28_make_run(calls, [_r28_proc(0), _r28_proc(1)]))
+        with pytest.raises(FileExistsError, match="not proven git-ignored"):
+            bh._validate_out_dir_location(bh._PROJECT_ROOT / "out28")
+        return
+
+    if case == "checkignore_unavailable_rejected":
+        # SITUATION 1 negative: repo detected but check-ignore EXECUTION failed
+        # (OSError) — ANY failed check-ignore REJECTS (fail-closed), distinct path
+        # from a non-zero rc.
+        monkeypatch.setattr("subprocess.run",
+                            _r28_make_run(calls, [_r28_proc(0), OSError("git vanished")]))
+        with pytest.raises(FileExistsError, match="check-ignore could not be executed"):
+            bh._validate_out_dir_location(bh._PROJECT_ROOT / "out28")
+        return
+
+    if case == "not_a_repo_rejected":
+        # SITUATION 2: the probe is non-zero AND stderr carries Git's own
+        # 'not a git repository' diagnostic (case-insensitive match): a POSITIVE
+        # no-repo determination — in-root REJECTS with the Situation 2 message.
+        probe = _r28_proc(128, stderr="fatal: NOT A GIT REPOSITORY: c:\\x\\.git\n")
+        monkeypatch.setattr("subprocess.run", _r28_make_run(calls, [probe]))
+        with pytest.raises(FileExistsError) as exc:
+            bh._validate_out_dir_location(bh._PROJECT_ROOT / "out28")
+        assert "there is no Git repository here" in str(exc.value)
+        assert "ambiguous" not in str(exc.value)
+        return
+
+    # case == "ambiguous_git_rejected"
+    # SITUATION 3: non-zero WITHOUT the no-repo diagnostic — an AMBIGUOUS failure,
+    # NOT proof of no-repo and NEVER classified as Situation 2: in-root REJECTS
+    # with the Situation 3 (ambiguous) message.
+    probe = _r28_proc(128, stderr="fatal: unexpected plumbing failure\n")
+    monkeypatch.setattr("subprocess.run", _r28_make_run(calls, [probe]))
+    with pytest.raises(FileExistsError) as exc:
+        bh._validate_out_dir_location(bh._PROJECT_ROOT / "out28")
+    assert "ambiguous" in str(exc.value)
+    assert "there is no Git repository here" not in str(exc.value)
+    assert calls and calls[0][0] == ["git", "rev-parse", "--show-toplevel"]
+
+
+# -- row 29 ------------------------------------------------------------------
+# _snapshot_root (baseline_harness.py): PROVENANCE_SNAPSHOT names the independently
+# preserved snapshot root. Unset or EXACTLY empty -> None. A relative value (including
+# '.'/'./') raises ValueError (fail-loud, never CWD-dependent). An absolute value is
+# resolved (symlinks -> target) and must be an EXISTING directory OUTSIDE the project
+# root; in-root (including the root itself) and missing directories -> None.
+@pytest.mark.parametrize("case", [
+    "unset", "empty", "external_abs_existing", "external_abs_missing",
+    "external_symlink_resolved", "inside_root_none", "root_itself_none",
+    "relative_value_error", "dot_value_error", "dot_slash_value_error"])
+def test_snapshot_root_resolution(monkeypatch, tmp_path, case):
+    import baseline_harness as bh
+    monkeypatch.delenv("PROVENANCE_SNAPSHOT", raising=False)
+
+    if case == "unset":
+        assert bh._snapshot_root() is None
+        return
+    if case == "empty":
+        # EXACTLY empty (not Path.name-based emptiness): treated as absent.
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", "")
+        assert bh._snapshot_root() is None
+        return
+    if case == "external_abs_existing":
+        snap = tmp_path / "snap"
+        snap.mkdir()
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", str(snap))
+        assert bh._snapshot_root() == snap.resolve()
+        return
+    if case == "external_abs_missing":
+        # absolute + outside the root but NOT an existing directory -> None.
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", str(tmp_path / "missing"))
+        assert bh._snapshot_root() is None
+        return
+    if case == "external_symlink_resolved":
+        # a symlink is judged by its RESOLVED target (outside the root).
+        real = tmp_path / "real_snap"
+        real.mkdir()
+        link = tmp_path / "snap_link"
+        try:
+            link.symlink_to(real)
+        except OSError as e:
+            pytest.skip(f"cannot create symlink in this environment: {e}")
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", str(link))
+        assert bh._snapshot_root() == real.resolve()
+        return
+    if case == "inside_root_none":
+        # an existing directory INSIDE the project root is never an independent
+        # snapshot location (anchored to _PROJECT_ROOT, CWD-independent) -> None.
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", str(bh._PROJECT_ROOT / "tests"))
+        assert bh._snapshot_root() is None
+        return
+    if case == "root_itself_none":
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", str(bh._PROJECT_ROOT))
+        assert bh._snapshot_root() is None
+        return
+    if case == "relative_value_error":
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", "snap")
+        with pytest.raises(ValueError, match="ABSOLUTE path"):
+            bh._snapshot_root()
+        return
+    if case == "dot_value_error":
+        # Path('.') has an EMPTY name: the check must be is_absolute(), not name-based.
+        monkeypatch.setenv("PROVENANCE_SNAPSHOT", ".")
+        with pytest.raises(ValueError, match="ABSOLUTE path"):
+            bh._snapshot_root()
+        return
+    # case == "dot_slash_value_error"
+    monkeypatch.setenv("PROVENANCE_SNAPSHOT", "./")
+    with pytest.raises(ValueError, match="ABSOLUTE path"):
+        bh._snapshot_root()
+
+
+# -- row 30 ------------------------------------------------------------------
+# Git provenance helpers (baseline_harness.py): _git_commit (rev-parse HEAD),
+# _git_clean (status --porcelain), _reverify_git_commit (cat-file -e + 3x git show in
+# SNAPSHOT_FILES order), and _establish_provenance (returns ONE complete 5-field
+# ProvenanceResult). Every Git call is pinned to cwd=_PROJECT_ROOT. Only subprocess.run
+# is mocked — the real _sha256_of reads the real in-tree files, so the 'committed
+# blobs' in these tests ARE the current in-tree contents.
+def _r30_digests():
+    import hashlib
+    import baseline_harness as bh
+    return {rel: hashlib.sha256((bh._PROJECT_ROOT / rel).read_bytes()).hexdigest()
+            for rel in bh.SNAPSHOT_FILES}
+
+
+@pytest.mark.parametrize("case", [
+    "establish_provenance_git_commit", "git_commit_clean_fallbacks",
+    "reverify_success", "reverify_failures"])
+def test_git_provenance_helpers(monkeypatch, case):
+    import baseline_harness as bh
+    monkeypatch.delenv("PROVENANCE_SNAPSHOT", raising=False)
+    root = bh._PROJECT_ROOT
+    digests = _r30_digests()
+    SHA = "a" * 40
+    calls = []
+
+    def proc(rc=0, stdout=b"", stderr=b""):
+        return subprocess.CompletedProcess(args=[], returncode=rc, stdout=stdout, stderr=stderr)
+
+    def make_run(responses):
+        def fake_run(args, **kwargs):
+            calls.append((list(args), kwargs))
+            r = responses.pop(0)
+            if isinstance(r, BaseException):
+                raise r
+            return r
+        return fake_run
+
+    if case == "establish_provenance_git_commit":
+        # Full success path: rev-parse HEAD -> sha; status --porcelain -> clean; then
+        # EXACTLY three git show calls in SNAPSHOT_FILES order whose blob hashes equal
+        # the in-tree digests -> method 'git_commit'.
+        shows = {f"{SHA}:{rel}": (root / rel).read_bytes() for rel in bh.SNAPSHOT_FILES}
+        responses = [
+            proc(stdout=SHA + "\n"),                              # rev-parse HEAD (text=True -> str)
+            proc(stdout=""),                                      # status --porcelain, clean (text=True -> str)
+        ]
+        for rel in bh.SNAPSHOT_FILES:
+            responses.append(proc(stdout=shows[f"{SHA}:{rel}"]))  # git show, in order
+        monkeypatch.setattr("subprocess.run", make_run(responses))
+        result = bh._establish_provenance()
+        # the 5-field ProvenanceResult, asserted field by field:
+        assert result._fields == ("method", "sha", "clean", "snapshot_hash", "digests")
+        assert result.method == "git_commit"
+        assert result.sha == SHA
+        assert result.clean is True
+        assert result.snapshot_hash == ""        # no PROVENANCE_SNAPSHOT -> no snapshot
+        assert result.digests == digests
+        assert [c[0] for c in calls] == [
+            ["git", "rev-parse", "HEAD"],
+            ["git", "status", "--porcelain"],
+        ] + [["git", "show", f"{SHA}:{rel}"] for rel in bh.SNAPSHOT_FILES]
+        assert all(c[1].get("cwd") == root for c in calls)
+        return
+
+    if case == "git_commit_clean_fallbacks":
+        # _git_commit: success returns the stripped SHA; a git failure (CalledProcessError)
+        # returns "" (not inside a repository / git failed).
+        monkeypatch.setattr("subprocess.run", make_run([proc(stdout=SHA + "\n")]))
+        assert bh._git_commit() == SHA
+        assert calls[-1] == (["git", "rev-parse", "HEAD"], {"capture_output": True, "text": True,
+                                                             "check": True, "cwd": root})
+        calls.clear()
+        monkeypatch.setattr("subprocess.run",
+                            make_run([subprocess.CalledProcessError(128, ["git", "rev-parse", "HEAD"])]))
+        assert bh._git_commit() == ""
+        # _git_clean: empty porcelain -> True; ANY output -> False; git failure -> False.
+        monkeypatch.setattr("subprocess.run", make_run([proc(stdout=" M src/ctcg/optim/optimiser.py\n")]))
+        assert bh._git_clean() is False
+        assert calls[-1][0] == ["git", "status", "--porcelain"] and calls[-1][1]["cwd"] == root
+        calls.clear()
+        monkeypatch.setattr("subprocess.run", make_run([proc(stdout="")]))
+        assert bh._git_clean() is True
+        calls.clear()
+        monkeypatch.setattr("subprocess.run",
+                            make_run([subprocess.CalledProcessError(128, ["git", "status", "--porcelain"])]))
+        assert bh._git_clean() is False
+        return
+
+    if case == "reverify_success":
+        # Stage 2 independent re-verification: full 40-hex sha, commit exists (cat-file -e
+        # succeeds), and each of the 3 committed blobs hashes to the recorded digest -> "".
+        responses = [proc()]                                    # git cat-file -e
+        for rel in bh.SNAPSHOT_FILES:
+            responses.append(proc(stdout=(root / rel).read_bytes()))
+        monkeypatch.setattr("subprocess.run", make_run(responses))
+        assert bh._reverify_git_commit(SHA, digests) == ""
+        assert [c[0] for c in calls] == [
+            ["git", "cat-file", "-e", SHA + "^{commit}"],
+        ] + [["git", "show", f"{SHA}:{rel}"] for rel in bh.SNAPSHOT_FILES]
+        assert all(c[1].get("cwd") == root for c in calls)
+        return
+
+    # case == "reverify_failures" — each failure mode yields a DISTINCT diagnostic.
+    # 1. malformed sha (not a full 40-hex SHA-1): rejected BEFORE any subprocess call.
+    calls.clear()
+    monkeypatch.setattr("subprocess.run", make_run([]))
+    err = bh._reverify_git_commit("abc", digests)
+    assert "not a full 40-hex SHA-1" in err
+    assert calls == []
+    # 2. commit no longer exists (cat-file -e fails):
+    monkeypatch.setattr("subprocess.run",
+                        make_run([subprocess.CalledProcessError(128, ["git", "cat-file", "-e"])])
+                        )
+    err = bh._reverify_git_commit(SHA, digests)
+    assert "no longer exists in the repository" in err
+    # 3. recorded digest malformed (not a valid SHA-256):
+    monkeypatch.setattr("subprocess.run",
+                        make_run([proc()] + [proc(stdout=(root / rel).read_bytes())
+                                             for rel in bh.SNAPSHOT_FILES]))
+    bad = dict(digests)
+    bad["src/ctcg/optim/genome.py"] = "not-a-digest"
+    err = bh._reverify_git_commit(SHA, bad)
+    assert "malformed" in err
+    # 4. committed blob does not match the recorded digest:
+    monkeypatch.setattr("subprocess.run",
+                        make_run([proc()] + [proc(stdout=(root / rel).read_bytes())
+                                             for rel in bh.SNAPSHOT_FILES]))
+    bad2 = dict(digests)
+    bad2["src/ctcg/optim/genome.py"] = "f" * 64
+    err = bh._reverify_git_commit(SHA, bad2)
+    assert "does not match the" in err and "recorded pre-change digest" in err
+
+
+# -- row 31 ------------------------------------------------------------------
+# _sha256_of (baseline_harness.py): relative paths are anchored to _PROJECT_ROOT,
+# NEVER the process CWD; the candidate (relative AND absolute) is RESOLVED and must
+# land inside the project root, so `..` traversal and symlink escapes cannot read an
+# out-of-tree file. Missing -> FileNotFoundError; outside target -> ValueError.
+def test_sha256_of_in_tree_only(tmp_path, monkeypatch):
+    import hashlib
+    import baseline_harness as bh
+    root = bh._PROJECT_ROOT
+    rel = "src/ctcg/optim/genome.py"
+    expected = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+
+    # identical digest no matter which CWD the harness is invoked from:
+    monkeypatch.chdir(root)
+    assert bh._sha256_of(rel) == expected
+    monkeypatch.chdir(tmp_path)
+    assert bh._sha256_of(rel) == expected
+    # and an absolute in-tree input resolves to the same digest:
+    assert bh._sha256_of(str(root / rel)) == expected
+
+    # a missing in-tree file is a LOUD FileNotFoundError, never a silent digest:
+    with pytest.raises(FileNotFoundError):
+        bh._sha256_of("src/ctcg/optim/definitely_not_here_xyz.py")
+
+    # an absolute path OUTSIDE the project root -> ValueError (fail-loud):
+    outside = tmp_path / "outside.txt"
+    outside.write_text("x", encoding="utf-8")
+    with pytest.raises(ValueError, match="outside the project root"):
+        bh._sha256_of(str(outside))
+
+    # `..` traversal that escapes the root -> ValueError even though the file exists:
+    escaped = root.parent / "escape_r31.txt"
+    escaped.write_text("x", encoding="utf-8")
+    try:
+        with pytest.raises(ValueError, match="outside the project root"):
+            bh._sha256_of("../escape_r31.txt")
+    finally:
+        escaped.unlink(missing_ok=True)
+
+    # a symlink inside the tree pointing OUTSIDE -> ValueError (same resolve() gate):
+    # the environment must permit symlink creation for this sub-check (it does not on
+    # unprivileged Windows — the abs-outside and `..` cases above exercise the same
+    # resolved-location gate, so this sub-check degrades to a note, not a skip).
+    out_dir = tmp_path / "outside_dir"
+    out_dir.mkdir()
+    (out_dir / "secret.txt").write_text("s", encoding="utf-8")
+    link = root / "escape_link_r31"
+    try:
+        link.symlink_to(out_dir)
+    except OSError as e:
+        print(f"NOTE: symlink-escape sub-check not run (symlink creation denied: {e}); "
+              f"the resolve() gate is covered by the abs-outside and `..` cases")
+    else:
+        try:
+            with pytest.raises(ValueError, match="outside the project root"):
+                bh._sha256_of("escape_link_r31/secret.txt")
+        finally:
+            link.unlink()
+
+
+# -- row 32 ------------------------------------------------------------------
+# stage2 (baseline_harness.py, v58 F6): stage2_post_hashes.json is written ONLY AFTER
+# _run_optimiser_subprocess() completes. A failed run must leave NO post-hashes file —
+# the file's existence is the signal that the post-change run completed. Everything
+# before the run (seed, config identity, provenance re-verification, genome scope
+# guard) passes here; only the run itself is forced to fail.
+def test_stage2_post_hashes_written_only_after_run(monkeypatch, tmp_path):
+    import baseline_harness as bh
+    root = bh._PROJECT_ROOT
+    SHA = "b" * 40
+    digests = _r30_digests()
+
+    # Stage 1 capture that passes every pre-run gate:
+    stage1_dir = tmp_path / "stage1"
+    stage1_dir.mkdir()
+    out_dir = tmp_path / "s2out"          # outside the project root -> location OK, no Git
+    capture = {
+        "pythonhashseed": bh.HASHSEED,
+        "config": bh.baseline_config(1, 4, 1, out_dir),
+        "source_provenance": {
+            "provenance_method": "git_commit",
+            "git_commit": SHA,
+            "working_tree_clean": True,
+            "genome_sha256": digests["src/ctcg/optim/genome.py"],
+            "optimiser_sha256": digests["src/ctcg/optim/optimiser.py"],
+            "init_sha256": digests["src/ctcg/optim/__init__.py"],
+        },
+    }
+    (stage1_dir / "stage1_capture.json").write_text(json.dumps(capture), encoding="utf-8")
+
+    def proc(rc=0, stdout=b"", stderr=b""):
+        return subprocess.CompletedProcess(args=[], returncode=rc, stdout=stdout, stderr=stderr)
+
+    calls = []
+    responses = [
+        proc(),                                             # git cat-file -e (commit exists)
+    ]
+    for rel in bh.SNAPSHOT_FILES:
+        responses.append(proc(stdout=(root / rel).read_bytes()))   # 3x git show, in order
+    responses.append(proc(stdout=SHA + "\n"))                    # _git_commit (step b, text)
+    responses.append(proc(stdout=""))                            # _git_clean (step b, text)
+
+    def fake_run(args, **kwargs):
+        calls.append((list(args), kwargs))
+        r = responses.pop(0)
+        if isinstance(r, BaseException):
+            raise r
+        return r
+
+    def failing_run(*a, **kw):
+        raise subprocess.CalledProcessError(1, ["python", "-c", "boot"])
+
+    monkeypatch.setattr("subprocess.run", fake_run)
+    monkeypatch.setattr(bh, "_run_optimiser_subprocess", failing_run)
+
+    with pytest.raises(subprocess.CalledProcessError):
+        bh.stage2(stage1_dir, out_dir, seed=1, population=4, generations=1)
+
+    # the failed run left NO post-hashes file (it is written only after a completed run):
+    assert not (out_dir / "stage2_post_hashes.json").exists()
+
+    # and the pre-run provenance path really did run, in order, at the project root:
+    assert [c[0] for c in calls] == [
+        ["git", "cat-file", "-e", SHA + "^{commit}"],
+    ] + [["git", "show", f"{SHA}:{rel}"] for rel in bh.SNAPSHOT_FILES] + [
+        ["git", "rev-parse", "HEAD"],
+        ["git", "status", "--porcelain"],
+    ]
+    assert all(c[1].get("cwd") == root for c in calls)
