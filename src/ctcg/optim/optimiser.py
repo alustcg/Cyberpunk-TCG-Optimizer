@@ -202,12 +202,22 @@ def mutate_constrained(deck: Deck, db: CardDB, rng: random.Random,
         if t < MAX_COPIES:
             addable += MAX_COPIES - t
 
-    if addable + freed_by_trim < required:
+    # v51 (M1C Defect A): repair() trims AND refills the MAIN zone before it ever
+    # touches the sideboard (genome.py:54–62, zone-loop order), so the copies (c)
+    # releases from the sideboard are NOT yet available to the main refill. Exact
+    # sequential feasibility: the main refill sees `addable + (s0_main - s_main_final)`
+    # copies, and only afterwards does the sideboard refill see the remaining
+    # headroom — i.e. both inequalities must hold. The old single sum
+    # (`addable + freed_by_trim < required`) let sideboard-freed copies count toward
+    # the main refill, a state repair() completes by landing short in main
+    # (genome.py:63 assert).
+    if (addable + (s0_main - s_main_final) < required_main) or (addable + freed_by_trim < required):
         raise InfeasibleDeckError(
             f"post-removal main/side sizes {s0_main}/{s0_side} (final {s_main_final}/"
             f"{s_side_final}) cannot be refilled to targets {main_target}/{side_target}: "
             f"need {required} copies, pool ({len(pool)} cards) offers {addable} addable "
-            f"plus {freed_by_trim} freed by the MAIN_MAX/target trims",
+            f"plus {freed_by_trim} freed by the MAIN_MAX/target trims (main-first refill: "
+            f"main needs {required_main} but sees only {addable + (s0_main - s_main_final)})",
             reason="pool_insufficient",
             required_copies=required,
             addable_copies=addable,
@@ -353,12 +363,22 @@ def crossover_constrained(a: Deck, b: Deck, db: CardDB, rng: random.Random,
         if t < MAX_COPIES:
             addable += MAX_COPIES - t
 
-    if addable + freed_by_trim < required:
+    # v51 (M1C Defect A): repair() trims AND refills the MAIN zone before it ever
+    # touches the sideboard (genome.py:54–62, zone-loop order), so the copies (c)
+    # releases from the sideboard are NOT yet available to the main refill. Exact
+    # sequential feasibility: the main refill sees `addable + (s0_main - s_main_final)`
+    # copies, and only afterwards does the sideboard refill see the remaining
+    # headroom — i.e. both inequalities must hold. The old single sum
+    # (`addable + freed_by_trim < required`) let sideboard-freed copies count toward
+    # the main refill, a state repair() completes by landing short in main
+    # (genome.py:63 assert).
+    if (addable + (s0_main - s_main_final) < required_main) or (addable + freed_by_trim < required):
         raise InfeasibleDeckError(
             f"post-removal main/side sizes {s0_main}/{s0_side} (final {s_main_final}/"
             f"{s_side_final}) cannot be refilled to targets {main_target}/{side_target}: "
             f"need {required} copies, pool ({len(pool)} cards) offers {addable} addable "
-            f"plus {freed_by_trim} freed by the MAIN_MAX/target trims after crossover",
+            f"plus {freed_by_trim} freed by the MAIN_MAX/target trims after crossover "
+            f"(main-first refill: main needs {required_main} but sees only {addable + (s0_main - s_main_final)})",
             reason="pool_insufficient",
             required_copies=required,
             addable_copies=addable,

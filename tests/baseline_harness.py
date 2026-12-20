@@ -288,6 +288,27 @@ def _reverify_snapshot(recorded_hash: str, recorded_digests: dict) -> str:
     return ""
 
 
+def _crlf_digest_variants(data: bytes) -> list[str]:
+    """v51 (M1C Defect B), now genuinely symmetric: the SHA-256 hexdigests of `data`
+    under BOTH canonical line-ending encodings, regardless of which one `data` is in.
+    The LF-normalised bytes are derived by replacing CRLF with LF (no other content
+    altered); the CRLF representation is the same LF-normalised text with every LF
+    upgraded to CRLF. Hashes of BOTH representations are returned (a single digest
+    when `data` has no line endings, so both representations coincide). With
+    `core.autocrlf=true` and no `.gitattributes`, committed blobs are LF while the
+    working tree is CRLF, so an LF-recorded digest and a CRLF-recorded digest of the
+    SAME content must both verify. A genuine content difference matches NEITHER
+    variant, so the check stays fail-closed. Applied ONLY at the two blob-digest
+    comparison sites (_reverify_git_commit and _establish_provenance); all other
+    hash sites are untouched."""
+    lf = data.replace(b"\r\n", b"\n")
+    variants = [hashlib.sha256(lf).hexdigest()]
+    crlf = lf.replace(b"\n", b"\r\n")
+    if crlf != lf:
+        variants.append(hashlib.sha256(crlf).hexdigest())
+    return variants
+
+
 def _reverify_git_commit(recorded_sha: str, recorded_digests: dict) -> str:
     """v44 F2: Stage 2 INDEPENDENT re-verification of the Git baseline.
     INPUTS:
@@ -301,10 +322,12 @@ def _reverify_git_commit(recorded_sha: str, recorded_digests: dict) -> str:
       1. recorded_sha is a full 40-hex SHA-1;
       2. the commit still exists in the repository;
       3. for each of the 3 SNAPSHOT_FILES, `git show <sha>:<path>` yields a
-         blob whose SHA-256 EXACTLY equals the capture's recorded pre-change
-         digest for that file. The committed blob — not the current
-         working-tree file — is what establishes pre-change identity, and the
-         Stage 1 hashes must match the committed file identities.
+         blob whose SHA-256 equals the capture's recorded pre-change digest
+         for that file (v51 M1C Defect B: the recorded digest may be under
+         EITHER canonical line ending — LF or CRLF — of the same content; a
+         genuine content difference matches neither). The committed blob —
+         not the current working-tree file — is what establishes pre-change
+         identity, and the Stage 1 hashes must match the committed file identities.
     NOTE (timing is a process gate, not harness proof): that this commit was
     made BEFORE the implementation is established by process discipline (B1:
     commit first, implement second; the implementation commit, if any, is a
@@ -329,14 +352,14 @@ def _reverify_git_commit(recorded_sha: str, recorded_digests: dict) -> str:
                                cwd=_PROJECT_ROOT)
         except (OSError, subprocess.CalledProcessError) as e:
             return f"cannot read {rel} from commit {recorded_sha[:12]}…: {e}"
-        blob = hashlib.sha256(r.stdout).hexdigest()
+        blob = _crlf_digest_variants(r.stdout)   # v51 (M1C Defect B): LF/CRLF-tolerant, fail-closed
         rec = recorded_digests.get(rel)
         if not (isinstance(rec, str) and _SHA256_RE.match(rec)):
             return f"the capture's recorded digest for {rel} is malformed: {rec!r}"
-        if blob != rec:
+        if rec not in blob:
             return (f"committed {rel} at {recorded_sha[:12]}… does not match the "
                     f"capture's recorded pre-change digest (recorded={rec[:16]}… "
-                    f"committed={blob[:16]}…)")
+                    f"committed={blob[0][:16]}…)")
     return ""
 
 
@@ -485,7 +508,7 @@ def _establish_provenance() -> ProvenanceResult:
                                    cwd=_PROJECT_ROOT)
             except (OSError, subprocess.CalledProcessError):
                 return ProvenanceResult("", sha, clean, snap_hash, digests)
-            if hashlib.sha256(r.stdout).hexdigest() != digests[rel]:
+            if digests[rel] not in _crlf_digest_variants(r.stdout):   # v51 (M1C Defect B): LF/CRLF-tolerant, fail-closed
                 return ProvenanceResult("", sha, clean, snap_hash, digests)
         return ProvenanceResult("git_commit", sha, clean, snap_hash, digests)
     root = _snapshot_root()

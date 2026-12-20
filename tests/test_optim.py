@@ -1713,3 +1713,434 @@ def test_stage2_post_hashes_written_only_after_run(monkeypatch, tmp_path):
         ["git", "status", "--porcelain"],
     ]
     assert all(c[1].get("cwd") == root for c in calls)
+
+
+# -- row 33 ------------------------------------------------------------------
+# v51 M1C Defect B (baseline_harness.py): the two blob-digest comparison sites
+# (_reverify_git_commit and _establish_provenance) compare Git blobs against
+# recorded digests. With core.autocrlf=true and no .gitattributes, committed
+# blobs are LF while the working tree is CRLF, so the comparison must accept a
+# recorded digest under EITHER canonical line ending of the SAME content.
+# _crlf_digest_variants (the shared variant set) must be genuinely SYMMETRIC in
+# the input's line ending, and a digest of genuinely different content must
+# match NEITHER variant (fail-closed).
+# Only subprocess.run is mocked (the Git I/O); _sha256_of is monkeypatched to
+# model a CRLF working tree, so the site tests never depend on the actual
+# in-tree line endings (the row 30 tests already cover the same-line-ending
+# direction end to end).
+_LF = b"line one\nline two\nline three\n"
+_CRLF = b"line one\r\nline two\r\nline three\r\n"
+
+
+def _r33_h(data: bytes) -> str:
+    import hashlib
+    return hashlib.sha256(data).hexdigest()
+
+
+def test_lf_input_accepts_lf_and_crlf_digests():
+    """LF input: BOTH the LF digest and the CRLF digest of the same content verify."""
+    import baseline_harness as bh
+    variants = bh._crlf_digest_variants(_LF)
+    assert _r33_h(_LF) in variants     # the LF digest itself
+    assert _r33_h(_CRLF) in variants   # the CRLF encoding of the same content
+    assert len(variants) == 2          # two distinct digests, nothing extra
+
+
+def test_crlf_input_accepts_lf_and_crlf_digests():
+    """CRLF input: BOTH the CRLF digest and the LF digest of the same content verify.
+
+    This is the direction the old asymmetric implementation missed (a CRLF input
+    yielded only its own CRLF digest, so an LF-recorded digest failed)."""
+    import baseline_harness as bh
+    variants = bh._crlf_digest_variants(_CRLF)
+    assert _r33_h(_CRLF) in variants   # the CRLF digest itself
+    assert _r33_h(_LF) in variants     # the LF encoding of the same content
+    assert len(variants) == 2          # two distinct digests, nothing extra
+
+
+def test_variant_set_is_identical_for_both_inputs():
+    """Genuine symmetry: LF and CRLF inputs of the same content produce the SAME set."""
+    import baseline_harness as bh
+    assert set(bh._crlf_digest_variants(_LF)) == set(bh._crlf_digest_variants(_CRLF))
+
+
+def test_genuinely_different_content_is_rejected():
+    """Fail-closed: a digest of genuinely different content matches NEITHER variant,
+    checked from both input encodings."""
+    import baseline_harness as bh
+    different_lf = b"line one\nline three\n"                     # a line dropped
+    different_crlf = different_lf.replace(b"\n", b"\r\n")
+    changed_lf = b"line one\nline two CHANGED\nline three\n"     # content altered
+    changed_crlf = changed_lf.replace(b"\n", b"\r\n")
+    for blob in (_LF, _CRLF):
+        variants = bh._crlf_digest_variants(blob)
+        assert _r33_h(different_lf) not in variants
+        assert _r33_h(different_crlf) not in variants
+        assert _r33_h(changed_lf) not in variants
+        assert _r33_h(changed_crlf) not in variants
+
+
+def test_no_line_endings_single_variant_stays_fail_closed():
+    """No line endings: LF and CRLF representations coincide — exactly one digest,
+    and a different payload still matches nothing."""
+    import baseline_harness as bh
+    data = b"no line endings here"
+    variants = bh._crlf_digest_variants(data)
+    assert variants == [_r33_h(data)]
+    assert _r33_h(b"different content") not in variants
+
+
+@pytest.mark.parametrize("case", ["crlf_recorded_digest_verifies", "different_content_fails"])
+def test_reverify_git_commit_accepts_either_line_ending(monkeypatch, case):
+    """v51 M1C Defect B at the _reverify_git_commit site (baseline_harness.py): the
+    committed blob is LF and the recorded digest is the CRLF encoding of the SAME
+    content — that must verify; a digest of genuinely different content must fail
+    (fail-closed)."""
+    import baseline_harness as bh
+    monkeypatch.delenv("PROVENANCE_SNAPSHOT", raising=False)
+    root = bh._PROJECT_ROOT
+    SHA = "c" * 40
+    calls = []
+
+    def proc(rc=0, stdout=b"", stderr=b""):
+        return subprocess.CompletedProcess(args=[], returncode=rc, stdout=stdout, stderr=stderr)
+
+    def make_run(responses):
+        def fake_run(args, **kwargs):
+            calls.append((list(args), kwargs))
+            r = responses.pop(0)
+            if isinstance(r, BaseException):
+                raise r
+            return r
+        return fake_run
+
+    def show_responses(blob):
+        # cat-file -e (commit exists) + 3x git show, in SNAPSHOT_FILES order.
+        return [proc()] + [proc(stdout=blob) for _ in bh.SNAPSHOT_FILES]
+
+    if case == "crlf_recorded_digest_verifies":
+        # LF committed blob, CRLF-encoded digest of the SAME content recorded for
+        # all 3 files -> independent re-verification passes.
+        monkeypatch.setattr("subprocess.run", make_run(show_responses(_LF)))
+        recorded = {rel: _r33_h(_CRLF) for rel in bh.SNAPSHOT_FILES}
+        assert bh._reverify_git_commit(SHA, recorded) == ""
+        assert [c[0] for c in calls] == [
+            ["git", "cat-file", "-e", SHA + "^{commit}"],
+        ] + [["git", "show", f"{SHA}:{rel}"] for rel in bh.SNAPSHOT_FILES]
+        assert all(c[1].get("cwd") == root for c in calls)
+        return
+
+    # case == "different_content_fails": a digest of genuinely different content —
+    # a dropped line, in EITHER canonical encoding — matches NEITHER variant.
+    different_lf = b"line one\nline three\n"          # a line dropped
+    different_crlf = different_lf.replace(b"\n", b"\r\n")
+    for bad in (different_lf, different_crlf):
+        calls.clear()
+        monkeypatch.setattr("subprocess.run", make_run(show_responses(_LF)))
+        recorded = {rel: _r33_h(bad) for rel in bh.SNAPSHOT_FILES}
+        err = bh._reverify_git_commit(SHA, recorded)
+        assert err != ""
+        assert "does not match" in err and "recorded pre-change digest" in err
+        # the failure is the digest comparison of the FIRST file: the blob was read
+        # before the rejection (not a short-circuit before reading), and the loop
+        # then stops there — cat-file -e + exactly one git show.
+        assert [c[0] for c in calls] == [
+            ["git", "cat-file", "-e", SHA + "^{commit}"],
+            ["git", "show", f"{SHA}:{bh.SNAPSHOT_FILES[0]}"],
+        ]
+        assert all(c[1].get("cwd") == root for c in calls)
+
+
+@pytest.mark.parametrize("case", ["establishes_git_commit", "different_content_does_not"])
+def test_establish_provenance_accepts_either_line_ending(monkeypatch, case):
+    """v51 M1C Defect B at the _establish_provenance site (baseline_harness.py): the
+    git-show blobs are LF while the working-tree digests are the CRLF encoding of
+    the SAME content (core.autocrlf=true) — that must establish method
+    'git_commit'; CRLF working-tree digests of genuinely different content must
+    establish nothing (fail-closed)."""
+    import baseline_harness as bh
+    monkeypatch.delenv("PROVENANCE_SNAPSHOT", raising=False)
+    root = bh._PROJECT_ROOT
+    SHA = "d" * 40
+    calls = []
+
+    def proc(rc=0, stdout=b"", stderr=b""):
+        return subprocess.CompletedProcess(args=[], returncode=rc, stdout=stdout, stderr=stderr)
+
+    def make_run(responses):
+        def fake_run(args, **kwargs):
+            calls.append((list(args), kwargs))
+            r = responses.pop(0)
+            if isinstance(r, BaseException):
+                raise r
+            return r
+        return fake_run
+
+    def provenance_responses():
+        # rev-parse HEAD + status --porcelain (clean) + 3x git show, in order.
+        return [
+            proc(stdout=SHA + "\n"),            # rev-parse HEAD (text=True -> str)
+            proc(stdout=""),                    # status --porcelain, clean
+        ] + [proc(stdout=_LF) for _ in bh.SNAPSHOT_FILES]   # 3x git show: LF blobs
+
+    if case == "establishes_git_commit":
+        # A CRLF working tree: _sha256_of yields the CRLF-encoded digest of the
+        # SAME content for every snapshot file; the LF blobs must still match.
+        monkeypatch.setattr(bh, "_sha256_of", lambda rel: _r33_h(_CRLF))
+        monkeypatch.setattr("subprocess.run", make_run(provenance_responses()))
+        result = bh._establish_provenance()
+        assert result.method == "git_commit"
+        assert result.sha == SHA
+        assert result.clean is True
+        assert result.snapshot_hash == ""    # no PROVENANCE_SNAPSHOT -> no snapshot
+        assert result.digests == {rel: _r33_h(_CRLF) for rel in bh.SNAPSHOT_FILES}
+        # the 5-call Git sequence, pinned to the project root:
+        assert [c[0] for c in calls] == [
+            ["git", "rev-parse", "HEAD"],
+            ["git", "status", "--porcelain"],
+        ] + [["git", "show", f"{SHA}:{rel}"] for rel in bh.SNAPSHOT_FILES]
+        assert all(c[1].get("cwd") == root for c in calls)
+        return
+
+    # case == "different_content_does_not": a CRLF working tree whose content
+    # DIFFERS from the committed blob (a dropped line) establishes NOTHING.
+    different_lf = b"line one\nline three\n"          # a line dropped
+    different_crlf = different_lf.replace(b"\n", b"\r\n")
+    monkeypatch.setattr(bh, "_sha256_of", lambda rel: _r33_h(different_crlf))
+    monkeypatch.setattr("subprocess.run", make_run(provenance_responses()))
+    result = bh._establish_provenance()
+    assert result.method != "git_commit"
+    assert result.method == ""    # fail-closed: no provenance method is established
+
+
+# -- v51 (M1C Defect A): sequential main-first capacity check -------------------
+# repair() trims AND refills the MAIN zone before it ever touches the sideboard
+# (genome.py:54-62), so copies the (c) trims free from the sideboard are NOT
+# available to the main refill. v51's pre-check (optimiser.py:214 / optimiser.py:375)
+# therefore enforces the sequential bound `addable + freed_main >= required_main`
+# IN ADDITION to the old combined `addable + freed_by_trim >= required`. These four
+# tests pin the exact eight diagnostic fields and the crossover discriminator where
+# the OLD combined check passes but the main-first refill is impossible.
+
+def test_v51_mutate_reject_documents_all_eight_diagnostic_fields(monkeypatch):
+    """Mutation pool-insufficient rejection: the exact eight-field diagnostics.
+
+    VALID parent (all three Legends give RED 11, so the RED-11 card P1 is legal):
+    L1 (RED 10, mandatory) + L2 (RED 0, mandatory) + L3 (RED 1, FREE slot index 2).
+    The scripted "free_legend" op swaps the free slot L3 -> L4 (RED 0), dropping the
+    RED limit from 11 to 10 so P1 (RED 11) leaves the legal pool — an OUT-OF-POOL state
+    that the MUTATION itself induces, not a pre-existing one.
+
+    NO v51-vs-old discriminator exists for mutation: body ops are size-preserving
+    and never touch the Legends, and free_legend can only SHRINK the legal pool,
+    so after step-(a) removals s0_main <= main_target and s0_side <= side_target
+    ALWAYS hold -> freed_by_trim = 0 -> the v51 first clause
+    (addable + 0 < required_main) is exactly the old combined check
+    (addable + 0 < required). This test pins the diagnostic fields, not a discriminator.
+    """
+    import ctcg.optim.optimiser as optmod
+
+    l1 = _synth_card("Lego One - Prime", CardType.LEGEND, 10, Colour.RED)   # mandatory, RED 10
+    l2 = _synth_card("Lego Two - Prime", CardType.LEGEND, 0, Colour.RED)    # mandatory, RED 0
+    l3 = _synth_card("Lego Three - Prime", CardType.LEGEND, 1, Colour.RED)  # FREE slot, RED 1
+    l4 = _synth_card("Lego Four - Prime", CardType.LEGEND, 0, Colour.RED)   # swap target, RED 0
+    ln = [l1.full_name, l2.full_name, l3.full_name]
+    mand = [l1.full_name, l2.full_name]          # L3 is the free Legend slot (index 2)
+
+    # VALID parent: RED limit 11 (10 + 0 + 1), so the RED-11 P1 is legal. main 45 / side 3.
+    p1 = _r27_body("P1", 11)
+    bodies = [p1] + [_r27_body(f"P{i}", 5) for i in range(2, 16)] + [_r27_body("S1", 5)]
+    db = _synth_db(bodies + [l1, l2, l3, l4])    # L4 in the db -> available as the Legend swap target
+    parent = Deck(legends=ln,
+                  main={p1.full_name: 3, **{f"P{i}": 3 for i in range(2, 16)}},
+                  sideboard={"S1": 3})
+    assert validate_deck(parent, db) == []
+    # P1 (RED 11) fits the parent's RED-11 limit, but the scripted swap (free L3 RED 1 ->
+    # L4 RED 0) drops the RED limit to 10, so P1 leaves the legal pool: mutation-INDUCED.
+    assert p1.full_name in {c.full_name for c in legal_pool(db, ln)}
+    assert p1.full_name not in {c.full_name for c in legal_pool(db, [l1.full_name, l2.full_name, l4.full_name])}
+
+    # free_legend (index 2) L3 -> L4, then: (a) P1 deleted (main) -> main 42, side 3;
+    # (b) no over-3 (S1 at 3); (c) no trim (both zones at or under their targets).
+    # required_main = 3, required_side = 0, required = 3; freed_by_trim = 0;
+    # addable = 0 (all 15 in-pool cards sit at 3 copies) -> 0 + 0 < 3 -> reject.
+    rng = ScriptedRng(randint=[1], choice=["free_legend", 2, l4.full_name])
+    calls = []
+    monkeypatch.setattr(optmod, "repair", _r27_reject_spy(calls))
+    with pytest.raises(InfeasibleDeckError) as exc:
+        mutate_constrained(parent, db, rng, mand)
+    assert exc.value.reason == "pool_insufficient"
+    d = exc.value.details
+    assert d == {"required_copies": 3, "addable_copies": 0, "pool_size": 15,
+                 "main_after": 42, "side_after": 3, "main_target": 45,
+                 "side_target": 3, "freed_by_trim": 0}
+    assert all(type(v) is int for v in d.values())
+    assert calls == []
+
+
+def test_v51_mutate_accept_feasible_shared_pool_refill(monkeypatch):
+    """Feasible mutation: the main refill (2 copies) and the sideboard refill
+    (1 copy) are BOTH served from the shared pool headroom (S1, NEW) — v51 accepts,
+    and the REAL repair() refills main FIRST, landing exactly on 44/2.
+
+    VALID parent (all three Legends give RED 11, so the RED-11 card P1 is legal):
+    L1 (RED 10, mandatory) + L2 (RED 0, mandatory) + L3 (RED 1, FREE slot index 2).
+    The scripted "free_legend" op swaps the free slot L3 -> L4 (RED 0), dropping the
+    RED limit from 11 to 10 so P1 (RED 11) leaves the legal pool — an OUT-OF-POOL state
+    that the MUTATION itself induces.
+    """
+    import ctcg.optim.optimiser as optmod
+
+    l1 = _synth_card("Lego One - Prime", CardType.LEGEND, 10, Colour.RED)   # mandatory, RED 10
+    l2 = _synth_card("Lego Two - Prime", CardType.LEGEND, 0, Colour.RED)    # mandatory, RED 0
+    l3 = _synth_card("Lego Three - Prime", CardType.LEGEND, 1, Colour.RED)  # FREE slot, RED 1
+    l4 = _synth_card("Lego Four - Prime", CardType.LEGEND, 0, Colour.RED)   # swap target, RED 0
+    ln = [l1.full_name, l2.full_name, l3.full_name]
+    mand = [l1.full_name, l2.full_name]          # L3 is the free Legend slot (index 2)
+
+    # VALID parent: RED limit 11, so the RED-11 P1 is legal (main 2 + side 1 = 3 copies).
+    # main {P1:2, P2..P15:3} = 44, side {P1:1, S1:1} = 2.
+    p1 = _r27_body("P1", 11)
+    s1 = _r27_body("S1", 5)
+    new = _r27_body("NEW", 5)
+    bodies = [p1, s1, new] + [_r27_body(f"P{i}", 5) for i in range(2, 16)]
+    db = _synth_db(bodies + [l1, l2, l3, l4])    # L4 in the db -> available as the Legend swap target
+    parent = Deck(legends=ln,
+                  main={p1.full_name: 2, **{f"P{i}": 3 for i in range(2, 16)}},
+                  sideboard={p1.full_name: 1, "S1": 1})
+    assert validate_deck(parent, db) == []
+    # P1 (RED 11) fits the parent's RED-11 limit, but the scripted swap (free L3 RED 1 ->
+    # L4 RED 0) drops the RED limit to 10, so P1 leaves the legal pool: mutation-INDUCED.
+    assert p1.full_name in {c.full_name for c in legal_pool(db, ln)}
+    assert p1.full_name not in {c.full_name for c in legal_pool(db, [l1.full_name, l2.full_name, l4.full_name])}
+
+    # free_legend (index 2) L3 -> L4 (RED 10: P1 out of pool), then repair():
+    # (a) P1 deleted (main 2, side 1) -> main 42, side 1; (b) no over-3 (S1 at 1, NEW at 0);
+    # (c) no trim (both zones under their targets).
+    # required_main = 2, required_side = 1, required = 3; freed_by_trim = 0.
+    # addable = 5 (S1 headroom 2 + NEW headroom 3; P2..P15 all at 3 copies).
+    # v51: 5 + 0 >= 2 (main-first) and 5 + 0 >= 3 -> accept.
+    # choices: "free_legend", 2, L4 (the swap), then the REAL repair()'s three refill
+    # draws in order: S1, NEW (main 42 -> 44), NEW (side 1 -> 2).
+    rng = ScriptedRng(randint=[1], choice=["free_legend", 2, l4.full_name, s1, new, new])
+    calls = []
+    real = optmod.repair
+
+    def spy(*args, **kwargs):
+        calls.append((args, kwargs))
+        return real(*args, **kwargs)
+    monkeypatch.setattr(optmod, "repair", spy)
+    child = mutate_constrained(parent, db, rng, mand)
+    assert len(calls) == 1
+    assert calls[0][1] == {"main_target": 44, "side_target": 2}
+    assert validate_deck(child, db) == []
+    assert sum(child.main.values()) == 44 and sum(child.sideboard.values()) == 2
+    assert "P1" not in child.main and "P1" not in child.sideboard
+    # the REAL repair() refilled MAIN first (S1 then NEW, up to 1 copy each) and only then
+    # the sideboard (NEW) — the sequential main-first order, completed exactly.
+    assert child.main["S1"] == 1 and child.main["NEW"] == 1
+    assert child.sideboard == {"S1": 1, "NEW": 1}
+
+
+def test_v51_crossover_reject_main_first_discriminator(monkeypatch):
+    """Crossover pool-insufficient rejection — the v51-vs-old DISCRIMINATOR.
+
+    Two fully VALID parents cross over into a child with main 38 / side 9 against
+    targets 40 / 7. The sideboard is OVER its target (9 > 7), so the (c) trims free
+    2 copies from it — but repair() trims AND refills the MAIN zone before it ever
+    touches the sideboard, so those 2 freed copies are NOT available to the main
+    refill. The only addable headroom is 1 copy (C14 sits at 2 of 3). The OLD
+    combined check counts the sideboard-freed copies toward the main refill and
+    PASSES (1 + 2 = 3 >= 2); v51's sequential main-first clause sees only the 1
+    addable copy and REJECTS (1 + 0 < 2). repair() is never called.
+    """
+    import ctcg.optim.optimiser as optmod
+
+    legends = _r27_legends(1)                     # L1 carries the only RAM limit: RED 1
+    ln = [lg.full_name for lg in legends]
+    mand = [ln[0], ln[1]]                         # L3 free: pool of 1 == k -> deterministic, no sample
+
+    bodies = [_r27_body(f"C{i:02d}", 1) for i in range(1, 17)]  # C01..C16, RAM 1 (fit the RED 1 limit)
+    db = _synth_db(bodies + legends)
+
+    # Two VALID parents, both 40 main / 7 side:
+    pa = Deck(legends=ln,
+              main={**{f"C{i:02d}": 3 for i in range(1, 13)}, "C13": 2, "C14": 2},
+              sideboard={"C13": 1, "C15": 3, "C16": 3})
+    pb = Deck(legends=ln,
+              main={**{f"C{i:02d}": 3 for i in range(1, 13)}, "C13": 3, "C15": 1},
+              sideboard={"C14": 2, "C15": 2, "C16": 3})
+    assert validate_deck(pa, db) == []
+    assert validate_deck(pb, db) == []
+
+    # 19 draws (main-union 15 + side-union 4) steer the child to:
+    #   main {C01..C12:3, C13:2}=38   (C14/C15 dropped from main)
+    #   side {C13:1, C14:2, C15:3, C16:3}=9
+    # C14 is the only card below 3 copies (2) -> addable = 1.
+    rng = ScriptedRng(random=[0.1] * 13 + [0.9, 0.1, 0.1, 0.9, 0.1, 0.1])
+    calls = []
+    monkeypatch.setattr(optmod, "repair", _r27_reject_spy(calls))
+    with pytest.raises(InfeasibleDeckError) as exc:
+        crossover_constrained(pa, pb, db, rng, mand)
+    assert exc.value.reason == "pool_insufficient"
+    d = exc.value.details
+    assert d == {"required_copies": 2, "addable_copies": 1, "pool_size": 16,
+                 "main_after": 38, "side_after": 9, "main_target": 40,
+                 "side_target": 7, "freed_by_trim": 2}
+    assert all(type(v) is int for v in d.values())
+    assert calls == []
+    # the discriminator: the OLD combined check passes, the v51 main-first clause rejects
+    assert d["addable_copies"] + d["freed_by_trim"] >= d["required_copies"]        # 1 + 2 = 3 >= 2
+    main_freed = d["main_after"] - min(d["main_after"], 50, d["main_target"])      # 38 - 38 = 0
+    assert d["addable_copies"] + main_freed < d["main_target"] - min(d["main_after"], 50, d["main_target"])  # 1 + 0 < 2
+
+
+def test_v51_crossover_accept_main_first_refill_succeeds(monkeypatch):
+    """Feasible crossover: the main refill (2 copies) is served from the shared pool
+    headroom (C13/C14 at 2 copies each) BEFORE the sideboard is touched — v51 accepts
+    (3 addable >= 2 required_main) and the REAL repair() refills main first, landing
+    exactly on 40/7, mirroring the mutation accept test with a genuinely legal child."""
+    import ctcg.optim.optimiser as optmod
+
+    legends = _r27_legends(1)                     # L1 carries the only RAM limit: RED 1
+    ln = [lg.full_name for lg in legends]
+    mand = [ln[0], ln[1]]                         # L3 free: pool of 1 == k -> deterministic, no sample
+
+    bodies = [_r27_body(f"C{i:02d}", 1) for i in range(1, 17)]  # C01..C16, RAM 1 (fit the RED 1 limit)
+    db = _synth_db(bodies + legends)
+
+    # Two VALID parents, both 40 main / 7 side:
+    pa = Deck(legends=ln,
+              main={**{f"C{i:02d}": 3 for i in range(1, 13)}, "C13": 2, "C14": 1, "C15": 1},
+              sideboard={"C14": 2, "C15": 2, "C16": 3})
+    pb = Deck(legends=ln,
+              main={**{f"C{i:02d}": 3 for i in range(1, 13)}, "C13": 3, "C16": 1},
+              sideboard={"C14": 2, "C15": 3, "C16": 2})
+    assert validate_deck(pa, db) == []
+    assert validate_deck(pb, db) == []
+
+    # 19 draws (main-union 16 + side-union 3) steer the child to:
+    #   main {C01..C12:3, C13:2}=38     (C14/C15/C16 dropped from main)
+    #   side {C14:2, C15:3, C16:2}=7
+    # C13/C14/C16 each sit at 2 copies -> addable = 3; required_main = 2.
+    # v51: 3 + 0 >= 2 (main-first) and 3 + 0 >= 2 (combined) -> accept.
+    pool = legal_pool(db, ln)
+    by_name = {c.full_name: c for c in pool}
+    rng = ScriptedRng(random=[0.1] * 13 + [0.9, 0.9, 0.1, 0.1, 0.9, 0.9],
+                      choice=[by_name["C13"], by_name["C14"]])   # repair's two main refills
+    calls = []
+    real = optmod.repair
+
+    def spy(*args, **kwargs):
+        calls.append((args, kwargs))
+        return real(*args, **kwargs)
+    monkeypatch.setattr(optmod, "repair", spy)
+    child = crossover_constrained(pa, pb, db, rng, mand)
+    assert len(calls) == 1
+    assert calls[0][1] == {"main_target": 40, "side_target": 7}
+    assert validate_deck(child, db) == []
+    assert sum(child.main.values()) == 40 and sum(child.sideboard.values()) == 7
+    # the REAL repair() refilled MAIN first (C13, C14 up to 3/1 copies) and left the
+    # sideboard untouched — the sequential main-first order, completed exactly.
+    assert child.main["C13"] == 3 and child.main["C14"] == 1
+    assert child.sideboard == {"C14": 2, "C15": 3, "C16": 2}
