@@ -2144,3 +2144,51 @@ def test_v51_crossover_accept_main_first_refill_succeeds(monkeypatch):
     # sideboard untouched — the sequential main-first order, completed exactly.
     assert child.main["C13"] == 3 and child.main["C14"] == 1
     assert child.sideboard == {"C14": 2, "C15": 3, "C16": 2}
+
+
+# -- row 34 ------------------------------------------------------------------
+# stage3 CLI dispatch (v59 §7.6): the stage3 subcommand parses
+# --out/--seed/--population/--generations/--legends (1-3 entries) and routes them,
+# in order, to stage3(). The in-process Optimiser run is replaced by a spy so the
+# tests exercise only argparse routing and argument forwarding — no run, no writes.
+def test_stage3_cli_dispatch_single_legend(monkeypatch):
+    import baseline_harness as bh
+    calls = []
+
+    def spy(out_dir, seed, population, generations, legends):
+        calls.append(dict(out_dir=out_dir, seed=seed, population=population,
+                          generations=generations, legends=legends))
+
+    monkeypatch.setattr(bh, "stage3", spy)
+    out = str(pathlib.Path("C:/temp/stage3_dispatch_out"))
+    bh.main(["stage3", "--out", out, "--seed", "11", "--population", "8",
+             "--generations", "3", "--legends", VCE])
+    assert calls == [dict(out_dir=pathlib.Path(out), seed=11, population=8,
+                          generations=3, legends=[VCE])]
+
+
+def test_stage3_cli_dispatch_three_legends(monkeypatch):
+    import baseline_harness as bh
+    calls = []
+
+    def spy(out_dir, seed, population, generations, legends):
+        calls.append(dict(out_dir=out_dir, seed=seed, population=population,
+                          generations=generations, legends=legends))
+
+    monkeypatch.setattr(bh, "stage3", spy)
+    out = str(pathlib.Path("C:/temp/stage3_dispatch_out3"))
+    bh.main(["stage3", "--out", out, "--seed", "1", "--population", "4",
+             "--generations", "1", "--legends", VCE, HANAKO, GORO])
+    assert calls == [dict(out_dir=pathlib.Path(out), seed=1, population=4,
+                          generations=1, legends=[VCE, HANAKO, GORO])]
+
+
+def test_stage3_refuses_non_empty_out_dir(tmp_path):
+    # The non-empty guard (v59 §7.6) runs at stage3 entry, BEFORE any optimiser
+    # construction or write: a pre-existing file in out_dir is rejected outright.
+    import baseline_harness as bh
+    s3dir = tmp_path / "s3"
+    (s3dir / "junk").mkdir(parents=True)
+    with pytest.raises(FileExistsError, match="not empty"):
+        bh.stage3(s3dir, 1, 4, 1, [VCE])
+    assert [p.name for p in s3dir.iterdir()] == ["junk"]   # nothing new was created or modified

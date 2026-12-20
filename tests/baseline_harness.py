@@ -15,7 +15,8 @@ code and compares its deterministic outputs against the Stage 1 capture
 missing/mismatched pythonhashseed, and performs the provenance method check,
 backing check, independent re-verification, and the genome.py scope guard
 itself — it does not trust Stage 1's claims. Stage 3 (the genuinely
-constrained run) is a later stage and is deliberately not implemented here.
+constrained run) is a later stage, deliberately in-process (v43 F2 applies to
+Stages 1/2 only), and independently invocable (v59 §7.6, §7.7).
 """
 from __future__ import annotations
 
@@ -839,9 +840,71 @@ def _verify_constrained_collection(decks: list[dict], mandatory_fullnames: list[
     return failures
 
 
+def stage3(out_dir: Path, seed: int, population: int, generations: int, legends: list[str]) -> None:
+    """Run the constrained optimiser in-process and verify the ENTIRE constrained collection
+    (population, HOF, best, initial) with the shared helper. This is NOT a relabelled
+    unrestricted run: Config(mandatory_legends=...) dispatches to the constrained paths
+    (v59 §7.6). Deliberately in-process (v43 F2 scope note): only an in-process run
+    exposes opt.population / opt.hof / opt.initial directly for verification."""
+    out_dir = Path(out_dir)
+    if out_dir.exists() and any(out_dir.iterdir()):
+        raise FileExistsError(f"Stage 3 output directory {out_dir} is not empty; refusing to overwrite.")
+    # v47 (F3) / v50 (F6) / v51 (F6): out_dir location check — outside the project root
+    # (independent of Git) or proven git-ignored, and outside the provenance snapshot
+    # directory; every Git call at cwd=project_root; "no repository" positively
+    # established, ambiguous Git state = Situation 3 (distinct), never Situation 2;
+    # fail-closed (runs before any write).
+    _validate_out_dir_location(out_dir)
+
+    from ctcg.optim.optimiser import Config, Optimiser
+    from ctcg.cards import load_cards
+
+    data_dir = Path(__file__).resolve().parents[1] / "data"
+    cfg = Config(data_dir=str(data_dir), fmt="bo3", agent="greedy",
+                 population=population, offspring=population,
+                 generations=generations, gauntlet=6, matches=2,
+                 holdout=8, holdout_matches=2, holdout_every=2,
+                 hof=4, seed=seed, workers=1,
+                 out=str(out_dir),
+                 mandatory_legends=legends)          # <-- genuinely constrained
+    opt = Optimiser(cfg)
+    assert opt.mandatory is not None, "Optimiser.mandatory is None — constrained path NOT taken"
+
+    opt.run(progress=False)
+
+    db = load_cards(data_dir)
+    mand_fullnames = list(opt.mandatory)             # exact Card.full_name list (resolved by the Optimiser)
+
+    # Gather the FULL constrained collection from the in-process Optimiser.
+    from ctcg.cards.deckio import deck_to_dict       # deckio.py:9-10 (unmodified)
+    best = json.loads((out_dir / "best_deck.json").read_text(encoding="utf-8"))
+    # v42 (F4): opt.population / opt.hof / opt.initial hold Deck objects, NOT dicts —
+    # the helper consumes dicts only. Convert each entry with deck_to_dict (the same
+    # conversion _save_generation uses) so all four collections have the uniform
+    # {legends, main, sideboard} shape.
+    collection = {
+        "population": [deck_to_dict(d) for d in opt.population],
+        "hof":        [deck_to_dict(d) for d in opt.hof],
+        "best":       [best["best_deck"]],     # already a dict (deckio.py JSON on disk)
+        "initial":    [deck_to_dict(d) for d in opt.initial],
+    }
+
+    failures: list[str] = []
+    for label, decks in collection.items():
+        for f in _verify_constrained_collection(decks, mand_fullnames, db):
+            failures.append(f"[{label}] {f}")
+    if failures:
+        raise AssertionError("Stage 3 full-collection verification FAILED:\n  " + "\n  ".join(failures))
+
+    print(f"Stage 3: constrained run PASSED. Mandatory: {legends}. "
+          f"Best deck legends: {best['best_deck']['legends']}. "
+          f"Holdout winrate: {best['holdout_winrate']}")
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(
-        description="Milestone 1C staged baseline harness (v59 §7) — Stage 1 capture and Stage 2 re-run/comparison")
+        description="Milestone 1C staged baseline harness (v59 §7) — Stage 1 capture, Stage 2 "
+                    "re-run/comparison, and Stage 3 genuinely constrained in-process run")
     sub = ap.add_subparsers(dest="stage", required=True)
     s1 = sub.add_parser("stage1",
                         help="pre-implementation capture (MUST be run before the constrained code change)")
@@ -860,11 +923,23 @@ def main(argv: list[str] | None = None) -> None:
     s2.add_argument("--seed", type=int, required=True)
     s2.add_argument("--population", type=int, required=True)
     s2.add_argument("--generations", type=int, required=True)
+    s3 = sub.add_parser("stage3",
+                        help="genuinely constrained in-process run + full-collection verification "
+                             "(population, HOF, best deck, initial population; independent of Stages 1/2)")
+    s3.add_argument("--out", required=True,
+                    help="output directory (outside the project root or proven git-ignored; empty or absent)")
+    s3.add_argument("--seed", type=int, required=True)
+    s3.add_argument("--population", type=int, required=True)
+    s3.add_argument("--generations", type=int, required=True)
+    s3.add_argument("--legends", required=True, nargs="+", metavar="LEGEND",
+                    help="1-3 mandatory Legends (card ids or full names)")
     a = ap.parse_args(argv)
     if a.stage == "stage1":
         stage1(Path(a.out), a.seed, a.population, a.generations)
     elif a.stage == "stage2":
         stage2(Path(a.stage1), Path(a.out), a.seed, a.population, a.generations)
+    elif a.stage == "stage3":
+        stage3(Path(a.out), a.seed, a.population, a.generations, a.legends)
 
 
 if __name__ == "__main__":
