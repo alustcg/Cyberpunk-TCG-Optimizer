@@ -1,0 +1,32 @@
+{
+  "description": "Synthetic ruleset-version fixture for the versioning subsystem (Milestone 2, Stage 2, R10). This is test-fixture data, NOT an authoritative publication: the rule identifiers, versions, and window dates below are fixture values, and the source material establishes no official ruleset version identifier, date, or window. Records are therefore carried as 'unverified' and must not be treated as authoritative.",
+  "versions": [
+    {
+      "ruleset_id": "synthetic-pre-history",
+      "version": "synthetic-0",
+      "applicable_formats": [],
+      "effective_date": "2026-01-01",
+      "expiry_date": "2026-12-10",
+      "announced_on": null,
+      "notes": "Clearly-labelled synthetic record (mechanism only): a closed past window, adjacent to the current record. It does not represent any real historical ruleset.",
+      "source": {
+        "description": "Synthetic record; not checked against any external authority.",
+        "verification_status": "unverified"
+      }
+    },
+    {
+      "ruleset_id": "current-ruleset",
+      "version": "current",
+      "applicable_formats": [],
+      "effective_date": "2026-12-10",
+      "expiry_date": null,
+      "announced_on": null,
+      "notes": "Labelled record for the current ruleset, content-identified from docs/RULES_SPEC.md (sha256 c9bf3183509c473ad9904e57f4bc21ccd9a532b44ddf29cd117ecdaebe88c353; in-repo commit 2026-12-10). The ruleset_id, version, and window dates are fixture values, not an official version publication: the source material does not establish an official ruleset version identifier, effective date, or window, so this record is carried as 'unverified' and is never silently applied.",
+      "source": {
+        "description": "Current ruleset as documented in docs/RULES_SPEC.md (sha256 c9bf3183509c473ad9904e57f4bc21ccd9a532b44ddf29cd117ecdaebe88c353). The record's identifier, version, and window dates are fixture values that the source document does not establish.",
+        "source_document": "docs/RULES_SPEC.md",
+        "verification_status": "unverified"
+      }
+    }
+  ]
+}

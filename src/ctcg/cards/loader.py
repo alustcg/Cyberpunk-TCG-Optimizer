@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .models import Card, CardType, Colour
+from .models import Card, CardType, Colour, slugify  # slugify: single canonical copy in models; kept importable here for historical artifacts
 
 CARD_IMAGE_SIZE = (733, 1024)      # width, height in pixels (96 dpi, 24-bit PNG)
 
@@ -28,11 +28,6 @@ FILES = {CardType.LEGEND: "Legend.csv", CardType.UNIT: "Unit.csv",
 _KEYWORD_CANON = {"go solo": "Go Solo", "quick": "Quick", "blocker": "Blocker",
                   "adrenaline": "Adrenaline", "play": "Play", "attack": "Attack",
                   "defeated": "Defeated", "spend": "Spend", "call": "Call"}
-
-
-def slugify(text: str) -> str:
-    text = text.lower().replace(" - ", "--")
-    return re.sub(r"[^a-z0-9\-]+", "-", text).strip("-")
 
 
 def split_name(full_name: str) -> tuple[str, str]:

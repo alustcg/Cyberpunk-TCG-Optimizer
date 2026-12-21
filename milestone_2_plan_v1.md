@@ -254,10 +254,14 @@ tests (§6).
     different or merely name-matched (e.g. pre-erratum) implementation. The milestone does **not**
     claim historical/version-specific mechanic execution unless those version-specific behaviours
     are implemented and behaviourally verified (R23).
-- **R10.** Ruleset identity/version, source document, publication/announcement date, effective
-  date, applicable formats, changes-from-preceding-version, rationale, and historical validity
-  period are first-class records (Brief §2.5). Announced-but-not-yet-effective changes are
-  available for **preview** and **not applied** before their effective date (Brief §2.5, §3.4).
+- **R10.** Ruleset identity and versioning are first-class records: `ruleset_id`, `version`,
+  `applicable_formats` (open tuple; empty means all formats), `effective_date`, `expiry_date`
+  (half-open `[effective_date, expiry_date)` window; `None` means no expiry), `announced_on`
+  (`None` means no announcement date is known; a future preview requires a known announcement
+  date), `source: SourceRecord`, and `notes` (consolidated changes, rationale and labels)
+  (Brief §2.5). An announced-but-not-yet-effective ruleset is available for **preview** only and
+  is never applied before its effective date; only an effective ruleset is eligible for
+  resolution (Brief §2.5, §3.4).
 
 ### 2.3 Tournament legality + NCMW (Brief §3.1–§3.7)
 - **R11.** Legality is a **separate, versioned system** connected to the rules engine — never a
@@ -479,15 +483,20 @@ three versioned concerns; `legality` consumes them.
   carried through cloning/determinization (asserted in tests, R2).
 
 ### 3.2 `versioning` package (new) — `src/ctcg/versioning/`
-- **`ruleset.py`** (R10): `RulesetVersion` = id, version, source_doc, announcement_date,
-  effective_date, formats, changes_from_previous, rationale, validity_start, validity_end.
+- **`ruleset.py`** (R10): `RulesetVersion` = `ruleset_id`, `version`, `applicable_formats`
+  (open tuple; empty means all formats), `effective_date`, `expiry_date` (half-open
+  `[effective_date, expiry_date)` window; `None` means no expiry), `announced_on` (`None` means
+  no announcement date is known; a future preview requires a known announcement date),
+  `source: SourceRecord`, `notes` (consolidated changes, rationale and labels).
   Resolution: `resolve_ruleset(rulesets, format, as_of_date)` → the version in force on
   `as_of_date`; announced-but-future versions are exposed for **preview** only and never applied
   early.
-- **`errata.py`** (R8/R9/R18): `ErrataRecord` = identity, kind ∈ {printing_error, clarification,
-  functional, rules_change, format_specific}, new_text, `source: SourceRecord` (R30),
-  announcement_date, effective_date, ruleset_ref, related_legality_ref (kept **separate** from
-  legality — §3.5).
+- **`errata.py`** (R8/R9/R18): `ErrataRecord` = `errata_id`, `card_full_name`,
+  `kind` (exactly `functional` or `clarification`), `applicable_formats` (open tuple; empty means
+  all formats), `effective_date`, `corrected_text`, `clarification`, `source: SourceRecord` (R30).
+  Functional errata provide the complete replacement text through `corrected_text`; clarifications
+  use `clarification`, do **not** alter the effective card text, and are retrieved separately (they
+  are never applied as functional errata).
   `effective_text(card, ruleset, as_of_date)` returns the text in force, falling back to the
   **current effective text (`rules_text`, sourced from `current_rules_text`)** — **never** to
   `printed_text`, which is a separate historical field that may itself be `None` (unknown) (R8,
@@ -500,12 +509,17 @@ three versioned concerns; `legality` consumes them.
   `resolve_status(identity|printing, format, as_of_date)` → the entry in force; returns a
   **historical** entry for past dates (R22). Rotation fields present but inert unless a
   rotation policy record exists (R19).
-- **`source.py`** (R30): a shared `SourceRecord` = `source_name`, `source_url_or_reference`,
-  `publication_date`, `retrieval_or_verification_date`, `effective_date`,
-  `version_or_update_identifier`, `verified: bool`. `LegalityEntry`, `NcmwEntry`, `ErrataRecord`
-  and `RulesetVersion` each **carry a `SourceRecord`** (single canonical source type). Records
-  with `verified=false` are surfaced as **unconfirmed** and must not silently alter authoritative
-  legality (R30, Brief §12.6).
+- **`source.py`** (R30): a shared `SourceRecord` = `description`, `source_url`, `source_document`,
+  `verification_status` (`verified`, `unverified`, `derived`, or `conflicting`), `verified_on`,
+  `retrieved_on`, `derived_from`. `derived_from` is non-empty **if and only if** the status is
+  `derived`. A `verified` source must cite a valid `source_url` or a repository-relative
+  `source_document`; `source_url` and `source_document` are optional individually, but at least
+  one is required for `verified`. Validation checks metadata syntax and structure; it does not
+  independently prove the source's claims. `LegalityEntry`, `NcmwEntry`, `ErrataRecord` and
+  `RulesetVersion` each **carry a `SourceRecord`** (single canonical source type). `unverified` and `derived` records are non-authoritative and
+  must not be applied as verified evidence; `conflicting` records must be surfaced explicitly as
+  conflicts and must not be silently ignored or treated as verified. None of these statuses may
+  silently alter authoritative legality (R30, Brief §12.6).
 
 ### 3.3 NCMW model — `src/ctcg/legality/ncmw.py` (new)
 - `NcmwEntry` = identity, current_heat ∈ {1,2,3} (**not 0–5**, R14), status (legal/banned/
