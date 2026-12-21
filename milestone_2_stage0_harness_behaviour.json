@@ -1,0 +1,28 @@
+{
+  "record": "tests/baseline_harness.py behaviour \u2014 Stage-0 recording (milestone_2_plan_v1.md \u00a74 Stage 0 item 1a)",
+  "recorded_at": "2026-12-21T10:35:55.779340+00:00",
+  "file": {
+    "path": "c:\\source\\CyberpunkTCGOptimizer\\tests\\baseline_harness.py",
+    "size_bytes": 55332,
+    "sha256": "f8fe12dcf52a5e6270c51e3757e126efe022aae3e433d3f67b9b98f946ed8b84"
+  },
+  "purpose": "Milestone 1C staged baseline harness (v59 \u00a77): Stage 1 capture, Stage 2 re-run/comparison, Stage 3 genuinely constrained in-process run (per module docstring L1 and --help output recorded 2026-12-21).",
+  "cli_interface": {
+    "command_recorded": "c:\\source\\CyberpunkTCGOptimizer\\.venv\\Scripts\\python.exe tests\\baseline_harness.py --help",
+    "exit_code": 0,
+    "usage": "baseline_harness.py [-h] {stage1,stage2,stage3} ...",
+    "subcommands": {
+      "stage1": "pre-implementation capture (MUST be run before the constrained code change); args: --out (required), --seed (required), --population (required), --generations (required)",
+      "stage2": "post-implementation re-run + comparison vs Stage 1 (reads stage1_capture.json; MUST NOT proceed unless provenance re-verifies and genome.py is unchanged); args: --stage1, --out, --seed, --population, --generations (all required)",
+      "stage3": "genuinely constrained in-process run + full-collection verification (population, HOF, best deck, initial population; independent of Stages 1/2); args: --out, --seed, --population, --generations (all required)"
+    }
+  },
+  "stage_functions": {
+    "stage1(out_dir, seed, population, generations)": "tests/baseline_harness.py L553 \u2014 writes stage1_capture.json (L618)",
+    "stage2(stage1_dir, out_dir, seed, population, generations)": "tests/baseline_harness.py L629 \u2014 reads stage1_capture.json, writes stage2_post_hashes.json after change (L1648-1654 per test_optim.py references)",
+    "stage3(out_dir, seed, population, generations)": "L~843-L901 \u2014 constrained in-process GA run + _verify_constrained_collection over the full collection (population, initial population, HOF, best deck); raises AssertionError on any verification failure (L897)"
+  },
+  "how_tested_in_baseline_A": "tests/test_optim.py imports and exercises the harness' helper/verification surface in-process: 31 references including _verify_constrained_collection (L863, L872, L882, L891, L901, L911), _validate_out_dir_location (L1295), _snapshot_root (L1393), _git_commit/_establish_provenance (L1463, L1861), _sha256_of (L1594), stage2 post-hash ordering (L1654), v51 M1C Defect B sites (L1742-L1861), plus L2155/L2171/L2189. These tests ran green within baseline A (106 passed / 1 skipped).",
+  "simulation_boundary": "The harness' GA executions (stage1/stage2/stage3) are optimiser simulations. Stage 0 does NOT explicitly require running them, and the user's Stage-0 boundary prohibits optimiser simulations beyond what Stage 0 requires. The 1C harness behaviour is therefore recorded here by: (a) the CLI/stage interface (above, --help exit 0, no side effects), (b) the helper-level test coverage just executed green in baseline A, and (c) the preserved 1C run captures (cyberpunk_tcg_1c_stage1, _stage1_verified, _stage2, _stage3) hashed in evidence_1c_hashes_pre.json and defensively copied into snapshot/. This is recorded as an interpretation; if the user requires actual stage1/stage2/stage3 re-execution at Stage 0, that is a new instruction and would be reported separately.",
+  "interpretation_flag": "RECORDED AS INTERPRETATION \u2014 'record behaviour' satisfied without running GA simulations, consistent with the strict Stage-0 boundary."
+}

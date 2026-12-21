@@ -1,0 +1,28 @@
+{
+  "record": "NullEffects.unimplemented_plays counter behaviour \u2014 Stage-0 historical baseline recording",
+  "recorded_at": "2026-12-21T10:35:33.148827+00:00",
+  "source": "src/ctcg/engine/effects.py L6-L16 (verbatim behaviour): class NullEffects defines class attribute `unimplemented_plays = 0`; `on_play(self, game, player, inst)` increments it (`self.unimplemented_plays += 1`) iff `inst.card.rules_text` is non-empty; on_call/on_attack/on_defeated are no-ops.",
+  "wiring": {
+    "instantiation": "src/ctcg/engine/game.py L117: `self.effects = NullEffects()` \u2014 the ONLY effects object created anywhere in src/ or tests/ (grep-confirmed: no other `.effects =` assignment; card abilities are consulted directly via the ABILITIES registry at game.py L335-L348, not via this object).",
+    "on_play_call_sites": [
+      "game.py L695 (play_unit \u2014 Unit plays)",
+      "game.py L704 (play_gear \u2014 Gear plays)",
+      "game.py L732 (_play UNIT branch \u2014 duplicate Unit path)",
+      "game.py L747 (_play_legend \u2014 Legend plays: fires for V - Corporate Exile and Goro Takemura - Hands Unclean, both have non-empty rules_text)"
+    ],
+    "routes_without_on_play": [
+      "game.py L706-L721 (play_program \u2014 NO effects.on_play call; Program plays never increment the counter)",
+      "game.py L736-L737 (_play PROGRAM branch routes to play_program)"
+    ]
+  },
+  "observed_behaviour": {
+    "increments_only": "on_play with non-empty rules_text",
+    "fires_for_unimplemented_legends": true,
+    "fires_for_fully_implemented_cards": true,
+    "note": "The increment depends only on the presence of printed rules_text, NOT on whether the card's mechanics are implemented; a fully-implemented card with rules_text increments the counter exactly like an unimplemented one.",
+    "never_read": "True \u2014 repo-wide grep finds `unimplemented_plays` only at effects.py L8 (definition) and L12 (increment); no source file and no test reads it.",
+    "misses": "Program plays and any dispatch route that does not call effects.on_play."
+  },
+  "plan_reference": "milestone_2_plan_v1.md \u00a74 Stage 0 item 4 (L608-L620) and \u00a78 Stage-0 acceptance (L867-L871)",
+  "status": "RECORDED AS HISTORICAL BASELINE EVIDENCE ONLY. Explicitly NOT a valid no-op detector and NOT a competitive-evaluation gate; the F14 execution gate is earned by the R23/R24 coverage machinery, not by this counter. This is a Stage-0 recording of the counter's existing behaviour, not a dispatch-system redesign."
+}

@@ -1,0 +1,97 @@
+{
+  "record": "Milestone 2 \u2014 Stage 0 capture (baseline + provenance + coverage)",
+  "recorded_at": "2026-12-21T10:45:31.450802+00:00",
+  "plan": "milestone_2_plan_v1.md (untracked, SHA-256 9262979bdd21f8a44bffd76cf293d50b455e175a372424b14ff720e817698fdd)",
+  "stage_0_scope": "Stage 0 ONLY: baseline capture and provenance. No Stage 1 work; no source/CSV/card-data changes; no deck-file modification; no Git-history alteration; no optimiser simulations beyond what Stage 0 requires (see harness_behaviour.json interpretation flag).",
+  "git_state_pre": {
+    "head_commit": "f568da38f445f63bb3fca935c217358037306ead",
+    "head_log": "f568da38f445f63bb3fca935c217358037306ead 2026-12-20 23:50:58 +0100 Add complete Cyberpunk TCG Optimizer project brief",
+    "tracked_file_count": 438,
+    "status_porcelain": "?? data/decks/bob-champion.json\n?? data/training_data/\n?? milestone_2_plan_v1.md",
+    "note": "No modified tracked files: for every tracked file, working-tree content == committed blob content, so git HEAD gives committed identity and the snapshot gives outside-tree content."
+  },
+  "provenance_method": "Route (b) of plan \u00a77 \u2014 verified snapshot directory OUTSIDE the working tree (snapshot/ + snapshot_manifest.json, 161 named files, 0 copy mismatches) \u2014 complemented by git commit identity (f568da38) of all tracked files. Route (a) alone would require a new commit, which the Stage-0 boundary forbids; the combined route satisfies \u00a77 and S7 ('no pre-change identity \u2192 implementation does not begin') for Stage 1.",
+  "snapshot": {
+    "dir": "C:\\Users\\spenc\\AppData\\Local\\Temp\\opencode\\cyberpunk_tcg_m2_stage0\\snapshot",
+    "manifest": "C:\\Users\\spenc\\AppData\\Local\\Temp\\opencode\\cyberpunk_tcg_m2_stage0\\snapshot_manifest.json",
+    "file_count": 161,
+    "verification_mismatches": 0
+  },
+  "baseline_a_optimiser_suite": {
+    "command": ".venv\\Scripts\\python.exe -m pytest tests/test_optim.py -q -rs   (exact plan L81 command; workdir c:\\source\\CyberpunkTCGOptimizer)",
+    "env_note": "TEMP/TMP redirected to C:\\Users\\spenc\\AppData\\Local\\Temp\\opencode\\pytest_tmp because the default pytest temp root contained a corrupted ACL'd 'pytest-current' reparse point that made pytest teardown raise PermissionError. No test code or result affected.",
+    "run_1": {
+      "exit_code": 1,
+      "outcome": "ALL TESTS GREEN (79 dots + 1 's' shown, i.e. 106/107 reached) but pytest FAILED AT TEARDOWN with PermissionError on the stale 'pytest-current' symlink (ACL UnauthorizedAccessException; cmd /c rmdir also Access-denied), so the final summary line never printed and exit code was 1. Not a test failure.",
+      "output": "test_output_optim.txt (run 2 overwrote; see report \u00a7A.3)"
+    },
+    "run_2": {
+      "exit_code": 0,
+      "collected": 107,
+      "passed": 106,
+      "failed": 0,
+      "skipped": 1,
+      "summary_line": "106 passed, 1 skipped in 412.64s (0:06:52)",
+      "skipped_detail": "tests\\test_optim.py:1423 \u2014 'cannot create symlink in this environment: [WinError 1314] A required privilege is not held by the client' (test_snapshot_root_resolution_4). Environment-privilege skip, pre-existing.",
+      "output": "test_output_optim.txt"
+    },
+    "f16_note": "107 is historical context only (F16), not a gate. Actual: 107 collected = 106 passed + 1 skipped."
+  },
+  "baseline_b_full_repository_suite": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q -rs   (testpaths=['tests'] from pyproject.toml; workdir c:\\source\\CyberpunkTCGOptimizer)",
+    "env_note": "Same TEMP/TMP redirect as baseline A.",
+    "run_1_note": "A first background launch died silently (no process, no output file; shell-stream log empty). Discarded; not a test result.",
+    "run_2": {
+      "exit_code": 0,
+      "collected": 362,
+      "passed": 360,
+      "failed": 0,
+      "skipped": 2,
+      "summary_line": "360 passed, 2 skipped in 418.62s (0:06:58)",
+      "skipped_detail": [
+        "tests\\test_optim.py:1423 \u2014 symlink privilege (WinError 1314), same as baseline A",
+        "tests\\test_ui.py:153 \u2014 'jsdom not installed (cd tests/ui && npm install)'"
+      ],
+      "output": "test_output_full.txt"
+    }
+  },
+  "harness_behaviour": "harness_behaviour.json (CLI/stage interface recorded via --help exit 0; helper-level tests exercised green within baseline A; GA stage executions NOT run \u2014 interpretation flag recorded; preserved 1C run captures hashed in evidence_1c_hashes_pre.json)",
+  "r23_before_report": "ability_coverage_before.json \u2014 90-entry ABILITIES registry; V - Corporate Exile: unregistered; Goro Takemura - Hands Unclean: unregistered; Deadman Transmitter: stub (0 abilities; replacement effect implemented in game.py L867-868); Mantis Blades: stub (0 abilities)",
+  "unimplemented_plays_record": "unimplemented_plays_record.json \u2014 NullEffects counter behaviour recorded as HISTORICAL BASELINE EVIDENCE ONLY; not a no-op detector, not a competitive-evaluation gate",
+  "protected_files": {
+    "verified_before_and_after": "14/14 byte-identical (0 mismatches), 35/35 1C evidence files intact",
+    "bob_champion_json": {
+      "path": "data/decks/bob-champion.json",
+      "sha256": "28cebc0396ca2d2b020dc89888ea894aa148e15d6d0ffd3d5b40286077268603",
+      "size_bytes": 1081,
+      "git_status": "untracked (?? in git status --porcelain, before AND after)",
+      "byte_identical": true,
+      "note": "The earlier claim of byte-identity against the 1C snapshot could not be checked \u2014 cyberpunk_tcg_1c_snapshot contains only src/ctcg/optim/* (no decks dir). The verifiable claim is before/after self-hash identity, which holds."
+    },
+    "csvs_read_only_guard": "data/Legend.csv, data/Unit.csv, data/Gear.csv, data/Program.csv \u2014 all 4 unchanged",
+    "genome_py_regression_guard": "src/ctcg/optim/genome.py \u2014 unchanged"
+  },
+  "evidence_index": {
+    "dir": "C:\\Users\\spenc\\AppData\\Local\\Temp\\opencode\\cyberpunk_tcg_m2_stage0",
+    "files": [
+      "ability_coverage_before.json (7189 B)",
+      "evidence_1c_hashes_pre.json (6469 B)",
+      "git_state_pre.json (394 B)",
+      "harness_behaviour.json (3679 B)",
+      "protected_hashes_pre.json (1947 B)",
+      "repo_hashes_pre.json (110952 B)",
+      "snapshot_manifest.json (59949 B)",
+      "test_output_full.txt (1135 B)",
+      "test_output_optim.txt (707 B)",
+      "unimplemented_plays_record.json (2539 B)"
+    ]
+  },
+  "stage0_acceptance_checklist": {
+    "both_baselines_recorded": true,
+    "pre_change_identity_established": true,
+    "bob_champion_untracked_and_byte_identical": true,
+    "before_coverage_report_naming_2_unregistered_legends_and_2_stubs": true,
+    "unimplemented_plays_recorded_as_historical_evidence": true,
+    "no_stage1_started": true
+  }
+}
