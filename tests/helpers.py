@@ -16,11 +16,16 @@ def get_db():
     return _DB
 
 
-def mk(name, ctype=CardType.UNIT, cost=1, power=1, keywords=(), traits=(), sell_tag=None, colour=Colour.RED):
+def mk(name, ctype=CardType.UNIT, cost=1, power=1, keywords=(), traits=(), sell_tag=None, colour=Colour.RED,
+       eddie_symbol=True):
+    """Synthetic test card. `eddie_symbol` defaults True so cards stand in for spendable Eddie
+    resources (sold into the Eddies area / Legends) exactly as before; pass False to model a
+    card without the symbol."""
     return Card(card_id=name.lower(), full_name=name, name=name, subtitle="", card_type=ctype,
                 image_id="", image_file="", cost=cost, ram_value=1, ram_colour=colour,
                 power=power, traits=tuple(traits), keywords=tuple(keywords), rules_text="",
-                sell_tag=(ctype in (CardType.GEAR, CardType.PROGRAM)) if sell_tag is None else sell_tag)
+                sell_tag=(ctype in (CardType.GEAR, CardType.PROGRAM)) if sell_tag is None else sell_tag,
+                eddie_symbol=eddie_symbol)
 
 
 def table(seed=3, first=0):

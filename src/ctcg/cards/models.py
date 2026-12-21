@@ -35,6 +35,7 @@ class Card:
     keywords: tuple[str, ...]
     rules_text: str
     sell_tag: bool = False
+    eddie_symbol: bool = False
     verified: bool = False
     raw: dict = field(default_factory=dict, compare=False, hash=False, repr=False)
 
@@ -49,10 +50,17 @@ class Card:
         return self.sell_tag and self.card_type != CardType.LEGEND     # Legends are never in hand
 
     @property
+    def can_pay_while_face_down(self) -> bool:
+        """A Legend is spent for 1 Eddie while face-down (its default state in the Legends area),
+        and any card bearing the Eddie symbol may be spent while face-down (e.g. in the Eddies
+        area after being sold)."""
+        return self.card_type == CardType.LEGEND or self.eddie_symbol
+
+    @property
     def can_pay_while_face_up(self) -> bool:
-        """Every Legend carries the Eddie symbol, so it can be spent for 1 Eddie, face-down or face-up.
-        (Separate from sell_tag; if the data later gains a column for it, switch to that.)"""
-        return self.card_type == CardType.LEGEND
+        """Spending a face-up card shows it, so only the Eddie symbol (CSV `eddie_symbol` column)
+        allows it. Independent of sell_tag, which only gates selling from hand."""
+        return self.eddie_symbol
 
     def __deepcopy__(self, memo):  # cards are immutable; share them when cloning game states
         return self

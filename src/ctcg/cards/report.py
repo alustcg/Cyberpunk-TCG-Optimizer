@@ -15,7 +15,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Loaded {len(db)} cards from {data_dir}")
     for t, n in Counter(c.card_type.value for c in db.cards.values()).items():
         print(f"  {t:8} {n}")
-    issues = validate_cards(db, data_dir.parent)
+    exp_file = data_dir / "eddie_expectations.json"
+    issues = validate_cards(db, data_dir.parent, exp_file if exp_file.is_file() else None)
     for sev in ("error", "warning", "info"):
         for i in (x for x in issues if x.severity == sev):
             print(i)

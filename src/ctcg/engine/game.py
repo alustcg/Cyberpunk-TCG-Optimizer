@@ -284,7 +284,7 @@ class Game:
         ps = self.players[p]
         if cost <= 0:
             return [Payment()]
-        ready_e = sum(1 for e in ps.eddies if not e.spent)
+        ready_e = sum(1 for e in ps.eddies if not e.spent and e.inst.card.eddie_symbol)   # only the Eddie symbol is spendable
         fd_unknown = [i for i, s in enumerate(ps.legends) if not s.spent and not s.face_up and not s.known and i != exclude_slot]
         fd_known = [i for i, s in enumerate(ps.legends) if not s.spent and not s.face_up and s.known and i != exclude_slot]
         fu = [i for i, s in enumerate(ps.legends)
@@ -308,7 +308,7 @@ class Game:
         ps = self.players[p]
         left = pay.eddies
         for e in ps.eddies:
-            if left and not e.spent:
+            if left and not e.spent and e.inst.card.eddie_symbol:      # only a symbol card can be an Eddie
                 e.spent = True
                 left -= 1
         assert left == 0, "payment exceeds ready Eddies"

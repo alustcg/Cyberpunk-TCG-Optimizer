@@ -140,6 +140,7 @@ def load_cards(data_dir: str | Path, image_dir: str | Path | None = None) -> Car
                     keywords=_keywords(row.get("current_keywords", "")),
                     rules_text=(row.get("current_rules_text") or "").strip(),
                     sell_tag=bool(_bool(row.get("sell_tag", ""))),
+                    eddie_symbol=bool(_bool(row.get("eddie_symbol", ""))),
                     verified=verified, raw=dict(row),
                 )
                 if card.card_id in db.cards:

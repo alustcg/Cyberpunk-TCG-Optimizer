@@ -18,11 +18,12 @@ def db():
     return load_cards(DATA)
 
 
-def mk(name, ctype=CardType.UNIT, cost=1, power=1, keywords=(), sell_tag=None):
+def mk(name, ctype=CardType.UNIT, cost=1, power=1, keywords=(), sell_tag=None, eddie_symbol=True):
     return Card(card_id=name.lower(), full_name=name, name=name, subtitle="", card_type=ctype,
                 image_id="", image_file="", cost=cost, ram_value=1, ram_colour=Colour.RED,
                 power=power, traits=(), keywords=tuple(keywords), rules_text="",
-                sell_tag=(ctype in (CardType.GEAR, CardType.PROGRAM)) if sell_tag is None else sell_tag)
+                sell_tag=(ctype in (CardType.GEAR, CardType.PROGRAM)) if sell_tag is None else sell_tag,
+                eddie_symbol=eddie_symbol)
 
 
 def fresh(db, seed=3, first=0):
