@@ -6,3 +6,4 @@
 .coverage
 htmlcov/
 /src/ctcg.egg-info/
+*.deck
