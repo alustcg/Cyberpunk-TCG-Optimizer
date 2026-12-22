@@ -1,0 +1,21 @@
+{
+  "version": "supplied-3.2-baseline (real, dated — from the supplied Brief §3.2; Amd-5: unverified, no invented source URL, no derived records)",
+  "format": null,
+  "superseded_by": null,
+  "entries": [
+    {
+      "record_id": "SUPPLIED-32-BASELINE",
+      "identity": "supplied-baseline-32",
+      "status": "legal",
+      "effective_date": "2026-10-28",
+      "announced_on": "2026-10-28",
+      "source": {
+        "description": "Supplied §3.2 tournament-legality baseline, as stated in the in-repo project brief 'CYBERPUNK TCG OPTIMIZER COMPLETE PROJECT BRIEF', §3.2 'Existing tournament legality policy' (L300-315): supplied policy from the Cyberpunk TCG Tournament Rules, section B, Current Card Bans & Restrictions, dated October 28, 2026, last synced November 10, 2026. Not independently verified; no external source URL is cited.",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "unverified",
+        "retrieved_on": "2026-11-10"
+      },
+      "rationale": "Baseline ruling: no card printed in an official expansion is currently banned or restricted. [ALPHA] kit cards are illegal except Saburo Arasaka - Stubborn Patriarch (a029), Goro Takemura - Hands Unclean (a030), Yorinobu Arasaka - Embracing Destruction (a031). Test prints are illegal. Cards marked N or otherwise designated NOT LEGAL (e.g. staff cards) are illegal. A textless version becomes legal only once a card with an identical name and subtitle has been printed in an official expansion (current example: Rebecca - Having a Moment). This is a single dated baseline record per Amd-5; per-card exceptions are stated in the rationale, not modelled as invented per-card records."
+    }
+  ]
+}

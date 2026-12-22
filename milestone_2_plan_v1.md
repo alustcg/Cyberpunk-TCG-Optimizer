@@ -24,12 +24,34 @@ UI, MCTS/Learned agents, strategy-discovery, or reporting milestones. No require
 or approximated; anything not fully deliverable in-scope is recorded as an unresolved question
 (§10) or a stop condition (§9), never silently dropped.
 
+**Amendment status.** This document (v1) has been amended **in place** after it was written, to
+incorporate the final BD-1 (five D5 legality errors incl. `TournamentPolicyMissingError.reason`),
+BD-2 (the four-value verification domain and `derived` obligations), BD-3 (context behaviour)
+decisions and the resolver-ordering clarification. Amended or added text is tagged inline with
+an `**[Amd-N]**` marker (chosen to avoid colliding with the §10 assumption labels A1–A5); the
+convention, the full amendment log, and the SHA-256 of the pre-amendment document are recorded
+in **§12** (new). No amendment weakens, silently removes, or reinterprets an existing
+requirement; unmarked v1 text stands as written. The amendments are plan-only and are **not**
+implementation-handoff approval.
+
 ---
 
 ## 0. Confirmed facts (basis for this plan)
 
 These are verified against the tree at planning start (HEAD `f568da38`, clean except the
 untracked `data/decks/bob-champion.json`, which stays untouched):
+
+**[Amd-9 — deck-file reconciliation to the verified current state.]** The tree has since
+moved to HEAD `e4c16f0` ("Update README and remove retired champion deck files"), so the
+planning-time state above is **stale** with respect to deck files. Verified now:
+`data/decks/` is an **empty directory** (zero files); `data/decks/bob-champion.json`
+**no longer exists**; the retired champion deck files (`bob3-champion.json`,
+`newrun-champion.json`, `opt-champion.json`) were **removed by commit `e4c16f0`**. Every
+`bob-champion.json` reference elsewhere in this plan is therefore amended to the current
+state (each site carries the **[Amd-9]** marker). **Binding invariant:** under this
+milestone **no deck file** is created, restored, modified, staged, or committed;
+`data/decks/` remains without deck files; the retired champion deck files **must not be
+restored**.
 
 - **CSV columns** (all four files): `card_name, card_type, image_id, image_file, eddie_symbol,
   sell_tag, cost_eddies, ram_value, power, ram_colour, current_traits, current_keywords,
@@ -160,7 +182,10 @@ untracked `data/decks/bob-champion.json`, which stays untouched):
   unchanged.
 - **No silent legality repairs/fallbacks**: a banned/restricted card is never silently dropped,
   substituted, or "repaired into legality." Either it is legally present (per the applicable
-  policy) or the operation raises a **typed error** / reports a specific issue.
+  policy) or the operation raises a **typed error** / reports a specific issue. (In the
+  legality/policy context, the applicable typed errors are the **D5 set named in R22a**;
+  applying an unverified policy in the tournament context is **not** a sixth error type — it is
+  governed by the context rules of R22b **[Amd-1]**.)
 - **Original registered card pool preserved** through sideboarding (0–7, no Legends, no new
   cards, no loss/duplication).
 - **`eddie_symbol` ≠ `sell_tag`**: two independent fields; never interchangeable.
@@ -272,11 +297,15 @@ tests (§6).
   status transitions.
 - **R13.** Statuses supported: `legal`, `banned`, `restricted` (copy-limited), `not-yet-legal`,
   `not-legal-for-format`, `superseded`/inactive — reflecting authoritative policy, **no invented
-  categories**. A status change is a **historical event**, never a silent overwrite.
+  categories**. A status change is a **historical event**, never a silent overwrite. A status
+  value outside this exact six-value domain is rejected with `LegalityStatusError` (R22a)
+  **[Amd-1]**.
 - **R14.** **NCMW 1–3 Heat** (the user-corrected range — **not 0–5**): store current Heat, every
   historical Heat change, rationale + source per change, review dates/outcomes where published,
   distinguish an announced review expectation from a confirmed legality change, and never present
   a return as guaranteed. Heat is a confidence/review indicator, **not** a card-strength score.
+  A Heat value outside {1,2,3} (e.g. `0` or `4`) is rejected with `HeatOutOfRangeError` (R22a)
+  **[Amd-1]**.
 - **R15.** **Bans vs. copy restrictions**: support both; copy limits are configurable by format
   and effective date. Enforcement is placed at the **actual, verified** chokepoints (F12 — the
   GA delegation to `legal_pool` is real for *pool* selection but **not** for Legend selection):
@@ -300,11 +329,22 @@ tests (§6).
   - **simulation**: `sim.match.play_match` / `optim.optimiser.evaluate_task`.
   **Explicit legal contexts (F13)** — enforcement is driven by a typed context, never by
   defaulted parameters: **tournament** (requires a legality policy; a tournament workflow whose
-  policy/context is missing raises a **typed error** — it never silently degrades to
-  structural-only), **casual-unrestricted** (all cards allowed; legality reported, not enforced),
-  and **structural-only** (RAM/size/copy checks; **test/legacy use only**, its results are
-  labelled structural-only and **never presented as tournament-legal**). Existing structural
-  tests keep working via the structural-only context, explicitly. **No legality bypass via
+  policy/context is missing, or for which no applicable **verified** record exists after the
+  R22b resolver ordering, raises `TournamentPolicyMissingError` carrying the machine-readable
+  `reason` — `NO_APPLICABLE_RECORD` or `NO_VERIFIED_RECORD` (R22a) — it never silently degrades
+  to structural-only), **casual-unrestricted** (all cards allowed; legality reported, not
+  enforced; **does not fail merely because tournament policy is absent** — cards are allowed and
+  the policy's verification status is disclosed **[Amd-3]**),
+  and **structural-only** (RAM/size/copy checks; **test/legacy use only**; it is **independent of
+  tournament policy**, performs structural checks only, and its results are labelled
+  structural-only and **never presented as tournament-legal**). Existing structural
+  tests keep working via the structural-only context, explicitly. These three context behaviours
+  apply **consistently across all six enforcement surfaces** — (1) pool construction
+  (`deckgen.legal_pool`/`random_deck`), (2) GA mutation/crossover/repair (incl. the `genome.mutate`
+  Legend op), (3) `deck.validate_deck`, (4) `deckio` **import**, (5) the
+  **tournament-submission** export, and (6) simulation (`sim.match.play_match`/
+  `optim.optimiser.evaluate_task`) — as enumerated in R15/F12, §4 Stage 3 and §6 (the plan's
+  surfaces underlying the **10-point bypass-matrix** invariant; §0 GA call graph) **[Amd-4]**. **No legality bypass via
   defaults** (F13): an optional parameter that defaults to "RAM-only" in a tournament code path is
   prohibited. If implementing full enforcement turns out to require changing the protected
   `genome.py` (e.g. a selection path that the scoped-`CardDB` design cannot cover), **stop and
@@ -335,6 +375,194 @@ tests (§6).
 - **R22.** Historical legality: a deck can be checked against the **exact policy in force on a
   given date**; a ban becoming effective does not erase historical legality; a future ban is not
   applied before its effective date (Brief §3.1, §3.4, §16).
+- **R22a. D5 legality error set (exactly five — no sixth type)** **[Amd-1].** The legality
+  subsystem raises **exactly five** D5 legality errors, each a subclass of the existing
+  `VersioningError` in the **existing** `src/ctcg/versioning/errors.py` (a **MODIFY** of that
+  Stage-2 file — no new `legality/` error package is created):
+  - **`PolicyConflictError`** — **contradictory applicable policy rulings** (a cross-record
+    condition), raised per the R22b ordering, even if one or more of the conflicting records is
+    itself `unverified`, `derived`, or `conflicting`;
+  - **`TournamentPolicyMissingError`** — tournament context after the R22b ordering, when no
+    applicable **verified** record exists; carries a **machine-readable `reason`** (a typed
+    discriminator, not just message text): **`NO_APPLICABLE_RECORD`** (no applicable policy
+    record exists for the requested identity/printing, format and date) or
+    **`NO_VERIFIED_RECORD`** (applicable records exist, but none is verified);
+  - **`LegalityStatusError`** — a legality status value outside the exact six-value R13 domain;
+  - **`HeatOutOfRangeError`** — an NCMW Heat value outside {1,2,3} (R14);
+  - **`PolicyEntryError`** — a policy **entry-field** validation failure (an entry's fields are
+    malformed/invalid: missing required field, ill-formed identity/status/copy-limit/date, or a
+    `SourceRecord` failing the R30/§3.2 source rules).
+  Applying an **unverified** policy is **not** a separate sixth error type: in the tournament
+  context it is subsumed by `TournamentPolicyMissingError` (reason `NO_VERIFIED_RECORD`), and in
+  the non-authoritative contexts it is governed by the labelled-provisional rules of R22b.
+- **R22b. Policy resolver ordering (binding, ordered)** **[Amd-2].** Resolving the legality ruling
+  for a requested identity/printing, format and date follows this **exact order**:
+  1. **Identify all applicable policy records** for the requested identity/printing, format and
+     date (effective-date window per R22; format per R17).
+  2. **Detect contradictory applicable policy rulings *before* filtering by verification
+     status.** Contradictory applicable rulings **must** raise `PolicyConflictError` (R22a),
+     **even if one or more** of the records is `unverified`, `derived`, or `conflicting` —
+     an applicable **verified** record that contradicts an applicable unverified/derived/
+     conflicting record is still a conflict.
+  3. A `SourceRecord` whose **own** verification status is `conflicting` must be **explicitly
+     surfaced** as such and **never treated as verified** (a per-record status, distinct from a
+     cross-record conflict — see step 5).
+  4. **Only after contradiction detection** does the resolver determine whether an applicable
+     **verified** record exists.
+  5. If none exists: in the **tournament** context, raise `TournamentPolicyMissingError` with
+     the **correct** reason (step 1 found no records → `NO_APPLICABLE_RECORD`; records exist but
+     none verified → `NO_VERIFIED_RECORD`). In the **casual-unrestricted** and
+     **structural-only** contexts the resolver may return **explicitly labelled provisional
+     results** where permitted (e.g. `derived`- or `unverified`-sourced rulings are allowed
+     **only** with their actual verification status disclosed — R22c; `structural-only` remains
+     independent of policy entirely).
+  6. **Conflation guard:** a `SourceRecord`'s own `conflicting` status (a per-record metadata
+     state) is **not** the same as a cross-record `PolicyConflictError` (a contradictory-rulings
+     condition). Both are surfaced explicitly; **neither is silently ignored**, and neither is
+     treated as verified.
+- **R22c. `derived` verification-status obligations** **[Amd-3].** The four-value
+  `verification_status` domain (`verified`, `unverified`, `derived`, `conflicting` — R30/§3.2)
+  is preserved exactly. `derived` is a **first-class** status with these binding obligations:
+  - `derived` records are eligible **only** for **explicitly labelled provisional results** in
+    the **casual-unrestricted** and **structural-only** contexts — **never** for authoritative
+    tournament results, and **never applied in the tournament context**;
+  - every use of a `derived` record **discloses its actual status** (`derived`) in the
+    result/report/run record — it is **never** represented as `verified` or as an authoritative
+    ruling, and is **never promoted** to verified by use, time, or context;
+  - a `derived` record's `derived_from` is **required and non-empty**, and is **preserved** in
+    the record and in any disclosure/provenance chain (consistent with §3.2:
+    `derived_from` non-empty **iff** status is `derived`);
+  - the per-record `conflicting` status is governed by R22b step 3/6 (surfaced, never treated
+    as verified, never conflated with a cross-record `PolicyConflictError`).
+- **R22d. Deck-rejection carrier — a distinct typed *result*, separate from the D5 policy-error
+  set** **[Amd-10].** Deck/card rejection is a **returned result value**, not a raised policy
+  error. A **new distinct type `DeckRejection`** (a plain dataclass in the new
+  `src/ctcg/legality` package) is the **only** carrier for banned / restricted / invalid-card /
+  structural rejections, with this exact field set:
+  - `category` — exactly one of the five R20 classifications
+    (`MECHANICALLY_INVALID | STRUCTURALLY_INVALID | TOURNAMENT_ILLEGAL | FORMAT_INCOMPATIBLE |
+    LEGAL_BUT_WEAK`);
+  - `reason_code` — a machine-readable code from the closed set {`UNKNOWN_CARD`, `BANNED_CARD`,
+    `NOT_YET_LEGAL`, `COPY_LIMIT_EXCEEDED`, `FORMAT_INCOMPATIBLE`, `SIZE_VIOLATION`,
+    `LEGEND_COUNT_VIOLATION`, `RAM_VIOLATION`} **[Amd-16]**;
+  - `offending_cards` — the specific cards, each as `(card_name, printing_or_None, reason_code)`;
+  - `context`, `format`, `as_of_date` — the request coordinates the rejection was evaluated under;
+  - `policy_record_ids` — the applicable policy record(s) the ruling was drawn from (provenance;
+    empty when the rejection is purely structural).
+  **Boundary vs. the D5 set (binding):** `DeckRejection` is a **data object, not an exception**,
+  and is **not** a sixth D5 error type — the R22a "exactly five / no sixth" invariant applies to
+  **raised error types only** and remains intact. Testable: (a) a banned card in the tournament
+  context yields `category=TOURNAMENT_ILLEGAL`, `reason_code=BANNED_CARD`, the card in
+  `offending_cards`; (b) an over-copy restriction yields `COPY_LIMIT_EXCEEDED` and the card is
+  **not** listed as `BANNED_CARD`; (c) a card absent from the `CardDB` yields `UNKNOWN_CARD` in
+  **every** context; (d) a card ruled `not-yet-legal` (R13) in the tournament context yields
+  `reason_code=NOT_YET_LEGAL` (distinct from `BANNED_CARD`), the card in `offending_cards`
+  **[Amd-16]**; (e) an instance check proves `DeckRejection` is **not** a subclass of any
+  D5 error, and the raised-D5-error set still contains exactly the five R22a names.
+- **R22e. `PolicyEntryError` scope — the R12 entry-field failures it covers, and the exclusions**
+  **[Amd-11].** `PolicyEntryError` (R22a) is raised for a policy **entry's field-level**
+  validation failures. Over the R12 field list, it covers exactly:
+  - **canonical identity** — missing or ill-formed;
+  - **printing/set identifiers** — ill-formed (a record claiming printing-specific applicability
+    without a well-formed printing/set identifier);
+  - **status** — the **field is missing** (a status *value* outside the six-value R13 domain is
+    **`LegalityStatusError`, not `PolicyEntryError`**);
+  - **affected formats** — empty, or containing an ill-formed format token;
+  - **announcement date / effective date** — ill-formed dates; effective date required for
+    applicability (missing → `PolicyEntryError`); ordering violation (effective earlier than
+    announcement);
+  - **superseded/removed date** — ill-formed, or earlier than the entry's effective date;
+  - **source & reference** — missing/empty for a non-synthetic record, or a `SourceRecord` that
+    fails the R30/§3.2 source rules (e.g. `derived_from` missing while status is `derived`, or
+    non-empty while status is not `derived`);
+  - **applicable copy limit** — non-integer, or non-positive where a limit is asserted;
+  - **review status** — ill-formed value;
+  - **related errata** — ill-formed reference;
+  - **historical status transitions** — missing/ill-formed transition dates or out-of-order dates,
+    or a transition structure missing required fields (a transition *status value* outside the
+    R13 six-value domain is **`LegalityStatusError`**, not `PolicyEntryError`).
+  **Exclusions (binding):** `HeatOutOfRangeError` (Heat outside {1,2,3}), `LegalityStatusError`
+  (status value domain), `PolicyConflictError` (cross-record contradiction) and
+  `TournamentPolicyMissingError` (resolution-time absence) are **never** raised as
+  `PolicyEntryError`. Testable: one assertion per failure class naming the exact expected type —
+  e.g. ill-formed effective date → `PolicyEntryError`; status `"legendary"` →
+  `LegalityStatusError`; Heat 0 → `HeatOutOfRangeError`; missing status field →
+  `PolicyEntryError`; `derived` record with empty `derived_from` → `PolicyEntryError`.
+- **R22f. Same-ruling records — non-ruling metadata differences do NOT conflict** **[Amd-12, Amd-15].**
+  A `PolicyConflictError` is defined **strictly over the ruling**: two applicable records for the
+  same (identity|printing, format, date window) conflict **iff** they disagree on the asserted
+  **status and/or copy limit**. Records asserting the **same ruling** (same status, same copy
+  limit) that differ **only in non-ruling metadata** — different rationale, different
+  source & reference, different announcement dates, different review status, different historical
+  transition lists — create **no** `PolicyConflictError`. The resolver then applies R22b step 4
+  (select an applicable **verified** record); when several such records exist it selects
+  **exactly one representative record** by this **deterministic precedence** **[Amd-15]**:
+  1. **latest applicable `effective_date`**;
+  2. on tie, **latest `announced_on` date**;
+  3. on further tie, **stable canonical `record_id` ordering — lexicographically ascending** —
+     as the final tie-breaker.
+  The selection **must be independent** of JSON declaration order, file ordering, dictionary
+  iteration order, and platform. **All applicable records and their provenance are preserved** —
+  no record is merged or silently discarded and no conflicting source information is lost; the
+  selected record is the **representative resolution** (named in the R22g `provenance`), and the
+  other applicable same-ruling records remain **traceable**. **Contradictory rulings retain the
+  existing R22b behaviour**: the contradiction is detected **before** verification-status
+  filtering and `PolicyConflictError` is raised (unchanged). Testable: (a) two applicable
+  records, same status + copy limit, different rationale and source → resolution **succeeds**
+  (no `PolicyConflictError`) and yields that ruling; (b) same identity, one `legal` and one
+  `banned` → `PolicyConflictError`; (c) same status but copy limit 1 vs 2 →
+  `PolicyConflictError` (copy limit **is** ruling content); (d) two applicable same-ruling
+  records with **equal** `effective_date` and **equal** `announced_on` → the record with the
+  lexicographically smaller `record_id` is the selected representative; (e) a fixture set of
+  applicable same-ruling records with equal dates, its declaration order **reversed**, produces
+  **exactly the same** selected resolution (selection is order-independent); (f) contradictory
+  rulings → `PolicyConflictError` **regardless of the records' verification status**
+  (unverified/derived/conflicting records conflict just as verified ones do). This
+  **preserves** the R22b contradiction definition; nothing in R22b step 2 is re-interpreted.
+- **R22g. Provisional disclosure — one consistent result structure, never represented as
+  verified** **[Amd-13].** The resolver returns **one** result type `LegalityResolution`
+  (dataclass) for **both** authoritative and provisional results, with this exact field set:
+  - `status` (six-value R13 domain) and `copy_limit` (nullable int) — the ruling;
+  - `verification_status` — the chosen record's four-value R30 status
+    (`verified`/`unverified`/`derived`/`conflicting`);
+  - `provenance` — the chosen record's ID(s) + its source & reference;
+  - `derived_from` — the derivation chain, **non-empty iff** `verification_status == derived`
+    (R22c preserved), else empty;
+  - `context`, `format`, `as_of_date`;
+  - `authoritative: bool` — **True iff** `context == tournament` **and**
+    `verification_status == verified`; otherwise **False**.
+  **Binding invariants (each testable):** (1) any `LegalityResolution` with
+  `verification_status != verified` has `authoritative == False` and is labelled provisional in
+  **every** user-facing output (run record, UI, export) — no code path may serialise a
+  resolution with `verification_status` omitted, elided, or rewritten to `verified`;
+  (2) `derived_from` non-empty **iff** status is `derived`; (3) the tournament context **never
+  returns** a non-verified resolution — per R22b step 5 it raises
+  `TournamentPolicyMissingError` instead — so every `LegalityResolution` with
+  `context == tournament` necessarily has `verification_status == verified`; (4) a
+  `verification_status == conflicting` record is never the `provenance` of an
+  `authoritative == True` resolution.
+- **R22h. Import boundary — where `TournamentPolicyMissingError` originates and how it
+  propagates through deck import without silent conversion** **[Amd-14].**
+  - **Origin:** raised **only** by the R22b step-5 resolver path (the `LegalityService`
+    resolution) in the **tournament** context; it is the **sole** origin of that error type.
+  - **Propagates unchanged through the import boundary:** when a deck is imported via the
+    `deckio` import boundary (`load_decks`/`deck_from_dict`) in the **tournament** context and
+    resolution fails, `TournamentPolicyMissingError` is **propagated unchanged (same type, same
+    `reason`)** to the caller. The import gate **must not** catch and convert it into a
+    `STRUCTURALLY_INVALID` structural rejection, into a `DeckRejection` (R22d), or into any
+    repair/continue path — a **policy-level absence is not a structural deck defect**, and silent
+    conversion would disguise a missing policy as a deck problem.
+  - **Non-tournament import proceeds:** in **casual-unrestricted** and **structural-only**
+    contexts no applicable verified record is **required**; import proceeds, structural checks
+    apply (structural failures yield a `DeckRejection` per R22d), and the result is labelled with
+    its context and the policy's verification status (R22g) — never presented as
+    tournament-legal.
+  Testable: (a) tournament-context import with missing policy → `TournamentPolicyMissingError`
+  with the correct `reason` is **raised**, and is neither a `DeckRejection` nor
+  `STRUCTURALLY_INVALID`; (b) the **same deck** imported in casual-unrestricted succeeds and is
+  labelled casual with verification status disclosed; (c) a structural violation in
+  casual-unrestricted yields a `DeckRejection` with `category=STRUCTURALLY_INVALID` (proving the
+  two failure channels are distinct).
 
 ### 2.4 Ability coverage & no-silent-no-op (Brief §2.1, §16; 1C decisions)
 - **R23.** A **declarative ability-coverage specification** + **coverage auditor**. For every
@@ -443,7 +671,15 @@ tests (§6).
   **must not silently alter authoritative legality**. Externally sourced updates are **inspected and
   approved by the user before affecting active project data**, unless an explicitly configured
   auto-update policy authorizes otherwise (Brief §12.6). The §3.2 `supplied_policy.json` record
-  carries real, published source dates (Oct 28 2026, synced Nov 10 2026) and `verified=true`.
+  carries real, published source dates (Oct 28 2026, synced Nov 10 2026). **[Amd-5 — correction of
+  v1's `verified=true` claim:]** the supplied policy's `SourceRecord` has
+  `verification_status =` **`unverified`** — it is based **only on the supplied Brief (§3.2)**,
+  cites **no invented source URL** (its reference is the in-repo Brief document
+  `docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md`, §3.2; no external
+  `source_url` is asserted), and contains **no `derived` records**. It is presented as
+  unconfirmed/unverified (per R30's unverified-update rule) and, in the tournament context, it
+  therefore does **not** satisfy the "applicable verified record" test of R22b — that is the
+  expected, honest behaviour, not a defect to be hidden.
 - **R31.** **Separate-but-connected systems** (Brief §12.1, §18.4): rules/mechanics, tournament
   legality, (future) strategic knowledge, and (future) change-impact analysis remain **distinct
   systems that exchange information but are never collapsed into one set of hardcoded card
@@ -519,7 +755,12 @@ three versioned concerns; `legality` consumes them.
   `RulesetVersion` each **carry a `SourceRecord`** (single canonical source type). `unverified` and `derived` records are non-authoritative and
   must not be applied as verified evidence; `conflicting` records must be surfaced explicitly as
   conflicts and must not be silently ignored or treated as verified. None of these statuses may
-  silently alter authoritative legality (R30, Brief §12.6).
+  silently alter authoritative legality (R30, Brief §12.6). **[Amd-3:]** `derived` is a
+  first-class member of this domain — its full obligations (labelled-provisional eligibility in
+  casual-unrestricted/structural-only only, never tournament; status disclosure; required
+  non-empty `derived_from`, preserved; never promoted or represented as verified) are R22c; the
+  per-record `conflicting` status is distinct from the cross-record `PolicyConflictError`, and
+  both must be surfaced (R22b steps 3 and 6).
 
 ### 3.3 NCMW model — `src/ctcg/legality/ncmw.py` (new)
 - `NcmwEntry` = identity, current_heat ∈ {1,2,3} (**not 0–5**, R14), status (legal/banned/
@@ -531,18 +772,35 @@ three versioned concerns; `legality` consumes them.
 - Distinguishes an **announced review expectation** from a **confirmed legality change** (R14).
 
 ### 3.4 Legality service — `src/ctcg/legality/service.py` (new)
-- **Legal context (typed, F13)**: `LegalityContext` ∈ **tournament** (requires an explicit
-  legality policy + format + as-of date; a tournament workflow whose policy/context is missing
-  raises a **typed error** — it **never** silently degrades to structural-only) |
-  **casual-unrestricted** (all cards allowed; legality reported, not enforced) |
-  **structural-only** (RAM/size/copy checks; **test/legacy use only**; its results are labelled
-  structural-only and **never presented as tournament-legal**). **No parameter in a tournament
-  code path may default to "RAM-only"** (F13).
+- **Legal context (typed, F13)** **[Amd-1/Amd-4]**: `LegalityContext` ∈ **tournament** (requires an
+  explicit legality policy + format + as-of date; a tournament workflow whose policy/context is
+  missing — or for which the **R22b resolver ordering** finds no applicable **verified** record —
+  raises **`TournamentPolicyMissingError`** with `reason` `NO_APPLICABLE_RECORD` or
+  `NO_VERIFIED_RECORD` (R22a) — it **never** silently degrades to structural-only) |
+  **casual-unrestricted** (all cards allowed; legality reported, not enforced; **does not fail
+  merely because tournament policy is absent** — the policy's verification status is disclosed) |
+  **structural-only** (RAM/size/copy checks; **test/legacy use only**; **independent of
+  tournament policy**; its results are labelled structural-only and **never presented as
+  tournament-legal**). **No parameter in a tournament code path may default to "RAM-only"** (F13).
+- **Resolver** (R22b **[Amd-2]**) implements the exact order: (1) identify all applicable records
+  for the requested identity/printing, format and date; (2) detect contradictory applicable
+  rulings **before** verification-status filtering → `PolicyConflictError` (R22a), even if one or
+  more of the records is `unverified`/`derived`/`conflicting`; (3) surface any per-record
+  `conflicting` status, never treating it as verified; (4) only then select an applicable
+  **verified** record; (5) else `TournamentPolicyMissingError` (tournament) or a **labelled
+  provisional** result (casual-unrestricted/structural-only, per R22c for `derived`);
+  **success returns a `LegalityResolution`** (R22g **[Amd-13]**) — ruling + `verification_status`
+  + `provenance` + `derived_from` + `authoritative` — and a non-verified ruling is always
+  `authoritative == False`, never represented as verified.
 - `LegalityService(context, policy, ruleset, as_of_date, format)` →
-  - `is_legal(identity|printing, format) -> Status`
+  - `is_legal(identity|printing, format) -> LegalityResolution` — the R22g structure: ruling
+    (`status`/`copy_limit`) + `verification_status` + `provenance` + `derived_from` +
+    `authoritative`; a non-verified resolution is always `authoritative == False` (R22g);
   - `max_copies(identity, format) -> int` (R15)
-  - `classify_rejection(deck_or_card) -> (MECHANICALLY_INVALID | STRUCTURALLY_INVALID |
-    TOURNAMENT_ILLEGAL | FORMAT_INCOMPATIBLE | LEGAL_BUT_WEAK, reason)` (R20)
+  - `classify_rejection(deck_or_card) -> DeckRejection | None` — `None` when accepted; otherwise
+    the R22d typed result (`category` from the R20 five, `reason_code`, `offending_cards`,
+    `context`/`format`/`as_of_date`, `policy_record_ids`) — a **result value, not one of the five
+    D5 error types** (R22d)
   - `preview_changes(after_date) -> [...]` (R22, "what will become illegal/legal")
   - `scoped_card_db(CardDB) -> CardDB` (policy-scoped view, F12): the GA and every other
     selection path read only legal cards from the `db` object they are given — covering pool
@@ -589,13 +847,32 @@ three versioned concerns; `legality` consumes them.
 ### 3.7 Data / fixtures
 - `data/policy/synthetic_policy.json` — **synthetic** dated policy for machinery tests (bans,
   restrictions, date transitions, Heat history, errata) — clearly labelled synthetic (R-scope §1.3).
+  **[Amd-6 — binding coverage obligations:]** the synthetic fixture **must exercise all four**
+  `verification_status` values (`verified`, `unverified`, `derived`, `conflicting`), including at
+  least one `derived` record with a **non-empty `derived_from`** (its provenance preserved) and at
+  least one per-record `conflicting` record that is **surfaced but never treated as verified**; it
+  **must** include at least one **cross-record contradiction pair** that drives
+  `PolicyConflictError` **even though at least one of the conflicting records is unverified,
+  derived, or conflicting** (R22b step 2); at least one identity/format/date with **no applicable
+  record** (driving `TournamentPolicyMissingError` reason `NO_APPLICABLE_RECORD`) and at least one
+  with **applicable records but none verified** (reason `NO_VERIFIED_RECORD`) (R22a); and at least
+  one **effective-date replacement** pair proving an as-of date resolves the record in force and a
+  later ban is not applied before its effective date (R22).
 - `data/policy/supplied_policy.json` — the **single** §3.2 supplied baseline (real, source-tracked,
-  dated; not invented).
+  dated; not invented). **[Amd-6 — corrected per Amd-5:]** its `SourceRecord` is
+  `verification_status = unverified`, based **only on the supplied Brief §3.2**; it cites **no
+  invented source URL** (the reference is the in-repo
+  `docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md`, §3.2), contains **no
+  `derived` records** (hence no `derived_from` content), and — as an honest consequence of R22b —
+  does **not** satisfy the tournament "applicable verified record" test. That is the expected
+  behaviour, not a defect.
 - `data/rulesets/ruleset_versions.json` — synthetic ruleset-version records (mechanism), plus one
   clearly-labelled record for the *current* ruleset, **content-identified from the real
   `docs/RULES_SPEC.md` (content hash + recorded date) — no invented official version ID, no
   invented future rules (R10/R28).
-- No card-CSV modifications. No `data/decks/bob-champion.json` modification.
+- No card-CSV modifications. No deck file is created, restored, or modified under
+  `data/decks/` (currently an **empty directory**, zero files); the retired champion deck
+  files removed by `e4c16f0` are **not restored** **[Amd-9]**.
 
 ---
 
@@ -614,8 +891,11 @@ throughout (existing tests preserved).
      preserved" reference; the plan does **not** assume any historical count (107 is context, not
      a gate).
   2. Establish a pre-change independently-verifiable identity (git commit + clean tree, or a
-     verified snapshot dir outside the tree) — see §7. Confirm `data/decks/bob-champion.json`
-     remains untracked and byte-identical.
+     verified snapshot dir outside the tree) — see §7. **[Amd-9]** Record the verified
+     current state of `data/decks/` as the Stage-0 deck-file baseline — **empty directory,
+     zero files, `bob-champion.json` absent, retired champion deck files removed by
+     `e4c16f0`** — and guard that it is not changed (no deck file created, restored, or
+     modified).
   3. Produce a **pre-change ability-coverage report** (R23) of the *current* registry as the
      "before" state (documents `V - Corporate Exile`, `Goro - Hands Unclean` as unimplemented;
      `Deadman Transmitter`, `Mantis Blades` as stubs). This is evidence, not a fix.
@@ -653,9 +933,17 @@ throughout (existing tests preserved).
   **tournament-submission** export (the casual/historical artifact export stays permitted and
   labelled, never conflated with a tournament submission), and
   `sim.match.play_match`/`optim.optimiser.evaluate_task` — no silent repair/fallback, and a
-  tournament workflow whose policy/context is missing raises a **typed error** (F13, S2).
-  Classify rejections (R20). Historical/date tests (R22). The §3.2 baseline is a real record;
-  everything else is synthetic. **No official status is invented.**
+  tournament workflow whose policy/context is missing raises **`TournamentPolicyMissingError`**
+  with its `reason` (`NO_APPLICABLE_RECORD` / `NO_VERIFIED_RECORD`) (F13, S2; R22a **[Amd-1]**).
+  The legality service implements the **R22b resolver ordering** (contradiction detection
+  *before* verification-status filtering; cross-record contradiction ⇒ `PolicyConflictError` even
+  against unverified/derived/conflicting records; per-record `conflicting` surfaced, never
+  treated as verified) **[Amd-2]** and the **R22c `derived` obligations** (labelled-provisional
+  only in casual-unrestricted/structural-only, status disclosed, `derived_from` required and
+  preserved, never promoted, never applied in tournament) **[Amd-3]**.
+  Classify rejections (R20). Historical/date tests (R22), including **effective-date
+  replacement** of one applicable record by a later one **[Amd-6]**. The §3.2 baseline is a real
+  record; everything else is synthetic. **No official status is invented.**
 
 - **Stage 4 — Ability coverage, no-silent-no-op, V + Goro (R23–R27).**
   `coverage/ability_coverage.py` + fail-loud dispatch + **execution gate by context** (F14).
@@ -699,13 +987,13 @@ if V/Goro spend Eddie; Stage 5 depends on 2 & 3 for the version fields to stamp)
 | `data/coverage/ability_spec.json` | declarative per-ability spec: required behaviours + behavioural-test ids (R23) | 4 |
 | `src/ctcg/runs/__init__.py` | package | 5 |
 | `src/ctcg/runs/record.py` | `RunRecord` (R28) | 5 |
-| `data/policy/synthetic_policy.json` | synthetic dated policy (test data) | 3 |
-| `data/policy/supplied_policy.json` | §3.2 supplied baseline (real, dated) | 3 |
+| `data/policy/synthetic_policy.json` | synthetic dated policy (test data) — **Amd-6 coverage obligations**: all four `verification_status` values (incl. `derived` with non-empty `derived_from`, per-record `conflicting`), a cross-record contradiction pair (⇒ `PolicyConflictError`), both `TournamentPolicyMissingError` reasons, an effective-date replacement pair (R22a/R22b) | 3 |
+| `data/policy/supplied_policy.json` | §3.2 supplied baseline (real, dated) — `verification_status = unverified` (Amd-5), Brief-§3.2-only reference, no invented source URL, no `derived` records | 3 |
 | `data/rulesets/ruleset_versions.json` | synthetic ruleset-version records (mechanism) + one clearly-labelled record for the *current* ruleset, content-identified from `docs/RULES_SPEC.md` (no invented official version ID) | 2 |
 | `data/eddie_expectations.json` | documented authoritative per-card `eddie_symbol`/`sell_tag` expectations (empty until a source provides them; synthetic test expectations kept separate) (R5) | 1 |
 | `tests/test_eddie.py` | R1–R6 (incl. constructed-card full matrix + real-CSV existing combos) | 1 |
 | `tests/test_versioning.py` | R7–R10 | 2 |
-| `tests/test_legality.py` | R11–R22 (incl. date/historical) | 3 |
+| `tests/test_legality.py` | R11–R22 (incl. date/historical) + **Amd-7 D5 test obligations**: all four verification statuses exercised; both `TournamentPolicyMissingError` reasons; `PolicyConflictError` on cross-record contradiction (incl. against unverified/derived/conflicting records); per-record `conflicting` surfaced, never verified; `derived` labelled-provisional, never promoted, never in tournament, `derived_from` preserved; `LegalityStatusError` on bad status; `HeatOutOfRangeError` on Heat 0/4; `PolicyEntryError` on malformed entry fields; effective-date replacement + **Amd-10…Amd-14 closure tests**: R22d `DeckRejection` field set + not-a-sixth-D5-error assertion; R22e `PolicyEntryError` field/failure enumeration (exact-type assertions, incl. the `LegalityStatusError` boundary); R22f same-ruling/different-metadata resolves without conflict + copy-limit disagreement conflicts + **Amd-15 deterministic tie-break** (equal dates ⇒ lexicographically smallest `record_id` selected; reversed declaration order ⇒ identical resolution; contradictory rulings ⇒ `PolicyConflictError` regardless of verification status); R22g `LegalityResolution` structure + all four binding invariants; R22h import-boundary propagation (unchanged `TournamentPolicyMissingError`, distinct from `DeckRejection`) | 3 |
 | `tests/test_ncmw.py` | R14–R17, R20 | 3 |
 | `tests/test_ability_coverage.py` | R23–R27 | 4 |
 | `tests/test_run_record.py` | R28–R29 | 5 |
@@ -720,15 +1008,18 @@ if V/Goro spend Eddie; Stage 5 depends on 2 & 3 for the version fields to stamp)
 | `src/ctcg/engine/abilities_legends.py` | card-specific entries for `V - Corporate Exile` / `Goro - Hands Unclean` **only if** a proven, documented CR gap makes the shared keyword mechanics insufficient (R25, F15); default expectation is shared-mechanic fix only (no bespoke handler) | 4 |
 | `src/ctcg/cards/deckgen.py` | `legal_pool`/`random_deck` gain the ban/copy-limit filter driven by the **explicit legal context** (F13) — **no default that bypasses legality in a tournament path**; structural-only is an explicit, labelled test/legacy context; GA coverage incl. Legend selection via the policy-scoped `CardDB` (F12) — **`genome.py` stays byte-identical** (R15) | 3 |
 | `src/ctcg/cards/deck.py` | legality-aware `validate_deck` (bans/copy limits via `legality/service`, **context-aware** — structural-only vs tournament, F13); rejection classification (R15/R20); sideboard legality | 3 |
-| `src/ctcg/cards/deckio.py` | legality gate at **import** (`deck_from_dict`/`load_decks`: context, validate against policy, typed errors, no silent repair); **export** distinguishes the labelled casual/historical artifact (`deck_to_dict`/`save_decks`, permitted) from **tournament-submission** export (legality gate + context + run-record stamp R28) — never conflated (R15, F12) | 3,5 |
+| `src/ctcg/cards/deckio.py` | legality gate at **import** (`deck_from_dict`/`load_decks`: context, validate against policy, typed errors, no silent repair; **`TournamentPolicyMissingError` propagates unchanged in the tournament context, never converted to a structural rejection** (R22h **[Amd-14]**)); **export** distinguishes the labelled casual/historical artifact (`deck_to_dict`/`save_decks`, permitted) from **tournament-submission** export (legality gate + context + run-record stamp R28) — never conflated (R15, F12) | 3,5 |
 | `src/ctcg/sim/match.py` | legality-aware pool (policy-scoped `CardDB`, F12) + legal context (F13) + `run_context` parameter threaded to `Game`/agents + run-record stamp (R15/R28) | 3,5 |
-| `src/ctcg/optim/optimiser.py` | `Config.run_context` (default resolves current in-repo rules spec + CSVs + supplied policy) + explicit legality context (tournament with missing policy raises a **typed error**, never silently structural-only, F13) + legality-aware search (policy-scoped `CardDB`, F12; no silent fallback) + run-record stamp (R15/R28) | 3,5 |
+| `src/ctcg/optim/optimiser.py` | `Config.run_context` (default resolves current in-repo rules spec + CSVs + supplied policy) + explicit legality context (tournament with missing policy raises **`TournamentPolicyMissingError`** (R22a, Amd-1), never silently structural-only, F13) + legality-aware search (policy-scoped `CardDB`, F12; no silent fallback) + run-record stamp (R15/R28) | 3,5 |
 | `src/ctcg/agents/common.py` | (verify `sellable` feature still correct after R3) | 1 |
 | `src/ctcg/ui/server.py` | expose `eddie_symbol` + legality status | 3 |
 
 **NOT TOUCHED (explicit guards):**
 - `data/*.csv` (Legend/Unit/Gear/Program) — read-only; never rewritten (Brief §2.2, R8/R9).
-- `data/decks/bob-champion.json` — untracked; stays byte-identical and untracked.
+- `data/decks/` — **empty directory (zero files) [Amd-9]**; stays without deck files: no deck
+  file is created, restored, or modified; the retired champion deck files
+  (`bob3-champion.json`, `newrun-champion.json`, `opt-champion.json`) removed by `e4c16f0`
+  are **not restored**.
 - `src/ctcg/optim/genome.py` — out of 1C scope; must remain byte-identical (regression guard).
 - `milestone_1c_plan_v59.md`, `milestone_1c_plan_v58.md`, and all 1C evidence under
   `C:\Users\spenc\AppData\Local\Temp\opencode\cyberpunk_tcg_1c_*` — preserved; not modified.
@@ -785,12 +1076,70 @@ erratum changes behaviour without CSV rewrite; clarification ≠ ban.
   repaired), **tournament-submission export** rejected while the **labelled casual/historical
   artifact export** is permitted (never conflated), and rejected by `sim.match.play_match` in the
   tournament context while remaining usable in casual;
-- **explicit legal contexts** (F13): a tournament context with a missing policy raises a **typed
-  error** (never silently degrades to structural-only); casual-unrestricted permits all cards and
-  reports legality; structural-only works for the legacy structural tests and its results are
+- **explicit legal contexts** (F13) **[Amd-1/Amd-4]**: a tournament context with a missing policy
+  raises **`TournamentPolicyMissingError`** (never silently degrades to structural-only);
+  casual-unrestricted permits all cards, reports legality, and **does not fail merely because
+  tournament policy is absent** (verification status disclosed); structural-only works for the
+  legacy structural tests, is **independent of tournament policy**, and its results are
   **labelled structural-only**, never presented as tournament-legal; **no tournament code path
   defaults to RAM-only** (F13);
-- **Heat 1–3** (accept a 1/2/3, reject 0 and 4 — guards against the 0–5 misreading, R14);
+- **D5 error set — exactly five, no sixth** (R22a) **[Amd-1/Amd-7]**: `PolicyConflictError`,
+  `TournamentPolicyMissingError` (with `reason`), `LegalityStatusError`, `HeatOutOfRangeError`,
+  `PolicyEntryError`; a test asserts **applying an unverified policy is not its own error type**
+  — in tournament it surfaces as `TournamentPolicyMissingError` (`NO_VERIFIED_RECORD`), and in
+  casual-unrestricted/structural-only as a labelled provisional result (R22c);
+- **both `TournamentPolicyMissingError` reasons** (R22a) **[Amd-7]**: an identity/format/date with
+  **no applicable record** ⇒ `NO_APPLICABLE_RECORD`; applicable records **but none verified** ⇒
+  `NO_VERIFIED_RECORD` — the `reason` is a machine-readable discriminator, asserted on the field,
+  not on message text;
+- **all four `verification_status` values exercised** by `synthetic_policy.json` **[Amd-7]**:
+  `verified`, `unverified`, `derived`, `conflicting`; **`derived`** records return **labelled
+  provisional results only** in casual-unrestricted/structural-only, **never** in tournament,
+  disclose status `derived`, carry required non-empty `derived_from` (preserved), and are **never
+  promoted** to verified; **per-record `conflicting`** is **surfaced, never treated as
+  verified** — and is **not conflated** with a cross-record `PolicyConflictError` (R22b steps 3/6);
+- **cross-record contradiction** (R22b step 2) **[Amd-7]**: contradictory applicable rulings raise
+  `PolicyConflictError` **even when one or more** of the records is `unverified`, `derived`, or
+  `conflicting`; a contradiction between an applicable **verified** record and an applicable
+  unverified/derived record is still `PolicyConflictError`;
+- **`LegalityStatusError`** for a status outside the six-value R13 domain **[Amd-1/Amd-7]**;
+- **`PolicyEntryError`** for a policy entry with malformed/invalid fields (missing required field,
+  ill-formed identity/status/copy-limit/date, or a `SourceRecord` failing R30/§3.2) **[Amd-1/Amd-7]**;
+- **deck-rejection carrier (R22d) [Amd-10]:** rejections are the **`DeckRejection` result value** —
+  banned card ⇒ `category=TOURNAMENT_ILLEGAL`, `reason_code=BANNED_CARD`, card in
+  `offending_cards`; over-copy ⇒ `COPY_LIMIT_EXCEEDED` (not listed as banned); unknown card ⇒
+  `UNKNOWN_CARD` in every context; **asserted not a sixth D5 error type** (not an exception, not a
+  `VersioningError` subclass);
+- **`PolicyEntryError` scope (R22e) [Amd-11]:** exact-type assertions per failure class — ill-formed
+  effective date ⇒ `PolicyEntryError`; missing status **field** ⇒ `PolicyEntryError`; status
+  **value** `"legendary"` ⇒ `LegalityStatusError` (boundary); Heat 0 ⇒ `HeatOutOfRangeError`
+  (boundary); `derived` record with empty `derived_from` ⇒ `PolicyEntryError`;
+- **same-ruling records (R22f) [Amd-12, Amd-15]:** same status + copy limit with differing rationale/source
+  ⇒ resolution **succeeds** (no `PolicyConflictError`, deterministic selection); `legal` vs `banned`
+  ⇒ `PolicyConflictError`; same status, copy limit 1 vs 2 ⇒ `PolicyConflictError`;
+  **deterministic tie-break [Amd-15]**: precedence is (1) latest `effective_date`, (2) latest
+  `announced_on`, (3) lexicographically ascending canonical `record_id`; **asserted**: equal
+  effective + announcement dates ⇒ lexicographically smaller `record_id` is the selected
+  representative; reversing the fixture declaration order produces **exactly the same** selected
+  resolution; selection is independent of file ordering / dictionary iteration order / platform;
+  all applicable records and provenance preserved (no merge, no silent discard; non-selected
+  same-ruling records remain traceable in `provenance`); contradictory rulings ⇒
+  `PolicyConflictError` **regardless of verification status**;
+- **provisional disclosure (R22g) [Amd-13]:** every resolution is a `LegalityResolution` exposing
+  ruling + `verification_status` + `provenance` + `derived_from` + `authoritative`; **asserted**:
+  non-verified ⇒ `authoritative == False` and labelled provisional in serialized output;
+  `derived_from` non-empty iff `derived`; tournament never returns a non-verified resolution
+  (raises instead); `conflicting` provenance never on an `authoritative == True` result;
+- **import boundary (R22h) [Amd-14]:** tournament-context import with missing policy ⇒
+  `TournamentPolicyMissingError` (correct `reason`) **raised unchanged through `deckio`** — not
+  converted to `STRUCTURALLY_INVALID`/`DeckRejection`; same deck in casual-unrestricted imports
+  successfully and is labelled casual with verification status disclosed; structural violation in
+  casual ⇒ `DeckRejection` `STRUCTURALLY_INVALID` (distinct channel).
+- **effective-date replacement** (R22) **[Amd-6/Amd-7]**: a later record supersedes an earlier one
+  for the as-of date, a ban in force on its effective date applies from that date, and a future ban
+  is not applied before its effective date — both asserted, with historical legality preserved;
+- **Heat 1–3** (accept a 1/2/3, reject 0 and 4 with **`HeatOutOfRangeError`** (R22a **[Amd-1]**) —
+  guards against the 0–5 misreading, R14);
 - Heat history + rationale + source preserved; no invented rationale (R14);
 - review-status vs. confirmed-change distinction (R14/R16);
 - mid-set / main-set / emergency (≥2-week notice) update records (R16);
@@ -831,7 +1180,8 @@ rejected).
 **Regression (F16):** at Stage 6 the **entire** existing + new suite is green together, compared
 against **both** Stage-0 baselines (the 1C optimiser suite **and** the complete repository test
 suite, each as collected/passed/failed/skipped) — not a remembered count; `genome.py`
-byte-identical check; `bob-champion.json` byte-identical check.
+byte-identical check; **deck-file guard — `data/decks/` still contains no deck files
+(unchanged from the Stage-0 baseline; retired champion deck files absent) [Amd-9]**.
 
 **Recorded separately (1C preservation):** the corrected 1C-scenario validation (e.g. re-running
 the mandatory-Legend scenario now that `V - Corporate Exile` is implemented) is written to a
@@ -849,12 +1199,14 @@ acceptance record (106 passed / 1 skipped / 107) or its preserved evidence.
   begins**. Recorded as `provenance_method` in the Stage-0 capture.
 - **Per-stage commit discipline:** one logical commit per stage (Stage 1…Stage 6), each with a
   message naming the stage and the R-ids it satisfies; no cross-stage entanglement; no
-  force-operations; no staging/committing of `data/decks/bob-champion.json`.
+  force-operations; **no deck file** is staged or committed — `data/decks/` remains without
+  deck files and the retired champion deck files stay removed **[Amd-9]**.
 - **Provenance of the corrected V/Goro validation:** recorded in its own commit/artifact,
   clearly separated from the 1C acceptance record.
 - **Re-verification:** at Stage 6, re-verify that the Stage-0 captured digests still match the
-  preserved pre-change blobs for the files listed as **NOT TOUCHED**, and that `genome.py` and
-  `bob-champion.json` are byte-identical to their Stage-0 digests.
+  preserved pre-change blobs for the files listed as **NOT TOUCHED**, that `genome.py` is
+  byte-identical to its Stage-0 digest, and that `data/decks/` still contains **no deck
+  files** with the retired champion deck files still absent **[Amd-9]**.
 - **`PYTHONHASHSEED`** pinning for any cross-process determinism test is set in the child's `env`
   before start (mirrors the 1C discipline); the value is recorded in the run record (R28).
 - **No destructive ops** (no `git push --force`, no history rewrite) without explicit user
@@ -876,7 +1228,9 @@ of this principle.
 - **Stage 0 (PASS if):** **both** actual baselines recorded (F16): the 1C optimiser suite
   (`tests/test_optim.py`, + `baseline_harness.py` behaviour) **and** the complete repository test
   suite — each as collected/passed/failed/skipped (no assumed count; 107 is context only);
-  pre-change identity established; `bob-champion.json` confirmed untracked + byte-identical;
+  pre-change identity established; **deck-file baseline recorded — `data/decks/` empty
+  (zero files), `bob-champion.json` absent, retired champion deck files removed by
+  `e4c16f0`** [Amd-9];
   "before" ability-coverage report produced naming the two unimplemented Legends and the two
   stubs; the existing `unimplemented_plays` counter behaviour recorded as historical baseline
   evidence (increments only via `on_play` on non-empty `rules_text`; fires for VCE/Goro **and**
@@ -904,11 +1258,31 @@ of this principle.
   `CardDB`**, covering the `genome.mutate` Legend op — and via `deckio` import);
   **tournament-submission export** of an illegal deck is rejected while the **labelled
   casual/historical artifact export** remains permitted (never conflated) (F12); a tournament
-  context with a missing policy raises a **typed error** — it never silently degrades to
-  structural-only — and no tournament path defaults to RAM-only, while legacy structural tests run
-  under the labelled structural-only context (F13); future ban not early; Heat strictly {1,2,3} —
-  Heat 0 and 4 rejected (U4 confirmed); §3.2 baseline represented as a real dated record; no
-  invented statuses.
+  context with a missing policy raises **`TournamentPolicyMissingError`** (reason
+  `NO_APPLICABLE_RECORD` or `NO_VERIFIED_RECORD`, R22a **[Amd-1]**) — it never silently degrades
+  to structural-only — and no tournament path defaults to RAM-only, while legacy structural tests
+  run under the labelled structural-only context (F13); **all five D5 errors exercised** —
+  `PolicyConflictError` (cross-record contradiction, incl. against unverified/derived/conflicting
+  records), both `TournamentPolicyMissingError` reasons, `LegalityStatusError`,
+  `HeatOutOfRangeError`, `PolicyEntryError` — with **no sixth error type introduced** and the
+  unverified-policy case covered by those (R22a) **[Amd-7]**; **all four verification statuses
+  exercised** on `synthetic_policy.json`, `derived` only as labelled provisional (never promoted,
+  `derived_from` preserved), per-record `conflicting` surfaced and never treated as verified
+  (R22b/R22c) **[Amd-3/Amd-7]**; **deck-rejection carrier tests green** — `DeckRejection` field
+  set, distinct reason codes, asserted **not** a sixth D5 error type (R22d **[Amd-10]**) —;
+  **`PolicyEntryError` scope assertions green** incl. the `LegalityStatusError`/
+  `HeatOutOfRangeError` boundaries (R22e **[Amd-11]**) —; **same-ruling/different-metadata
+  resolution succeeds** while ruling disagreements conflict (R22f **[Amd-12]**) —;
+  **deterministic tie-break green** (equal dates ⇒ lexicographically smallest `record_id`
+  selected; reversed declaration order ⇒ identical resolution; contradictory rulings ⇒
+  `PolicyConflictError` regardless of verification status) (R22f **[Amd-15]**) —;
+  **`LegalityResolution` disclosure invariants green** (non-verified never represented as
+  verified; `authoritative` iff tournament+verified) (R22g **[Amd-13]**) —; **import-boundary
+  propagation green** (`TournamentPolicyMissingError` unchanged through `deckio`, distinct from
+  `DeckRejection`) (R22h **[Amd-14]**) —; future ban not early (effective-date replacement
+  tested); Heat strictly {1,2,3} — Heat 0 and 4 rejected with `HeatOutOfRangeError` (U4
+  confirmed); §3.2 baseline represented as a real dated record (unverified, Amd-5); no invented
+  statuses.
 - **Stage 4 (PASS if):** all R23–R27 tests green + existing suite green; the declarative
   per-ability spec (required behaviours + behavioural tests) is present; coverage report honestly
   classifies the two Legends as `behaviourally-verified` (or, honestly, `incomplete`); no ability
@@ -929,8 +1303,9 @@ of this principle.
   flow Optimiser → match → agent → record; version mismatch is rejected, not silently accepted.
 - **Stage 6 (PASS if):** the **entire** existing + new suite is green together, compared against
   **both** Stage-0 baselines (the 1C optimiser suite **and** the complete repository test suite,
-  F16 — not a remembered count); `genome.py` and `bob-champion.json` byte-identical to Stage-0
-  digests; the end-to-end R27 scenario passes; the corrected V/Goro validation is recorded in a
+  F16 — not a remembered count); `genome.py` byte-identical to its Stage-0 digest and
+  **`data/decks/` still contains no deck files with the retired champion deck files still
+  absent** [Amd-9]; the end-to-end R27 scenario passes; the corrected V/Goro validation is recorded in a
   **separate** artifact; no requirement in §2 was weakened or dropped.
 
 **Milestone ACCEPTED iff Stages 0–6 all PASS and the acceptance criteria in §8 are met in full,
@@ -944,7 +1319,7 @@ with zero weakened/missing requirements and zero invented official statuses.**
   milestone** at that stage (no "fix later"; the change is reverted).
 - **S2 — Weaken a mandatory constraint.** Any silent legality repair/fallback, a tournament
   context that **silently degrades to structural-only / RAM-only** when its policy or context is
-  missing (F13 — it must raise a typed error), a weakened copy limit, a lost mandatory-Legend
+  missing (F13 — it must raise **`TournamentPolicyMissingError`** (R22a **[Amd-1]**)), a weakened copy limit, a lost mandatory-Legend
   constraint, a sideboard of 8+, a Legend sideboarded, or an `eddie_symbol`↔`sell_tag` conflation
   is a **stop** — fix-and-retest, or stop.
 - **S3 — Invented policy.** Any attempt to fabricate an official status, ban, Heat, date, or
@@ -956,8 +1331,10 @@ with zero weakened/missing requirements and zero invented official statuses.**
   typed error or classified unsupported/incomplete) is a **stop** (violates R23/R24). The honest
   `incomplete` label is the only allowed representation of a not-fully-implemented card.
 - **S5 — 1C alteration.** Any modification to the 1C acceptance record, its evidence, or
-  `genome.py`/`bob-champion.json` is a **stop** and a hard failure. Corrected V/Goro validation
-  must remain a **separate** artifact.
+  `genome.py` is a **stop** and a hard failure; **[Amd-9]** the **restoration, creation, or
+  modification of any deck file** under `data/decks/` (including revival of the retired
+  champion deck files removed by `e4c16f0`) is likewise a **stop** and a hard failure.
+  Corrected V/Goro validation must remain a **separate** artifact.
 - **S6 — V/Goro not verifiably correct.** If `V - Corporate Exile` or `Goro - Hands Unclean`
   cannot be implemented against their authoritative text with confidence in-scope, **stop** and
   report as an unresolved item (§10) — do not ship a silently-incomplete implementation.
@@ -1052,8 +1429,8 @@ with zero weakened/missing requirements and zero invented official statuses.**
   filtering alone is insufficient: `genome.mutate`'s `legend` op selects **directly from
   `db.legends`** (`genome.py:108`), bypassing `legal_pool`. The design therefore applies the
   policy scope to the **`CardDB` input** every selection path receives (R15/F12), with **three
-  explicit typed legal contexts** — tournament (missing policy ⇒ typed error, never silent
-  structural-only) / casual-unrestricted / structural-only (labelled, test/legacy only) (F13) —
+  explicit typed legal contexts** — tournament (missing policy ⇒ `TournamentPolicyMissingError`
+  (R22a **[Amd-1]**), never silent structural-only) / casual-unrestricted / structural-only (labelled, test/legacy only) (F13) —
   and the `deckio` import gate plus the distinguished tournament-submission export (F12).
   `genome.py` remains byte-identical **if and only if** this CardDB-scoped design is sufficient;
   if any stage finds enforcement *requires* a `genome.py` change, that is a **stop-and-report
@@ -1077,8 +1454,9 @@ with zero weakened/missing requirements and zero invented official statuses.**
   unimplemented Legends, and `Deadman Transmitter`/`Mantis Blades` are the known stubs (per Stage
   0 "before" report; the auditor, not this assumption, is authoritative at Stage 4).
 - **A4.** The 1C acceptance record and its evidence are immutable (S5).
-- **A5.** `genome.py`, the CSVs, and `bob-champion.json` are not part of this milestone's change
-  surface (S10).
+- **A5.** `genome.py`, the CSVs, and **deck files** (none present in `data/decks/`; the
+  retired champion deck files remain removed and are **not restored** [Amd-9]) are not part
+  of this milestone's change surface (S10).
 
 ---
 
@@ -1087,9 +1465,9 @@ with zero weakened/missing requirements and zero invented official statuses.**
 **NOT IMPLEMENTED. PLAN ONLY — STOPPING HERE FOR APPROVAL.**
 
 This document is a plan. No source, test, card-data, historical-result, or checkpoint file has
-been modified. The optimiser has not been run. `data/decks/bob-champion.json` remains untracked
-and byte-identical. `genome.py`, the CSVs, and all 1C artifacts are untouched. No readiness is
-claimed from planning alone.
+been modified. The optimiser has not been run. `data/decks/` contains **no deck files**; the
+retired champion deck files removed by `e4c16f0` are **not restored** [Amd-9]. `genome.py`,
+the CSVs, and all 1C artifacts are untouched. No readiness is claimed from planning alone.
 
 **What this plan commits to (if approved):** a staged, independently-verifiable foundation that
 makes Eddie/sell-tag correct (R1–R6), establishes versioned ruleset/errata/text with honest
@@ -1118,3 +1496,92 @@ the complete repository test suite, F16 — + provenance + "before" coverage rep
 Nothing is implemented until the user gives explicit approval **and** answers U1/U2/U5 (U3 is
 closed — see §10);
 nothing is staged, committed, or pushed.
+
+---
+
+## 12. Amendment convention and amendment log (new — **[Amd-8]**)
+
+**Convention.** This v1 document was amended **in place** (no separate v2 file). Rules:
+
+1. Amended or added text is tagged inline with an `**[Amd-N]**` marker. The marker scheme is
+   deliberately `Amd-N` to avoid colliding with the §10 **assumption** labels `A1`–`A5` (which are
+   pre-existing v1 content and are untouched).
+2. An `**[Amd-N]**` marker marks a **change or addition** relative to the unamended v1 text.
+   Unmarked v1 text stands exactly as written; no amendment weakens, silently removes, or
+   reinterprets an existing requirement. Where a v1 claim was *wrong* relative to the binding
+   decisions (the R30 `verified=true` claim), the correction is made **explicitly as Amd-5** and
+   the original claim is identified as being corrected — never quietly rewritten.
+3. Cross-references use the plan's own requirement numbers (R22a/R22b/R22c were added by Amd-1/
+   Amd-2/Amd-3; R22d–R22h were added by Amd-10…Amd-14; **R22f was refined by Amd-15** (deterministic
+   tie-break precedence); all other R/F/S/U/D numbers are v1
+   content, unchanged).
+4. Amendments are **plan-only**: they change this document and nothing else. They are **not**
+   implementation-handoff approval; Stage 3 implementation remains gated on separate explicit
+   approval.
+
+**Pre-amendment identity.** SHA-256 of `milestone_2_plan_v1.md` before these amendments:
+`F5D85F924831D841B43369895FFC9CDF5CCBB4BE2AE7142E8F9613CB4D891D90`.
+
+**Amendment log.**
+
+| ID | Subject | Location(s) |
+|---|---|---|
+| Amd-1 | Exactly **five** D5 legality errors — `PolicyConflictError`, `TournamentPolicyMissingError` (machine-readable `reason` ∈ {`NO_APPLICABLE_RECORD`, `NO_VERIFIED_RECORD`}), `LegalityStatusError`, `HeatOutOfRangeError`, `PolicyEntryError` — all subclasses of the existing `VersioningError` in the existing `src/ctcg/versioning/errors.py` (**MODIFY**, no new error package); **no sixth error type** (the candidate sixth name is rejected; the unverified-policy case is subsumed by the named errors) | new **R22a** (§2.3); §1.4 constraint note; R13; R14; §3.4 resolver note; §4 Stage 3; §5 manifest (`optimiser.py` row); §6 Stage-3 test bullets (D5 set, both reasons, `LegalityStatusError`, `PolicyEntryError`, Heat error); §8 Stage-3 PASS; §9 S2; §10 bypass-matrix design block |
+| Amd-2 | **Resolver ordering (binding, ordered)**: (1) identify all applicable records; (2) detect contradictory applicable rulings **before** verification-status filtering → `PolicyConflictError` even if records are unverified/derived/conflicting; (3) per-record `conflicting` surfaced, never treated as verified; (4) only then select an applicable verified record; (5) else `TournamentPolicyMissingError` (tournament) or labelled provisional result (casual-unrestricted/structural-only); (6) conflation guard between per-record `conflicting` and cross-record `PolicyConflictError` | new **R22b** (§2.3); §3.4 `LegalityService` resolver; §4 Stage 3 |
+| Amd-3 | **`derived` obligations**: first-class in the four-value domain (`verified`/`unverified`/`derived`/`conflicting` preserved); eligible only for **labelled provisional results** in casual-unrestricted and structural-only, **never** tournament; status disclosed as `derived`; `derived_from` required non-empty and preserved; **never promoted or represented as verified** | new **R22c** (§2.3); §3.2 `source.py` domain note; §3.4; §4 Stage 3; §6 test bullets |
+| Amd-4 | **Context behaviour across the six enforcement surfaces**: tournament fails closed with `TournamentPolicyMissingError` + reason; casual-unrestricted **does not fail merely because tournament policy is absent** (cards allowed, verification status disclosed); structural-only **independent of tournament policy**, structural checks only, results never presented as tournament-legal; applied consistently across the six surfaces (pool construction; GA mutation/crossover/repair; `deck.validate_deck`; `deckio` import; tournament-submission export; simulation) and the 10-point bypass-matrix invariant | §2.3 explicit-contexts paragraph; §3.4 |
+| Amd-5 | **Correction of the v1 R30 `verified=true` claim**: the supplied policy's `SourceRecord` is `verification_status = unverified`, based only on the supplied Brief §3.2, cites **no invented source URL** (in-repo Brief reference), contains **no `derived` records**; in tournament context it therefore does not satisfy the R22b verified-record test (expected honest behaviour) | §2.6 **R30**; §3.7 `supplied_policy.json` row; §5 manifest row; §8 Stage-3 PASS |
+| Amd-6 | **Fixture obligations**: `synthetic_policy.json` must exercise all four verification statuses (incl. `derived` with non-empty preserved `derived_from` and a per-record `conflicting` record), a cross-record contradiction pair (⇒ `PolicyConflictError` even against unverified/derived/conflicting records), **both** `TournamentPolicyMissingError` reasons, and an effective-date replacement pair (R22); `supplied_policy.json` fixed per Amd-5 | §3.7; §4 Stage 3 (effective-date replacement); §5 manifest rows; §6 test bullets (effective-date replacement) |
+| Amd-7 | **Test obligations** (`tests/test_legality.py`, Stage-3 gate): all four verification statuses; both `TournamentPolicyMissingError` reasons asserted on the machine-readable `reason` field; `PolicyConflictError` incl. against unverified/derived/conflicting records and against a verified+unverified contradiction; per-record `conflicting` surfaced, never verified, not conflated; `derived` labelled-provisional/never-promoted/`derived_from` preserved/never tournament; `LegalityStatusError`; `HeatOutOfRangeError` (Heat 0/4); `PolicyEntryError`; effective-date replacement; and an assertion that **applying an unverified policy is not its own sixth error type** | §5 manifest (`tests/test_legality.py` row); §6 Stage-3 test bullets; §8 Stage-3 PASS |
+| Amd-8 | This amendment-convention section and log; marker-scheme clarification (vs. §10 assumptions A1–A5) | header note (L27–34); this §12 |
+| Amd-9 | **Deck-file reconciliation to the verified current state**: HEAD is now `e4c16f0` ("Update README and remove retired champion deck files"); `data/decks/` is an **empty directory** (zero files); `bob-champion.json` **no longer exists**; retired champion deck files (`bob3-champion.json`, `newrun-champion.json`, `opt-champion.json`) were **removed by `e4c16f0`** and **must not be restored**; binding invariant — under this milestone **no deck file** is created, restored, modified, staged, or committed; all 13 stale `bob-champion.json` references amended (the §0 planning-time record is preserved and flagged stale) | §0 (planning-time record + Amd-9 note); §3.7/Stage-0 constraint; Stage-0 step 2 (deck-file baseline); §5 NOT-TOUCHED; Stage-3 guard; §7 commit discipline; §7 re-verification; §8 Stage-0 PASS; §8 Stage-6 PASS; §9 S5; §10 A5; §11 verdict; §12 invariants |
+| Amd-10 | **R22d — deck-rejection carrier**: new distinct typed **result** `DeckRejection` (dataclass in `src/ctcg/legality/`) with exact field set (`category` from R20 five, `reason_code` from closed set, `offending_cards`, `context`/`format`/`as_of_date`, `policy_record_ids`); **separate from the five D5 policy errors** — a data object, not an exception, **not a sixth error type** (R22a invariant intact, applies to raised error types only) | new **R22d** (§2.3); §3.4 `LegalityService` signatures; §6 Stage-3 test bullets; §8 Stage-3 PASS |
+| Amd-11 | **R22e — `PolicyEntryError` scope**: exact enumeration of the R12 entry fields it covers (identity, printing/set identifiers, missing status field, formats, dates incl. ordering, source/reference + R30 `SourceRecord` rules, copy limit, review status, related errata, transition structure) and the **exclusions** (`LegalityStatusError`, `HeatOutOfRangeError`, `PolicyConflictError`, `TournamentPolicyMissingError` are never raised as `PolicyEntryError`); exact-type test assertions per class | new **R22e** (§2.3); §6 Stage-3 test bullets; §8 Stage-3 PASS |
+| Amd-12 | **R22f — same-ruling records**: `PolicyConflictError` defined **strictly over the ruling** (status and/or copy limit); **differing non-ruling metadata alone (rationale, source, dates, review status, transitions) does NOT create a conflict**; deterministic selection by latest effective/announcement date; R22b contradiction definition **preserved** | new **R22f** (§2.3); §6 Stage-3 test bullets; §8 Stage-3 PASS |
+| Amd-13 | **R22g — provisional disclosure**: one consistent result structure `LegalityResolution` (ruling + `verification_status` + `provenance` + `derived_from` + `context`/`format`/`as_of_date` + `authoritative`); **four binding invariants**: non-verified ⇒ `authoritative == False` and labelled provisional everywhere; `derived_from` non-empty iff `derived`; tournament never returns non-verified (raises instead); `conflicting` provenance never on an `authoritative == True` result | new **R22g** (§2.3); §3.4 `is_legal` signature; §6 Stage-3 test bullets; §8 Stage-3 PASS |
+| Amd-14 | **R22h — import boundary**: `TournamentPolicyMissingError` originates **only** in the R22b step-5 resolver path (tournament context); at the `deckio` import boundary it **propagates unchanged** (same type, same `reason`) — **never** caught/converted to `STRUCTURALLY_INVALID` or `DeckRejection`; non-tournament import proceeds (structural failures ⇒ `DeckRejection`, results labelled with context + verification status) | new **R22h** (§2.3); §3.4; §6 Stage-3 test bullets; §8 Stage-3 PASS |
+ | Amd-15 | **R22f — deterministic tie-break (closes the selection ambiguity)**: when several applicable same-ruling records exist, the representative record is selected by fixed precedence — (1) latest applicable `effective_date`; (2) on tie, latest `announced_on` date; (3) on further tie, **stable canonical `record_id` ordering, lexicographically ascending** — and the selection **must be independent** of JSON declaration order, file ordering, dictionary iteration order, and platform; **all applicable records and provenance preserved** (no merge, no silent discard; non-selected same-ruling records remain traceable); R22b contradictory-ruling behaviour **preserved** (`PolicyConflictError` before verification filtering, regardless of verification status) | **R22f** refined (§2.3, marker **[Amd-12, Amd-15]**); §5 manifest (`tests/test_legality.py` row); §6 Stage-3 test bullets (tie-break + order-independence + contradiction obligations); §8 Stage-3 PASS |
+| Amd-16 | **R22d — `NOT_YET_LEGAL` added to the closed reason-code set**: the closed set is exactly {`UNKNOWN_CARD`, `BANNED_CARD`, `NOT_YET_LEGAL`, `COPY_LIMIT_EXCEEDED`, `FORMAT_INCOMPATIBLE`, `SIZE_VIOLATION`, `LEGEND_COUNT_VIOLATION`, `RAM_VIOLATION`}; a card ruled `not-yet-legal` (R13) in the **tournament** context yields `reason_code=NOT_YET_LEGAL` (distinct from `BANNED_CARD`) with the card listed in `offending_cards`, enforced consistently across all three chokepoints (`max_copies` = 0; excluded from the tournament-scoped `CardDB`; `classify_rejection` rejects); casual-unrestricted / structural-only remain permissive (reported, not enforced) | R22d closed set + testable (d) (§2.3, marker **[Amd-16]**); §12.1 verification record |
+
+**Invariants confirmed unchanged by these amendments** (re-verified in §12.1):
+
+- Six `LegalityStatus` values: `legal`, `banned`, `restricted`, `not-yet-legal`,
+  `not-legal-for-format`, `superseded` (R13).
+- Exactly three contexts: `tournament`, `casual-unrestricted`, `structural-only` (F13).
+- Heat strictly {1,2,3}; 0 and 4 rejected (R14, U4).
+- Four-value `verification_status` domain: `verified`/`unverified`/`derived`/`conflicting`
+  (R30/§3.2).
+- **D5 raised-error set is exactly five** (R22a); the deck-rejection carrier `DeckRejection`
+  (R22d **[Amd-10]**) is a distinct **result value**, not a sixth exception type, and the
+  `LegalityResolution` disclosure structure (R22g **[Amd-13]**) is a result type, not an error.
+- The 10-point bypass-matrix / verified-chokepoint invariant, incl. the `CardDB`-scoped design
+  and `genome.py` byte-identical (R15/F12/S10).
+- Implementation manifest (§5) and the 7-stage sequence (§4: Stages 0–6); integration order
+  (§4 dependency graph); dual Stage-0 regression baselines (F16); protected files
+  (CSVs, `data/decks/` — no deck files, retired champion decks not restored [Amd-9],
+  `genome.py`, 1C artifacts).
+
+### 12.1 Verification performed on this amendment (plan-only)
+
+- **SHA-256 before amendment** (pre-amendment v1 document):
+  `F5D85F924831D841B43369895FFC9CDF5CCBB4BE2AE7142E8F9613CB4D891D90`.
+- **SHA-256 after amendment** (this amended document): recorded in the amendment report
+  accompanying this change.
+- **Round Amd-9…Amd-14 (this reconciliation round):** SHA-256 before amendment
+  `79AE02EF6015C7DCCEC15CB8FB75679ED9F8F1B572D83134C202FB99B3B8013C`; SHA-256 after amendment:
+  `8E608F9B9F7EB6B679A5AEDBBB7AA2870C5DF6120103F92686429346B28F08D7`.
+- **Round Amd-15 (deterministic tie-break closure, this round):** SHA-256 before amendment
+  `8E608F9B9F7EB6B679A5AEDBBB7AA2870C5DF6120103F92686429346B28F08D7`; SHA-256 after amendment:
+  recorded in the amendment report accompanying this change.
+- **Round Amd-16 (`NOT_YET_LEGAL` into the R22d closed set, this round):** SHA-256 before amendment
+  `DE5162D245A64855046966C0C6CFB4E12EFF8BA40F872D6BB3DD776FF15B9387`; SHA-256 after amendment:
+  `73D98E8B3B2EDEDEC1418BF4C06C6A2627AF91F64854393F9185B34154F90150`.
+- **Resolver-ordering consistency**: the R22b ordering is stated once, in full, in §2.3, and is
+  referenced identically (not re-stated differently) in §1.4 (via R22a/R22b), §2.6 (R30/Amd-5),
+  §3.2 (Amd-3 note), §3.4 (resolver), §3.7 (Amd-6), §4 Stage 3, §5 (manifest rows), §6 (test
+  bullets), and §8 Stage-3 PASS — all consistent with the six-step order above, with
+  contradiction detection **preceding** verification-status filtering at every occurrence.
+- **Invariants unchanged**: see the table above; each was re-checked against the amended text and
+  found unmodified.
+- **Scope**: only this plan file was modified. No source, test, CSV, fixture, or run artifact was
+  touched; nothing was staged, committed, or pushed; the optimiser/tests were not run.

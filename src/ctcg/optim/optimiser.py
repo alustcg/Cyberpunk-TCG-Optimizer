@@ -37,6 +37,17 @@ def _db(data_dir: str) -> CardDB:
     return _DB_CACHE[data_dir]
 
 
+def _gate_deck(run_context, db: CardDB, deck: Deck) -> None:
+    """Stage 3 (R15/F13): gate one deck through the service's context-aware
+    rejection check.  Rejected ⇒ ``DeckRejectedError`` (typed, never a silent
+    repair); tournament context with a missing policy propagates
+    ``TournamentPolicyMissingError`` (F13)."""
+    from ..legality import DeckRejectedError
+    rejection = run_context.classify_rejection(deck, db=db)
+    if rejection is not None:
+        raise DeckRejectedError(rejection)
+
+
 def evaluate_task(task: tuple) -> dict:
     """Candidate vs one opponent over `matches` matches. Runs in a worker.
 
@@ -44,9 +55,22 @@ def evaluate_task(task: tuple) -> dict:
     Games 2–3 follow Tournament Rule 3.4.1: the loser of the previous game picks who starts
     (via the ``TableSideboard``/``NoSideboard`` policy's ``pick_first`` method). No alternating
     ``first=m % 2`` heuristic is used here.
+
+    The task tuple is the historical 10 elements; Stage 3 (R15/F13) optionally appends
+    an 11th — a ``LegalityService`` run-context that gates both decks before any
+    match is scored (rejected ⇒ ``DeckRejectedError``; a tournament context with a
+    missing policy propagates ``TournamentPolicyMissingError``).  10-element tasks
+    keep the historical behaviour exactly.
     """
-    data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict = task
+    if len(task) == 11:
+        data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict, run_context = task
+    else:
+        data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict = task
+        run_context = None
     db = _db(data_dir)
+    if run_context is not None:
+        _gate_deck(run_context, db, cand)
+        _gate_deck(run_context, db, opp)
     pol = TableSideboard(MatchupTable.from_dict(table_dict))
     points, records = 0.0, []
     for m in range(matches):
@@ -438,9 +462,21 @@ class Config:
 
 
 class Optimiser:
-    def __init__(self, cfg: Config) -> None:
+    def __init__(self, cfg: Config, run_context=None) -> None:
+        """``run_context`` (Stage 3, R15/F12): an optional ``LegalityService``.
+        When given, the **ban/restriction scope is applied to the CardDB the GA
+        receives** — every selection path (``legal_pool`` pool selection, the
+        unfiltered ``genome.mutate`` Legend op, ``genome.repair`` refill,
+        crossover) then reads only legal cards, and ``genome.py`` stays
+        byte-identical.  A tournament context with a missing policy raises
+        ``TournamentPolicyMissingError`` here (F13 — never degrades).  Without
+        a run-context the historical behaviour is unchanged.
+        """
         self.cfg = cfg
         self.db = _db(str(cfg.data_dir))
+        self.run_context = run_context
+        if run_context is not None:
+            self.db = run_context.scoped_card_db(self.db)
         # Stage 2: resolve mandatory Legends against the DB (db.get returns Card | None; it never raises).
         # Identity: each resolved Card's full_name is the canonical mandatory identity (models.py:24).
         # Distinctness: Card.name must be distinct (validate_deck LEGEND_DUPLICATE_NAME, deck.py:56-59).
@@ -496,6 +532,8 @@ class Optimiser:
         table = self.table.to_dict()
         tasks = [(str(self.cfg.data_dir), ci, oi, c, o, matches, seed + 101 * oi, self.cfg.fmt, self.cfg.agent, table)
                  for ci, c in enumerate(cands) for oi, o in enumerate(opps)]
+        if self.run_context is not None:          # Stage 3 (R15/F13): thread the gate through the pipeline
+            tasks = [t + (self.run_context,) for t in tasks]
         pts = [[0.0] * len(opps) for _ in cands]
         for r in self._run(tasks):
             pts[r["ci"]][r["oi"]] = r["points"] / r["matches"]

@@ -1,4 +1,4 @@
-"""The versioning subsystem (Milestone 2, Stage 2: R7–R10).
+"""The versioning subsystem (Milestone 2, Stage 2: R7–R10; Stage 3: R11–R22).
 
 Public surface:
 
@@ -12,20 +12,32 @@ Public surface:
   :func:`resolve_erratum`;
 - effective text (R9): :func:`effective_text`, :func:`get_clarifications`,
   :class:`TextProvenance`;
-- typed errors: everything in :mod:`ctcg.versioning.errors`.
+- legality policy (R11–R13, R22): :class:`LegalityEntry`,
+  :class:`LegalityList`, :class:`StatusTransition`, :data:`LEGALITY_STATUSES`,
+  :func:`validate_status`, :func:`load_policy_file`;
+- typed errors: everything in :mod:`ctcg.versioning.errors`, including the five
+  Stage-3 D5 legality error types (R22a/Amd-1) and the two
+  ``TournamentPolicyMissingError`` reason constants (R22a/Amd-7).
 """
 from __future__ import annotations
 
 from .errors import (
     ErrataConflictError,
     ErrataMetadataError,
+    HeatOutOfRangeError,
     InvalidVerificationStatusError,
+    LegalityStatusError,
+    NO_APPLICABLE_RECORD,
+    NO_VERIFIED_RECORD,
+    PolicyConflictError,
+    PolicyEntryError,
     RulesetConflictError,
     RulesetMetadataError,
     RulesetResolutionError,
     RulesetUnverifiedError,
     SourceMetadataError,
     TextProvenanceError,
+    TournamentPolicyMissingError,
     VersioningArgumentError,
     VersioningError,
 )
@@ -36,6 +48,14 @@ from .errata import (
     effective_text,
     get_clarifications,
     resolve_erratum,
+)
+from .policy import (
+    LEGALITY_STATUSES,
+    LegalityEntry,
+    LegalityList,
+    StatusTransition,
+    load_policy_file,
+    validate_status,
 )
 from .provenance import TextProvenance
 from .ruleset import (
@@ -62,8 +82,17 @@ __all__ = [
     "ErrataMetadataError",
     "ErrataRecord",
     "ErrataRegistry",
+    "HeatOutOfRangeError",
     "InvalidVerificationStatusError",
+    "LEGALITY_STATUSES",
+    "LegalityEntry",
+    "LegalityList",
+    "LegalityStatusError",
+    "NO_APPLICABLE_RECORD",
+    "NO_VERIFIED_RECORD",
     "PERMITTED_STATUSES",
+    "PolicyConflictError",
+    "PolicyEntryError",
     "RulesetConflictError",
     "RulesetMetadataError",
     "RulesetRegistry",
@@ -72,8 +101,10 @@ __all__ = [
     "RulesetVersion",
     "SourceMetadataError",
     "SourceRecord",
+    "StatusTransition",
     "TextProvenance",
     "TextProvenanceError",
+    "TournamentPolicyMissingError",
     "VersioningArgumentError",
     "VersioningError",
     "coerce_formats",
@@ -81,6 +112,7 @@ __all__ = [
     "get_clarifications",
     "is_repo_relative_path",
     "is_url",
+    "load_policy_file",
     "load_ruleset_file",
     "preview_ruleset",
     "require_card",
@@ -89,4 +121,5 @@ __all__ = [
     "require_registry",
     "resolve_erratum",
     "resolve_ruleset",
+    "validate_status",
 ]

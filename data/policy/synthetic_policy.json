@@ -1,0 +1,229 @@
+{
+  "version": "synthetic-v1 (test data — Amd-6 coverage obligations; every record is synthetic, see record_id SYN-*)",
+  "format": null,
+  "superseded_by": null,
+  "entries": [
+    {
+      "record_id": "SYN-LEGAL-001",
+      "identity": "Chrome Fang",
+      "status": "legal",
+      "effective_date": "2026-01-01",
+      "announced_on": "2025-12-01",
+      "source": {
+        "description": "Synthetic verified legal baseline (test machinery, Amd-6).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-01-15"
+      },
+      "rationale": "Synthetic baseline ruling: card is legal in all formats."
+    },
+    {
+      "record_id": "SYN-LEGAL-002",
+      "identity": "Chrome Fang",
+      "status": "legal",
+      "effective_date": "2026-01-01",
+      "announced_on": "2025-12-20",
+      "source": {
+        "description": "Synthetic unverified duplicate ruling (test machinery: same ruling, different source — NOT a conflict, Amd-12/Amd-15).",
+        "verification_status": "unverified"
+      },
+      "rationale": "Synthetic: identical ruling to SYN-LEGAL-001 with different provenance — resolution must succeed and stay traceable."
+    },
+    {
+      "record_id": "SYN-LEGAL-003",
+      "identity": "Chrome Fang",
+      "status": "legal",
+      "effective_date": "2026-01-01",
+      "announced_on": "2025-12-28",
+      "source": {
+        "description": "Synthetic verified second source (test machinery: announced_on tie-break, Amd-15).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-01-12"
+      },
+      "rationale": "Synthetic: same ruling, later announcement — deterministic representative selection."
+    },
+    {
+      "record_id": "SYN-UNV-001",
+      "identity": "6th Street Recruits",
+      "status": "legal",
+      "effective_date": "2026-01-01",
+      "source": {
+        "description": "Synthetic unverified record (test machinery: drives NO_VERIFIED_RECORD in tournament).",
+        "verification_status": "unverified"
+      },
+      "rationale": "Synthetic: applicable but never verified — tournament context must raise, casual must report provisional."
+    },
+    {
+      "record_id": "SYN-DRV-001",
+      "identity": "Night City Streetlight",
+      "status": "legal",
+      "effective_date": "2026-02-01",
+      "source": {
+        "description": "Synthetic derived record (test machinery: derived with preserved derived_from, R22c).",
+        "verification_status": "derived",
+        "derived_from": "SYN-LEGAL-001"
+      },
+      "rationale": "Synthetic: derived ruling — must stay labelled-provisional in every context, derived_from preserved."
+    },
+    {
+      "record_id": "SYN-CON-001",
+      "identity": "Corpo Blackmail",
+      "status": "restricted",
+      "copy_limit": 1,
+      "effective_date": "2026-02-01",
+      "source": {
+        "description": "Synthetic per-record conflicting ruling (test machinery: surfaced, never treated as verified — R22b step 3, conflation guard).",
+        "verification_status": "conflicting"
+      },
+      "rationale": "Synthetic: a single record carrying conflicting verification status must NOT itself trigger PolicyConflictError (that is cross-record, step 2), but must never be selectable as verified."
+    },
+    {
+      "record_id": "SYN-CONFLICT-A",
+      "identity": "Synthetic Conflict Card",
+      "status": "legal",
+      "effective_date": "2026-03-01",
+      "source": {
+        "description": "Synthetic contradiction pair, side A (verified).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-03-02"
+      },
+      "rationale": "Synthetic: contradicts SYN-CONFLICT-B — both applicable on the same format/date ⇒ PolicyConflictError (R22b step 2, before verification filtering)."
+    },
+    {
+      "record_id": "SYN-CONFLICT-B",
+      "identity": "Synthetic Conflict Card",
+      "status": "banned",
+      "effective_date": "2026-03-15",
+      "source": {
+        "description": "Synthetic contradiction pair, side B (derived — unverified side).",
+        "verification_status": "derived",
+        "derived_from": "SYN-LEGAL-001"
+      },
+      "rationale": "Synthetic: unverified side of a genuine cross-record contradiction — the conflict must still fire even though this record is not verified (conflation guard: per-record status alone never fires it; the ruling disagreement does)."
+    },
+    {
+      "record_id": "SYN-COPY-A",
+      "identity": "Synthetic Copy Conflict",
+      "status": "restricted",
+      "copy_limit": 1,
+      "effective_date": "2026-04-01",
+      "source": {
+        "description": "Synthetic copy-limit contradiction, side A (copy limit 1).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-04-02"
+      },
+      "rationale": "Synthetic: copy limit is ruling content (Amd-12) — 1 vs 2 is a conflict."
+    },
+    {
+      "record_id": "SYN-COPY-B",
+      "identity": "Synthetic Copy Conflict",
+      "status": "restricted",
+      "copy_limit": 2,
+      "effective_date": "2026-04-15",
+      "source": {
+        "description": "Synthetic copy-limit contradiction, side B (copy limit 2).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-04-16"
+      },
+      "rationale": "Synthetic: same status, different copy limit ⇒ PolicyConflictError."
+    },
+    {
+      "record_id": "SYN-ROT-OLD",
+      "identity": "Synthetic Rotation Card",
+      "status": "banned",
+      "effective_date": "2025-06-01",
+      "superseded_date": "2026-06-01",
+      "source": {
+        "description": "Synthetic replacement pair, earlier record (ban in force 2025-06-01 … 2026-05-31).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2025-06-01"
+      },
+      "rationale": "Synthetic: earlier ruling, superseded on 2026-06-01 by SYN-ROT-NEW — as-of date resolves the record in force (R22)."
+    },
+    {
+      "record_id": "SYN-ROT-NEW",
+      "identity": "Synthetic Rotation Card",
+      "status": "legal",
+      "effective_date": "2026-06-01",
+      "source": {
+        "description": "Synthetic replacement pair, later record (legal from 2026-06-01).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-06-01"
+      },
+      "rationale": "Synthetic: later record replacing SYN-ROT-OLD; a historical ban does not erase the earlier historical ruling (both remain traceable via superseded_date)."
+    },
+    {
+      "record_id": "SYN-FB-LEGAL",
+      "identity": "Synthetic Future Ban",
+      "status": "legal",
+      "effective_date": "2026-01-01",
+      "superseded_date": "2027-01-01",
+      "source": {
+        "description": "Synthetic future-ban pair, legal side (in force until 2026-12-31).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-01-02"
+      },
+      "rationale": "Synthetic: legal until the ban's effective date."
+    },
+    {
+      "record_id": "SYN-FB-BAN",
+      "identity": "Synthetic Future Ban",
+      "status": "banned",
+      "effective_date": "2027-01-01",
+      "announced_on": "2026-10-01",
+      "source": {
+        "description": "Synthetic future-ban pair, ban side (effective 2027-01-01).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-10-05"
+      },
+      "rationale": "Synthetic: a ban announced early must not apply before its effective date (R22); preview_changes surfaces it as a scheduled change."
+    },
+    {
+      "record_id": "SYN-NLF-001",
+      "identity": "Synthetic Format Excluded",
+      "status": "not-legal-for-format",
+      "effective_date": "2026-01-01",
+      "source": {
+        "description": "Synthetic format-incompatible record (test machinery: FORMAT_INCOMPATIBLE classification).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-01-05"
+      },
+      "rationale": "Synthetic: card not legal for the requested format — distinct from banned (R20/R22d)."
+    },
+    {
+      "record_id": "SYN-SUP-001",
+      "identity": "Synthetic Superseded Card",
+      "status": "superseded",
+      "effective_date": "2025-01-01",
+      "source": {
+        "description": "Synthetic record using the superseded status value (six-value domain coverage).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2025-01-02"
+      },
+      "rationale": "Synthetic: exercises the 'superseded' member of the R13 six-value status domain."
+    },
+    {
+      "record_id": "SYN-NYL-001",
+      "identity": "Synthetic Upcoming Card",
+      "status": "not-yet-legal",
+      "effective_date": "2026-01-01",
+      "source": {
+        "description": "Synthetic record using the not-yet-legal status value (six-value domain coverage).",
+        "source_document": "docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md",
+        "verification_status": "verified",
+        "verified_on": "2026-01-03"
+      },
+      "rationale": "Synthetic: exercises the 'not-yet-legal' member of the R13 six-value status domain."
+    }
+  ]
+}

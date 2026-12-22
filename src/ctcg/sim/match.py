@@ -62,10 +62,31 @@ def _plan_supports_match_state(policy) -> bool:
         return False
 
 
+def _gate_decks(run_context, db: CardDB, decks: list[Deck]) -> None:
+    """Stage 3 (R15/F13): gate both decks through the service's context-aware
+    rejection check before the first game.  A rejected deck raises
+    ``DeckRejectedError`` (typed, R22d — never a silent repair); a tournament
+    context with a missing policy / contradictory rulings propagates
+    ``TournamentPolicyMissingError`` / ``PolicyConflictError`` (F13)."""
+    from ..legality import DeckRejectedError
+    for deck in decks:
+        rejection = run_context.classify_rejection(deck, db=db)
+        if rejection is not None:
+            raise DeckRejectedError(rejection)
+
+
 def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: str = "greedy", seed: int = 0,
                policy0=None, policy1=None, first: int | None = None,
-               reveal_legends_after_game1: bool = True) -> MatchResult:
-    """Play one match between two registered decklists. Player 0 is `deck0`."""
+               reveal_legends_after_game1: bool = True, run_context=None) -> MatchResult:
+    """Play one match between two registered decklists. Player 0 is `deck0`.
+
+    ``run_context`` (Stage 3, R15/F13; plan §3.6 naming — backward-compatible
+    optional parameter): an optional ``LegalityService``.  When given, both
+    registered decks must pass the service's context-aware legality gate before
+    any game is played.  With no gate the historical behaviour is unchanged.
+    """
+    if run_context is not None:
+        _gate_decks(run_context, db, [deck0, deck1])
     pol = [policy0 or NoSideboard(), policy1 or NoSideboard()]
     decks = [deck0, deck1]
     res = MatchResult(None, (0, 0))
