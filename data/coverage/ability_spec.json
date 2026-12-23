@@ -1,0 +1,71 @@
+[
+  {
+    "card": "V - Corporate Exile",
+    "source": "data/Legend.csv (SD01 #012): keywords 'Go Solo'; text: \"GO SOLO (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.)\"",
+    "behaviours": [
+      {
+        "behaviour": "go_solo_plays_ready",
+        "nodeid": "tests/test_ability_coverage.py::test_vce_go_solo_plays_ready",
+        "description": "Playing V with Go Solo pays the Legend's cost and it enters the field as a ready (unspent) Unit."
+      },
+      {
+        "behaviour": "go_solo_attacks_this_turn",
+        "nodeid": "tests/test_ability_coverage.py::test_vce_go_solo_attacks_this_turn",
+        "description": "V may attack in the same turn it is played with Go Solo."
+      },
+      {
+        "behaviour": "go_solo_removed_from_game",
+        "nodeid": "tests/test_ability_coverage.py::test_vce_go_solo_removed_from_game",
+        "description": "When V leaves the field, it is removed from the game rather than going to trash."
+      }
+    ]
+  },
+  {
+    "card": "Goro Takemura - Hands Unclean",
+    "source": "data/Legend.csv (SD02 #012): keywords 'Go Solo; Blocker'; text: \"GO SOLO (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.) BLOCKER (You may spend this Unit to redirect a rival Unit's attack to it instead.)\"",
+    "behaviours": [
+      {
+        "behaviour": "go_solo_plays_ready",
+        "nodeid": "tests/test_ability_coverage.py::test_goro_go_solo_plays_ready",
+        "description": "Playing Goro with Go Solo pays the Legend's cost and he enters the field as a ready (unspent) Unit."
+      },
+      {
+        "behaviour": "go_solo_attacks_this_turn",
+        "nodeid": "tests/test_ability_coverage.py::test_goro_go_solo_attacks_this_turn",
+        "description": "Goro may attack in the same turn he is played with Go Solo."
+      },
+      {
+        "behaviour": "go_solo_removed_from_game",
+        "nodeid": "tests/test_ability_coverage.py::test_goro_go_solo_removed_from_game",
+        "description": "When Goro leaves the field, he is removed from the game rather than going to trash."
+      },
+      {
+        "behaviour": "blocker_redirects_attack",
+        "nodeid": "tests/test_ability_coverage.py::test_goro_blocker_redirects_attack",
+        "description": "During REACT, Goro may be spent to redirect a rival Unit's attack onto himself instead of its target."
+      }
+    ]
+  },
+  {
+    "card": "Deadman Transmitter",
+    "source": "data/Gear.csv (MS01 #024): power '+1'; text: \"(Equip to a friendly Unit or face-up Legend.) If this Unit would be defeated, defeat its \\\"DEADMAN TRANSMITTER\\\" instead.\"",
+    "behaviours": [
+      {
+        "behaviour": "defeat_replacement",
+        "nodeid": "tests/test_ability_coverage.py::test_deadman_transmitter_defeats_instead_of_host",
+        "description": "When a Unit or face-up Legend equipped with the Deadman Transmitter would be defeated, the Deadman Transmitter is defeated instead and the equipped Unit survives."
+      }
+    ]
+  },
+  {
+    "card": "Mantis Blades",
+    "source": "data/Gear.csv (MS01 #025): power '+2'; text: \"(Equip to a friendly Unit or face-up Legend.)\" — the +2 power is the card's power column (persistent effect).",
+    "behaviours": [
+      {
+        "behaviour": "power_bonus_plus_two",
+        "nodeid": "tests/test_ability_coverage.py::test_mantis_blades_grants_plus_two_power",
+        "description": "While equipped, the Mantis Blades grant their host +2 Power."
+      }
+    ]
+  }
+]

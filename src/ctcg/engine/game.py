@@ -116,6 +116,7 @@ class Game:
         self.max_turns = 300
         self.effects = NullEffects()
         self.db: CardDB | None = None      # the card database (for agents that need the card pool)
+        self.coverage_ctx: "object | None" = None  # Stage 4 (R24/F14): execution-gate context
         self.stack: list[EffectRun] = []
         self.decision: Decision | None = None
         self.mods: list[Mod] = []
@@ -130,12 +131,14 @@ class Game:
 
     @classmethod
     def new(cls, db: CardDB, deck0: Deck, deck1: Deck, seed: int = 0, first: int | None = None,
-            payment_mode: str = "canonical", max_turns: int = 300, reveal_legends: bool = False) -> "Game":
+            payment_mode: str = "canonical", max_turns: int = 300, reveal_legends: bool = False,
+            coverage_ctx=None) -> "Game":
         g = cls()
         g.db = db
         g.rng = random.Random(seed)
         g.payment_mode = payment_mode
         g.max_turns = max_turns
+        g.coverage_ctx = coverage_ctx
         g.first = g.rng.randrange(2) if first is None else first
         for p, deck in enumerate((deck0, deck1)):
             ps = g.players[p]
@@ -695,8 +698,24 @@ class Game:
         self.effects.on_play(self, p, inst)
         return fu
 
+    def _gate_card(self, card_name: str) -> None:
+        """Stage 4 (R24/F14): run the fail-loud execution gate for a card that
+        is about to be played.  A no-op when no coverage context is attached
+        (the historical behaviour is preserved exactly).  Under a competitive
+        context an unverified target raises
+        :class:`~ctcg.engine.errors.AbilityNotImplementedError`; under a casual
+        context the play proceeds and a disclosure is recorded on the shared
+        context.  The decision is deterministic and clone-safe (R24).
+        """
+        ctx = self.coverage_ctx
+        if ctx is None:
+            return
+        from ..coverage.ability_coverage import gate
+        gate(ctx, card_name)
+
     def play_gear(self, p: int, inst: CardInst, target: tuple) -> None:
         """target = ("unit"|"legend", uid of the Unit / Legend card)."""
+        self._gate_card(inst.card.full_name)
         fx.equip(self, p, inst, target)
         if "CYBERWARE" in _traits(inst.card):
             self.turn_flags[("cyber", p)] = True
@@ -723,6 +742,8 @@ class Game:
     def _play(self, p: int, a: Play) -> None:
         ps = self.players[p]
         inst = ps.hand[a.hand_index]
+        if inst.card.card_type == CardType.UNIT:
+            self._gate_card(inst.card.full_name)   # R24/F14: block before any payment (no side effects)
         self._pay(p, a.pay)
         ps.hand.pop(a.hand_index)
         t = inst.card.card_type
@@ -738,6 +759,7 @@ class Game:
 
     def _play_legend(self, p: int, a: PlayLegend) -> None:
         ps = self.players[p]
+        self._gate_card(ps.legends[a.slot].inst.card.full_name)   # R24/F14: block before any payment
         self._pay(p, a.pay)
         s = ps.legends.pop(a.slot)
         go_solo = "Go Solo" in s.inst.card.keywords

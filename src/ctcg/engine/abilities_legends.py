@@ -105,7 +105,7 @@ def _pour_apply(g, run):
             g._draw(run.me, 1)
 
 
-reg("Jackie Welles - Pour One Out", trig("play", [pick("adj", _pour_opts, lo=0, hi=1), do(_pour_apply)],
+reg("Jackie Welles - Pour One Out For Me", trig("play", [pick("adj", _pour_opts, lo=0, hi=1), do(_pour_apply)],
                                          _pour_filter, once=True))
 # (Jackie Welles - Mama's Favorite: replacement effect handled in Game._defeat)
 

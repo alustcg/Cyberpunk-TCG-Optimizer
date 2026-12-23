@@ -126,7 +126,7 @@ def test_jackie_mamas_favorite_can_take_a_defeat_for_a_friendly_unit():
 
 def test_jackie_pour_one_out_adjusts_down_and_draws_on_new_min():
     g = table()
-    legend(g, 0, "Jackie Welles - Pour One Out", replace=True)
+    legend(g, 0, "Jackie Welles - Pour One Out For Me", replace=True)
     gig(g, 0, 6, 2)
     g.players[0].hand = [g._inst(mk("BlueU", colour=Colour.BLUE), 0)]
     g.step([a for a in g.legal_actions() if isinstance(a, Play)][0])

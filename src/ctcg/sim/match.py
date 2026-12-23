@@ -77,13 +77,21 @@ def _gate_decks(run_context, db: CardDB, decks: list[Deck]) -> None:
 
 def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: str = "greedy", seed: int = 0,
                policy0=None, policy1=None, first: int | None = None,
-               reveal_legends_after_game1: bool = True, run_context=None) -> MatchResult:
+               reveal_legends_after_game1: bool = True, run_context=None,
+               coverage_ctx=None) -> MatchResult:
     """Play one match between two registered decklists. Player 0 is `deck0`.
 
     ``run_context`` (Stage 3, R15/F13; plan §3.6 naming — backward-compatible
     optional parameter): an optional ``LegalityService``.  When given, both
     registered decks must pass the service's context-aware legality gate before
     any game is played.  With no gate the historical behaviour is unchanged.
+
+    ``coverage_ctx`` (Stage 4, R24/F14; a **separate** optional parameter, never
+    overloaded onto ``run_context``): an optional ``CoverageContext`` execution
+    gate.  When given, every game it spawns enforces the fail-loud gate on the
+    target cards — a competitive context blocks an unverified target with a typed
+    error; a casual context proceeds and discloses.  With no context the
+    historical behaviour is unchanged.
     """
     if run_context is not None:
         _gate_decks(run_context, db, [deck0, deck1])
@@ -119,7 +127,8 @@ def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: st
             used = [decks[0], decks[1]]
         res.sideboarded.append((_differs(used[0], decks[0]), _differs(used[1], decks[1])))
         res_records_first = first_player                        # record who actually started this game (for tests)
-        g = Game.new(db, used[0], used[1], seed=seed * 7 + game_no, first=first_player, reveal_legends=legends_known)
+        g = Game.new(db, used[0], used[1], seed=seed * 7 + game_no, first=first_player, reveal_legends=legends_known,
+                     coverage_ctx=coverage_ctx)
         play_game(g, [make_agent(agent, seed * 31 + game_no), make_agent(agent, seed * 31 + game_no + 1000)])
         w = g.winner
         if w is not None:

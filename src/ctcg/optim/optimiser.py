@@ -59,14 +59,23 @@ def evaluate_task(task: tuple) -> dict:
     The task tuple is the historical 10 elements; Stage 3 (R15/F13) optionally appends
     an 11th — a ``LegalityService`` run-context that gates both decks before any
     match is scored (rejected ⇒ ``DeckRejectedError``; a tournament context with a
-    missing policy propagates ``TournamentPolicyMissingError``).  10-element tasks
-    keep the historical behaviour exactly.
+    missing policy propagates ``TournamentPolicyMissingError``); Stage 4 (R24/F14)
+    optionally appends a 12th — a ``CoverageContext`` execution gate (a **separate**
+    symbol, never overloaded onto ``run_context``) forwarded to every
+    :func:`play_match`, so competitive evaluation blocks unverified target cards with
+    a typed error while casual evaluation proceeds and discloses.  10- and 11-element
+    tasks keep the historical behaviour exactly.
     """
-    if len(task) == 11:
+    if len(task) == 12:
+        (data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict,
+         run_context, coverage_ctx) = task
+    elif len(task) == 11:
         data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict, run_context = task
+        coverage_ctx = None
     else:
         data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict = task
         run_context = None
+        coverage_ctx = None
     db = _db(data_dir)
     if run_context is not None:
         _gate_deck(run_context, db, cand)
@@ -74,7 +83,8 @@ def evaluate_task(task: tuple) -> dict:
     pol = TableSideboard(MatchupTable.from_dict(table_dict))
     points, records = 0.0, []
     for m in range(matches):
-        r = play_match(db, cand, opp, fmt, agent, seed + m, pol, pol)
+        r = play_match(db, cand, opp, fmt, agent, seed + m, pol, pol,
+                       coverage_ctx=coverage_ctx)
         points += r.points
         records += r.records
     return {"ci": ci, "oi": oi, "points": points, "matches": matches, "records": records}
@@ -462,7 +472,7 @@ class Config:
 
 
 class Optimiser:
-    def __init__(self, cfg: Config, run_context=None) -> None:
+    def __init__(self, cfg: Config, run_context=None, coverage_ctx=None) -> None:
         """``run_context`` (Stage 3, R15/F12): an optional ``LegalityService``.
         When given, the **ban/restriction scope is applied to the CardDB the GA
         receives** — every selection path (``legal_pool`` pool selection, the
@@ -471,10 +481,19 @@ class Optimiser:
         byte-identical.  A tournament context with a missing policy raises
         ``TournamentPolicyMissingError`` here (F13 — never degrades).  Without
         a run-context the historical behaviour is unchanged.
+
+        ``coverage_ctx`` (Stage 4, R24/F14; a **separate** optional parameter,
+        never overloaded onto ``run_context``): an optional ``CoverageContext``
+        execution gate.  When given it is appended (as the task's 12th element,
+        with ``run_context`` occupying the 11th) to every evaluation task so
+        competitive evaluation blocks unverified target cards with a typed error
+        while casual evaluation proceeds and discloses.  Without a coverage
+        context the historical behaviour is unchanged.
         """
         self.cfg = cfg
         self.db = _db(str(cfg.data_dir))
         self.run_context = run_context
+        self.coverage_ctx = coverage_ctx
         if run_context is not None:
             self.db = run_context.scoped_card_db(self.db)
         # Stage 2: resolve mandatory Legends against the DB (db.get returns Card | None; it never raises).
@@ -532,8 +551,12 @@ class Optimiser:
         table = self.table.to_dict()
         tasks = [(str(self.cfg.data_dir), ci, oi, c, o, matches, seed + 101 * oi, self.cfg.fmt, self.cfg.agent, table)
                  for ci, c in enumerate(cands) for oi, o in enumerate(opps)]
-        if self.run_context is not None:          # Stage 3 (R15/F13): thread the gate through the pipeline
-            tasks = [t + (self.run_context,) for t in tasks]
+        if self.run_context is not None or self.coverage_ctx is not None:
+            # Stage 3 (R15/F13) / Stage 4 (R24/F14): thread the gates through the
+            # pipeline.  Positions are fixed: ``run_context`` always occupies the
+            # 11th slot and ``coverage_ctx`` the 12th (``evaluate_task`` unpacks
+            # by position), even when either gate is absent.
+            tasks = [t + (self.run_context, self.coverage_ctx) for t in tasks]
         pts = [[0.0] * len(opps) for _ in cands]
         for r in self._run(tasks):
             pts[r["ci"]][r["oi"]] = r["points"] / r["matches"]
