@@ -40,3 +40,10 @@ class AbilityNotImplementedError(EngineError):
             f"Ability not implemented for {card!r} (coverage state {state}); "
             f"missing behaviour: {missing}"
         )
+
+    def __reduce__(self):
+        """Pickling round-trip (Stage 5, R28): the exception crosses the worker
+        pool boundary as data, so the exact ``(card, state, missing)`` payload
+        — not just the formatted message — must survive to the parent process,
+        where the failed-run record is built from it."""
+        return (AbilityNotImplementedError, (self.card, self.state, self.missing))

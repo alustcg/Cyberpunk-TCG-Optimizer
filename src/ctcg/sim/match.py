@@ -36,6 +36,7 @@ class MatchResult:
     records: list[dict] = field(default_factory=list)      # one per game, for statistics
     sideboarded: list[tuple[bool, bool]] = field(default_factory=list)   # per game: did each side swap cards?
     reveals: list[str] = field(default_factory=list)       # when the Legends became known (for tests/audit)
+    run_identity: object | None = None  # Stage 5 (R28): the resolved RunContext this match was scored under; None for direct plays
 
     @property
     def points(self) -> float:
@@ -78,7 +79,7 @@ def _gate_decks(run_context, db: CardDB, decks: list[Deck]) -> None:
 def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: str = "greedy", seed: int = 0,
                policy0=None, policy1=None, first: int | None = None,
                reveal_legends_after_game1: bool = True, run_context=None,
-               coverage_ctx=None) -> MatchResult:
+               coverage_ctx=None, run_identity=None) -> MatchResult:
     """Play one match between two registered decklists. Player 0 is `deck0`.
 
     ``run_context`` (Stage 3, R15/F13; plan §3.6 naming — backward-compatible
@@ -92,6 +93,12 @@ def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: st
     target cards — a competitive context blocks an unverified target with a typed
     error; a casual context proceeds and discloses.  With no context the
     historical behaviour is unchanged.
+
+    ``run_identity`` (Stage 5, R28): the resolved run identity
+    (a :class:`~ctcg.runs.RunContext`) to stamp onto the returned
+    :class:`MatchResult`.  It is provenance only — it never changes play;
+    with no identity the historical behaviour is unchanged (the result's
+    ``run_identity`` stays ``None``).
     """
     if run_context is not None:
         _gate_decks(run_context, db, [deck0, deck1])
@@ -157,4 +164,6 @@ def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: st
                 first_player = loser
     res.score = (wins[0], wins[1])
     res.winner = 0 if wins[0] > wins[1] else 1 if wins[1] > wins[0] else None
+    if run_identity is not None:
+        res.run_identity = run_identity
     return res

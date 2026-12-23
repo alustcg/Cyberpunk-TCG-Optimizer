@@ -22,6 +22,8 @@ from ..cards import Card, CardType, CardDB, Deck, load_cards, validate_deck
 from ..cards.deck import LEGEND_COUNT, MAIN_MAX, MAX_COPIES
 from ..cards.deckgen import legal_pool, random_deck
 from ..cards.deckio import deck_from_dict, deck_to_dict, load_decks
+from ..engine.errors import AbilityNotImplementedError
+from ..runs import build_run_record, resolve_run_context, validate_run_record
 from ..sim.match import play_match
 from ..sim.tournament import wilson
 from . import InfeasibleDeckError, CheckpointIdentityError
@@ -63,31 +65,57 @@ def evaluate_task(task: tuple) -> dict:
     optionally appends a 12th — a ``CoverageContext`` execution gate (a **separate**
     symbol, never overloaded onto ``run_context``) forwarded to every
     :func:`play_match`, so competitive evaluation blocks unverified target cards with
-    a typed error while casual evaluation proceeds and discloses.  10- and 11-element
-    tasks keep the historical behaviour exactly.
+    a typed error while casual evaluation proceeds and discloses; Stage 5 (R28/D2)
+    optionally appends a 13th — the resolved run identity (a
+    :class:`~ctcg.runs.RunContext`) forwarded to every :func:`play_match` and
+    stamped onto each :class:`~ctcg.sim.match.MatchResult`.  10-, 11- and
+    12-element tasks keep the historical behaviour exactly (the identity is
+    never invented or back-filled for them).
     """
-    if len(task) == 12:
+    if len(task) == 13:
+        (data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict,
+         run_context, coverage_ctx, run_identity) = task
+    elif len(task) == 12:
         (data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict,
          run_context, coverage_ctx) = task
+        run_identity = None
     elif len(task) == 11:
         data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict, run_context = task
         coverage_ctx = None
+        run_identity = None
     else:
         data_dir, ci, oi, cand, opp, matches, seed, fmt, agent, table_dict = task
         run_context = None
         coverage_ctx = None
+        run_identity = None
     db = _db(data_dir)
     if run_context is not None:
         _gate_deck(run_context, db, cand)
         _gate_deck(run_context, db, opp)
     pol = TableSideboard(MatchupTable.from_dict(table_dict))
-    points, records = 0.0, []
+    points, records, disclosures = 0.0, [], []
     for m in range(matches):
-        r = play_match(db, cand, opp, fmt, agent, seed + m, pol, pol,
-                       coverage_ctx=coverage_ctx)
+        if run_identity is not None:
+            # Stage 5 (R28): identity threaded to the match and stamped onto the
+            # result.  The historical call shape (no ``run_identity`` argument)
+            # is preserved for 10-/11-/12-element tasks.
+            r = play_match(db, cand, opp, fmt, agent, seed + m, pol, pol,
+                           coverage_ctx=coverage_ctx, run_identity=run_identity)
+        else:
+            r = play_match(db, cand, opp, fmt, agent, seed + m, pol, pol,
+                           coverage_ctx=coverage_ctx)
         points += r.points
         records += r.records
-    return {"ci": ci, "oi": oi, "points": points, "matches": matches, "records": records}
+        if coverage_ctx is not None:
+            disclosures.extend(coverage_ctx.disclosures)
+    result = {"ci": ci, "oi": oi, "points": points, "matches": matches, "records": records}
+    if coverage_ctx is not None:
+        # Stage 5 (R28): the F14 disclosures this task produced (casual mode)
+        # ride back to the parent, where the run record lists them.  The key
+        # exists ONLY when a coverage gate is in play — a gate-less task
+        # returns exactly the historical five keys (test_ability_coverage.py).
+        result["disclosures"] = disclosures
+    return result
 
 
 def mutate_constrained(deck: Deck, db: CardDB, rng: random.Random,
@@ -472,7 +500,7 @@ class Config:
 
 
 class Optimiser:
-    def __init__(self, cfg: Config, run_context=None, coverage_ctx=None) -> None:
+    def __init__(self, cfg: Config, run_context=None, coverage_ctx=None, run_identity=None) -> None:
         """``run_context`` (Stage 3, R15/F12): an optional ``LegalityService``.
         When given, the **ban/restriction scope is applied to the CardDB the GA
         receives** — every selection path (``legal_pool`` pool selection, the
@@ -489,11 +517,20 @@ class Optimiser:
         competitive evaluation blocks unverified target cards with a typed error
         while casual evaluation proceeds and discloses.  Without a coverage
         context the historical behaviour is unchanged.
+
+        ``run_identity`` (Stage 5, R28/D2): a pre-resolved
+        :class:`~ctcg.runs.RunContext` (explicit injection; default ``None``).
+        When ``None`` it is resolved **exactly once** at :meth:`run` start via
+        ``resolve_run_context`` — the single frozen identity every
+        :func:`play_match` is stamped with and every run record carries (R29).
+        Direct ``play()``/``finish()`` calls without a resolved identity keep
+        the historical behaviour unchanged.
         """
         self.cfg = cfg
         self.db = _db(str(cfg.data_dir))
         self.run_context = run_context
         self.coverage_ctx = coverage_ctx
+        self.run_identity = run_identity
         if run_context is not None:
             self.db = run_context.scoped_card_db(self.db)
         # Stage 2: resolve mandatory Legends against the DB (db.get returns Card | None; it never raises).
@@ -557,6 +594,18 @@ class Optimiser:
             # 11th slot and ``coverage_ctx`` the 12th (``evaluate_task`` unpacks
             # by position), even when either gate is absent.
             tasks = [t + (self.run_context, self.coverage_ctx) for t in tasks]
+        if self.run_identity is not None:
+            # Stage 5 (R28/D2): the resolved run identity ALWAYS occupies the
+            # 13th slot (appended last), forwarded to every ``play_match`` and
+            # stamped onto every ``MatchResult``.  When the Stage-3/4 gates
+            # are absent the 10-slot task would otherwise gain the identity as
+            # an 11th element — which ``evaluate_task`` unpacks as the
+            # Stage-3 ``run_context`` — so slots 11/12 are explicitly padded
+            # with ``None`` (a ``None`` gate is a no-op in ``evaluate_task``).
+            if self.run_context is not None or self.coverage_ctx is not None:
+                tasks = [t + (self.run_identity,) for t in tasks]
+            else:
+                tasks = [t + (None, None, self.run_identity) for t in tasks]
         pts = [[0.0] * len(opps) for _ in cands]
         for r in self._run(tasks):
             pts[r["ci"]][r["oi"]] = r["points"] / r["matches"]
@@ -803,19 +852,56 @@ class Optimiser:
             self._load()
         if not self.population:
             self._init_population()
+        # Stage 5 (R28/D2): the run identity is resolved EXACTLY ONCE here —
+        # the single frozen :class:`~ctcg.runs.RunContext` every ``play_match``
+        # is stamped with and every run record carries (R29).  An explicitly
+        # injected identity (``Optimiser(..., run_identity=...)``) is used as
+        # is — one code path, explicit ≡ auto.
+        if self.run_identity is None:
+            self.run_identity = resolve_run_context(self.cfg, run_service=self.run_context,
+                                                    coverage_ctx=self.coverage_ctx, db=self.db)
         baseline = None
-        while self.generation < c.generations:
-            row = self.step()
-            if baseline is None and self.generation == 1:
-                baseline = row.get("holdout")
-            if progress:
-                print("  gen {generation:>3}: best {best:.3f}  mean {mean:.3f}  "
-                      "children beating parent {children_beating_parent}/{children}  "
-                      "holdout {h}  ({seconds}s)".format(h=row.get("holdout", "-"), **row), flush=True)
-        final = self.finish()
+        try:
+            while self.generation < c.generations:
+                row = self.step()
+                if baseline is None and self.generation == 1:
+                    baseline = row.get("holdout")
+                if progress:
+                    print("  gen {generation:>3}: best {best:.3f}  mean {mean:.3f}  "
+                          "children beating parent {children_beating_parent}/{children}  "
+                          "holdout {h}  ({seconds}s)".format(h=row.get("holdout", "-"), **row), flush=True)
+            final = self.finish()
+        except AbilityNotImplementedError as exc:
+            # Stage 5 (R28): F14 failed loud — a blocked play under competitive
+            # evaluation.  A failed run is still a run: record its identity and
+            # the blocked play (card, state, missing behaviour), then re-raise
+            # the ORIGINAL exception (same object — never swallowed, never
+            # downgraded).  Runs before pool shutdown; no partially completed
+            # record is ever handed to workers (the workers already terminated
+            # on this exception).
+            self._write_failed_record(exc)
+            raise
         if self.pool:
             self.pool.shutdown()
         return final
+
+    def _write_failed_record(self, exc: AbilityNotImplementedError) -> None:
+        """Stage 5 (R28): write ``run_record.json`` for a failed run — the
+        resolved identity (which stamps R29) plus the F14 blocked-play detail —
+        and re-raise is the caller's job.  The exception's exact payload
+        survives the worker-pool boundary via its ``__reduce__`` (D6); a
+        message-only exception would still record ``card``/``state``/``missing``
+        as ``None`` rather than guessing."""
+        record = build_run_record(
+            self.run_identity,
+            failure={"type": "AbilityNotImplementedError",
+                     "card": getattr(exc, "card", None),
+                     "state": getattr(exc, "state", None),
+                     "missing": getattr(exc, "missing", None),
+                     "generation": self.generation},
+        )
+        (self.out / "run_record.json").write_text(json.dumps(record, indent=1, ensure_ascii=False),
+                                                  encoding="utf-8")
 
     # --------------------------------------------------------------- reporting
     def finish(self) -> dict:
@@ -835,9 +921,25 @@ class Optimiser:
             out["baseline_matches"] = bn
         if self.cfg.paired_report:
             out["sideboard_paired_report"] = self._paired_report()
+        self._write_run_record(out)
         (self.out / "best_deck.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
         self._write_report(best, out)
         return out
+
+    def _write_run_record(self, out: dict) -> None:
+        """Stage 5 (R28/D3): assemble and write ``run_record.json`` — the
+        resolved identity, the evaluation results, and the F14 disclosures —
+        and add the identity stamp to the returned ``out`` dict.  ``finish()``
+        called without a resolved identity (direct calls, historical tests)
+        keeps the behaviour exactly unchanged: no record, no new key."""
+        if self.run_identity is None:
+            return
+        disclosures = list(self.coverage_ctx.disclosures) if self.coverage_ctx is not None else []
+        record = build_run_record(self.run_identity, evaluation=out, disclosures=disclosures)
+        validate_run_record(record)      # R29: the record must pass full validation
+        out["run_identity_stamp"] = self.run_identity.stamp
+        (self.out / "run_record.json").write_text(json.dumps(record, indent=1, ensure_ascii=False),
+                                                  encoding="utf-8")
 
     def _paired_report(self) -> dict:
         """Bounded, fixed pairing-set comparison: TableSideboard (GA condition) vs NoSideboard (baseline).
@@ -996,6 +1098,19 @@ class Optimiser:
         if "baseline_winrate" in final:
             lines += [f"Starting decks on the same holdout: {final['baseline_winrate'] * 100:.1f}% "
                       f"±{final['baseline_ci95'] * 100:.1f} over {final['baseline_matches']} matches."]
+        if self.run_identity is not None:
+            # Stage 5 (R28): the run identity header — the resolvable versions this
+            # run was executed under (full record in run_record.json).
+            rs, lp = self.run_identity.ruleset, self.run_identity.legality_policy
+            lines += ["", "## Run identity (R28)",
+                      f"- stamp: `{self.run_identity.stamp}`",
+                      f"- format `{self.run_identity.format}`, seed {self.run_identity.seed}, "
+                      f"evaluation date {self.run_identity.evaluation_date}",
+                      f"- ruleset {rs['ruleset_id']} {rs['version']} (effective {rs['effective_date']}, "
+                      f"content `{rs['content_id']}`)",
+                      f"- legality policy {lp['record_id']} (effective {lp['effective_date']}, "
+                      f"content `{lp['content_id']}`)",
+                      "- full record: `run_record.json`"]
         lines += ["", "## Champion", "Legends: " + ", ".join(best.legends), "", "Main deck:"]
         lines += [f"- {n} x{c}" for n, c in sorted(best.main.items())]
         lines += ["", "Sideboard:"] + [f"- {n} x{c}" for n, c in sorted(best.sideboard.items())]
