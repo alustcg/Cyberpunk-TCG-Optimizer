@@ -76,11 +76,20 @@ def _gate_decks(run_context, db: CardDB, decks: list[Deck]) -> None:
             raise DeckRejectedError(rejection)
 
 
-def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: str = "greedy", seed: int = 0,
+def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: str = "greedy",
+               seed: int = 0,
                policy0=None, policy1=None, first: int | None = None,
                reveal_legends_after_game1: bool = True, run_context=None,
-               coverage_ctx=None, run_identity=None) -> MatchResult:
+               coverage_ctx=None, run_identity=None,
+               agent1: str | None = None) -> MatchResult:
     """Play one match between two registered decklists. Player 0 is `deck0`.
+
+    ``agent`` is the ``make_agent`` spec for player 0.  ``agent1`` (Milestone 3,
+    Package 1) is an *optional* spec for player 1, letting a candidate agent be
+    pitted against a fixed reference agent (or a different one) in the same
+    match.  With ``agent1=None`` both players use ``agent`` — the historical
+    behaviour, unchanged.  It is appended to the signature (keyword form) so
+    existing positional callers are unaffected.
 
     ``run_context`` (Stage 3, R15/F13; plan §3.6 naming — backward-compatible
     optional parameter): an optional ``LegalityService``.  When given, both
@@ -136,7 +145,8 @@ def play_match(db: CardDB, deck0: Deck, deck1: Deck, fmt: str = "bo3", agent: st
         res_records_first = first_player                        # record who actually started this game (for tests)
         g = Game.new(db, used[0], used[1], seed=seed * 7 + game_no, first=first_player, reveal_legends=legends_known,
                      coverage_ctx=coverage_ctx)
-        play_game(g, [make_agent(agent, seed * 31 + game_no), make_agent(agent, seed * 31 + game_no + 1000)])
+        spec1 = agent if agent1 is None else agent1
+        play_game(g, [make_agent(agent, seed * 31 + game_no), make_agent(spec1, seed * 31 + game_no + 1000)])
         w = g.winner
         if w is not None:
             wins[w] += 1

@@ -30,13 +30,18 @@ def _db(data_dir: str) -> CardDB:
 
 
 def play_pair(task: tuple) -> dict:
-    """Play `games` games between deck i and deck j (alternating who goes first). Runs inside a worker."""
-    data_dir, i, j, deck_i, deck_j, games, seed, spec = task
+    """Play `games` games between deck i and deck j (alternating who goes first). Runs inside a worker.
+
+    The task is an 8-tuple (historical form) or a 9-tuple whose last element is
+    the optional second agent spec for player j (Milestone 3, Package 1); with
+    no ninth element both players use the first spec — the historical behaviour."""
+    data_dir, i, j, deck_i, deck_j, games, seed, spec = task[:8]
+    spec_j = task[8] if len(task) > 8 and task[8] is not None else spec
     db = _db(data_dir)
     wins_i = wins_j = ties = turns = 0
     for k in range(games):
         g = Game.new(db, deck_i, deck_j, seed=seed + k, first=k % 2)
-        play_game(g, [make_agent(spec, seed + 2 * k), make_agent(spec, seed + 2 * k + 1)])
+        play_game(g, [make_agent(spec, seed + 2 * k), make_agent(spec_j, seed + 2 * k + 1)])
         turns += g.turn_number
         if g.winner == 0:
             wins_i += 1
@@ -69,6 +74,7 @@ class TournamentResult:
     turns: int = 0
     seconds: float = 0.0
     agent: str = ""
+    agent1: str = ""          # optional second spec (player j / reference); "" = both players used `agent`
     extra: dict = field(default_factory=dict)
 
     def record(self, r: dict) -> None:
@@ -114,7 +120,7 @@ class TournamentResult:
 
     def to_json(self, path: str | Path) -> None:
         Path(path).write_text(json.dumps({
-            "agent": self.agent, "seconds": round(self.seconds, 1),
+            "agent": self.agent, "agent1": self.agent1, "seconds": round(self.seconds, 1),
             "leaderboard": [{"deck": n, "winrate": round(w, 4), "ci95": round(c, 4), "games": g}
                             for n, w, c, g in self.leaderboard()],
             "decks": [{"name": n, **deck_to_dict(d)} for n, d in zip(self.names, self.decks)],
@@ -130,14 +136,18 @@ class TournamentResult:
 
 
 def round_robin(data_dir: str | Path, decks: list[Deck], games_per_pair: int = 10, spec: str = "greedy",
-                workers: int | None = None, seed: int = 0, names: list[str] | None = None,
-                progress: bool = False) -> TournamentResult:
-    """Every deck plays every other deck `games_per_pair` times (each side goes first equally often)."""
+                spec1: str | None = None, workers: int | None = None, seed: int = 0,
+                names: list[str] | None = None, progress: bool = False) -> TournamentResult:
+    """Every deck plays every other deck `games_per_pair` times (each side goes first equally often).
+
+    ``spec`` is the agent for player i and ``spec1`` (optional, Milestone 3
+    Package 1) the agent for player j — a candidate-vs-reference tournament.
+    With ``spec1=None`` both players use ``spec`` (historical behaviour)."""
     n = len(decks)
     names = names or [deck_name(d, i) for i, d in enumerate(decks)]
     res = TournamentResult(decks, names, [[0] * n for _ in range(n)], [[0] * n for _ in range(n)],
-                           [[0] * n for _ in range(n)], agent=spec)
-    tasks = [(str(data_dir), i, j, decks[i], decks[j], games_per_pair, seed + 1000 * (i * n + j), spec)
+                           [[0] * n for _ in range(n)], agent=spec, agent1=spec1 or "")
+    tasks = [(str(data_dir), i, j, decks[i], decks[j], games_per_pair, seed + 1000 * (i * n + j), spec, spec1)
              for i in range(n) for j in range(i + 1, n)]
     t0 = time.time()
     workers = workers or os.cpu_count() or 1
@@ -179,14 +189,28 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--decks", type=int, default=12)
     ap.add_argument("--games", type=int, default=10, help="games per pairing")
     ap.add_argument("--agent", default="greedy")
+    ap.add_argument("--agent2", default=None,
+                    help="optional second agent spec (player j); with it set the tournament is candidate-vs-reference")
+    ap.add_argument("--pool", default=None,
+                    help="directory of text .deck files (e.g. data/training_data/eor2026/chicago); "
+                         "when given, plays those decks instead of random ones (evaluation only — "
+                         "pool decks are never optimiser seeds or training material)")
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", default="results")
     a = ap.parse_args(argv)
     db = load_cards(a.data)
-    rng = random.Random(a.seed)
-    decks = [random_deck(db, rng) for _ in range(a.decks)]
-    res = round_robin(a.data, decks, a.games, a.agent, a.workers, a.seed, progress=True)
+    names = None
+    if a.pool:
+        from ..cards.textdeck import load_pool
+        parsed = load_pool(a.pool, db)
+        decks = [d.to_deck() for d in parsed]
+        names = [d.filename for d in parsed]
+    else:
+        rng = random.Random(a.seed)
+        decks = [random_deck(db, rng) for _ in range(a.decks)]
+    res = round_robin(a.data, decks, a.games, a.agent, spec1=a.agent2, workers=a.workers, seed=a.seed,
+                      names=names, progress=True)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     res.to_json(out / f"tournament_{a.seed}.json")

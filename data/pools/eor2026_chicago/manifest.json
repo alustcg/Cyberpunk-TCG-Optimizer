@@ -1,0 +1,2318 @@
+{
+ "manifest_version": 1,
+ "event": {
+  "name": "EOR 2026 — Chicago",
+  "year": 2026,
+  "city": "Chicago",
+  "provenance": "User-confirmed: all files in this pool are genuine top-performing deck submissions from the event named above.  The originals are immutable, are read in place, and are never renamed, copied or rewritten by the importer."
+ },
+ "pool": {
+  "directory": "training_data/eor2026/chicago",
+  "relative_to": "the card-database directory (the four CSVs)"
+ },
+ "holdout_status": "independent",
+ "holdout_note": "Independent holdout pool.  Excluded from optimiser seeds, benchmarks, training, tuning and benchmark-driven selection during Milestone 3 Package 1; it is used for evaluation only.  The optimiser must not see these decks through any other pathway.",
+ "ruleset": {
+  "file": "rulesets/ruleset_versions.json",
+  "sha256": "eb122866a8dd5021866000ce0640d34043aea3bc7c0aa6e2df96ae94d945286d",
+  "ruleset_id": "current-ruleset",
+  "version": "current",
+  "effective_date": "2026-12-10",
+  "source_document": "docs/RULES_SPEC.md",
+  "verification_status": "unverified",
+  "note": "The record is fixture-labelled ('unverified') by the versioning subsystem; it identifies the ruleset text the engine and the structural deck rules below were implemented from.  This manifest does not assert any official ruleset version publication."
+ },
+ "card_database": [
+  {
+   "file": "Gear.csv",
+   "sha256": "9b5750dc56d373365b9822dd4ba04f50a78c51d5416707756a9a54a96fb19421",
+   "cards": 17
+  },
+  {
+   "file": "Legend.csv",
+   "sha256": "709476dd63579631434158f33ef1ed539aafdd4b54b36b77e3f39e36df9b9b88",
+   "cards": 26
+  },
+  {
+   "file": "Program.csv",
+   "sha256": "c7fef27a8a71a24a3d9d3c0de12374a177dd544156a0b2d74e55a7b2ed503a8a",
+   "cards": 34
+  },
+  {
+   "file": "Unit.csv",
+   "sha256": "b30f8437c21bd12cd630a977231a94b72f806b99b1ebc484eec923609b363854",
+   "cards": 73
+  }
+ ],
+ "structural_rules": {
+  "legends": 3,
+  "main_min": 40,
+  "main_max": 50,
+  "sideboard_max": 7,
+  "max_copies": 3,
+  "source": "Tournament Rules App. D.1 / 2.1.3 / 3.4.4 and Comprehensive Rules 3.20 (enforced by ctcg.cards.validate_deck)"
+ },
+ "decks": [
+  {
+   "filename": "# B B G - HomieChan.deck",
+   "sha256": "480bb05234ee0459f32e0a630ba11c8f71fd20eb31baf907560c7da542bc7836",
+   "first_line": "# B B G - HomieChan",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "B",
+     "G"
+    ],
+    "name": "HomieChan"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre: Man of the Cross",
+     "line_no": 4,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Sasha Yakovleva: Won't Let You Down",
+     "line_no": 5,
+     "card_id": "sasha-yakovleva--won-t-let-you-down",
+     "full_name": "Sasha Yakovleva - Won't Let You Down",
+     "resolution": "canon",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Corporate Exile",
+     "line_no": 6,
+     "card_id": "v--corporate-exile",
+     "full_name": "V - Corporate Exile",
+     "resolution": "canon",
+     "colour": "Blue"
+    }
+   ],
+   "main": {
+    "chrome-reverie": 3,
+    "corpo-security": 3,
+    "dying-night--v-s-pistol": 3,
+    "les-l-mens": 3,
+    "maman-brigitte--spirit-of-death": 2,
+    "maxtac-av": 3,
+    "memory-relapse": 2,
+    "mt0d12-flathead": 3,
+    "netwatch-netdriver": 3,
+    "nocturne-op55-n1": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "synapse-burnout": 2,
+    "take-control": 2,
+    "towerfall": 2
+   },
+   "sideboard": {
+    "floor-it": 1,
+    "modded-kusanagi": 1,
+    "riot-shield": 2,
+    "valentino-street-racer": 3
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 39,
+    "exact2": 0,
+    "canon": 11
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# B B G - Jan Moy.deck",
+   "sha256": "51f48fc1c778df01d946a9b04168e295acc548c0f69dcc0ff2a762eca5211a48",
+   "first_line": "# B B G - Jan Moy",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "B",
+     "G"
+    ],
+    "name": "Jan Moy"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Alt Cunningham: Soulkiller Architect",
+     "line_no": 4,
+     "card_id": "alt-cunningham--soulkiller-architect",
+     "full_name": "Alt Cunningham - Soulkiller Architect",
+     "resolution": "canon",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Hanako Arasaka: Daughter of the Emperor",
+     "line_no": 5,
+     "card_id": "hanako-arasaka--daughter-of-the-emperor",
+     "full_name": "Hanako Arasaka - Daughter of the Emperor",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Pour One Out For Me",
+     "line_no": 6,
+     "card_id": "jackie-welles--pour-one-out-for-me",
+     "full_name": "Jackie Welles - Pour One Out For Me",
+     "resolution": "canon",
+     "colour": "Blue"
+    }
+   ],
+   "main": {
+    "floor-it": 3,
+    "jacked-in-voodoo-boy": 3,
+    "les-l-mens": 3,
+    "lizzy-wizzy--delicate-weapon": 1,
+    "maman-brigitte--spirit-of-death": 3,
+    "memory-relapse": 1,
+    "nocturne-op55-n1": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "pyramid-song": 3,
+    "riot-shield": 2,
+    "take-control": 1,
+    "three-mouths-one-desire": 3,
+    "towerfall": 3,
+    "trust-no-one": 3,
+    "valentino-street-racer": 2
+   },
+   "sideboard": {
+    "chrome-reverie": 1,
+    "delamain--rideshare-ai": 1,
+    "dying-night--v-s-pistol": 1,
+    "memory-relapse": 1,
+    "modded-kusanagi": 1,
+    "take-control": 1,
+    "valentino-street-racer": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 38,
+    "exact2": 0,
+    "canon": 12
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# B B G - Tyguy.deck",
+   "sha256": "eb9ac8e14876114c7f22abc3be05bc9f67bd08a1fd43002823dda90c37f8933e",
+   "first_line": "# B B G - Tyguy",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "B",
+     "G"
+    ],
+    "name": "Tyguy"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Alt Cunningham: Soulkiller Architect",
+     "line_no": 4,
+     "card_id": "alt-cunningham--soulkiller-architect",
+     "full_name": "Alt Cunningham - Soulkiller Architect",
+     "resolution": "canon",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Hanako Arasaka: Daughter of the Emperor",
+     "line_no": 5,
+     "card_id": "hanako-arasaka--daughter-of-the-emperor",
+     "full_name": "Hanako Arasaka - Daughter of the Emperor",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Pour One Out For Me",
+     "line_no": 6,
+     "card_id": "jackie-welles--pour-one-out-for-me",
+     "full_name": "Jackie Welles - Pour One Out For Me",
+     "resolution": "canon",
+     "colour": "Blue"
+    }
+   ],
+   "main": {
+    "chrome-reverie": 1,
+    "floor-it": 3,
+    "jacked-in-voodoo-boy": 3,
+    "les-l-mens": 3,
+    "maman-brigitte--spirit-of-death": 3,
+    "nocturne-op55-n1": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "pyramid-song": 3,
+    "riot-shield": 2,
+    "take-control": 2,
+    "three-mouths-one-desire": 3,
+    "towerfall": 3,
+    "trust-no-one": 3,
+    "valentino-street-racer": 2
+   },
+   "sideboard": {
+    "chrome-reverie": 1,
+    "delamain--rideshare-ai": 2,
+    "dying-night--v-s-pistol": 1,
+    "lizzy-wizzy--delicate-weapon": 1,
+    "modded-kusanagi": 1,
+    "valentino-street-racer": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 37,
+    "exact2": 0,
+    "canon": 13
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# B B R - Christian Calcano.deck",
+   "sha256": "32e4bea8cee2901dc61f93da4501ce13e9af2b7b11012479c31f58d27e4fa4e9",
+   "first_line": "# B B R - Christian Calcano",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "B",
+     "R"
+    ],
+    "name": "Christian Calcano"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Alt Cunningham: Soulkiller Architect",
+     "line_no": 4,
+     "card_id": "alt-cunningham--soulkiller-architect",
+     "full_name": "Alt Cunningham - Soulkiller Architect",
+     "resolution": "canon",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Dexter DeShawn: Off the Grid",
+     "line_no": 5,
+     "card_id": "dexter-deshawn--off-the-grid",
+     "full_name": "Dexter DeShawn - Off the Grid",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Wakako Okada: Peace and Harmony",
+     "line_no": 6,
+     "card_id": "wakako-okada--peace-and-harmony",
+     "full_name": "Wakako Okada - Peace and Harmony",
+     "resolution": "canon",
+     "colour": "Blue"
+    }
+   ],
+   "main": {
+    "6th-street-recruits": 3,
+    "chrome-reverie": 1,
+    "detonate": 1,
+    "floor-it": 3,
+    "industrial-assembly": 3,
+    "jacked-in-voodoo-boy": 3,
+    "les-l-mens": 3,
+    "lizzy-wizzy--delicate-weapon": 1,
+    "maman-brigitte--spirit-of-death": 1,
+    "meredith-stout--stone-cold-corpo": 1,
+    "mt0d12-flathead": 1,
+    "nocturne-op55-n1": 3,
+    "psycho-squad": 3,
+    "pyramid-song": 3,
+    "royce--don-t-call-me-simon": 1,
+    "three-mouths-one-desire": 3,
+    "towerfall": 3,
+    "trust-no-one": 3
+   },
+   "sideboard": {
+    "detonate": 1,
+    "maman-brigitte--spirit-of-death": 1,
+    "meredith-stout--stone-cold-corpo": 1,
+    "modded-kusanagi": 1,
+    "over-the-edge": 1,
+    "royce--don-t-call-me-simon": 2
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 39,
+    "exact2": 0,
+    "canon": 11
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# B B R - cameroncshenoy.deck",
+   "sha256": "5b106fd46900d1b2c438557f97fe01b3ca206fd980df1b4c1dc994d1ff773dc8",
+   "first_line": "# B B R - cameroncshenoy",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "B",
+     "R"
+    ],
+    "name": "cameroncshenoy"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Alt Cunningham: Soulkiller Architect",
+     "line_no": 4,
+     "card_id": "alt-cunningham--soulkiller-architect",
+     "full_name": "Alt Cunningham - Soulkiller Architect",
+     "resolution": "canon",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Wakako Okada: Peace and Harmony",
+     "line_no": 5,
+     "card_id": "wakako-okada--peace-and-harmony",
+     "full_name": "Wakako Okada - Peace and Harmony",
+     "resolution": "canon",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Streetkid",
+     "line_no": 6,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "canon",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "detonate": 2,
+    "jacked-in-voodoo-boy": 3,
+    "les-l-mens": 3,
+    "lizzy-wizzy--delicate-weapon": 1,
+    "maman-brigitte--spirit-of-death": 2,
+    "mantis-blades": 3,
+    "meredith-stout--stone-cold-corpo": 3,
+    "mt0d12-flathead": 2,
+    "nocturne-op55-n1": 3,
+    "over-the-edge": 2,
+    "placide--voodoo-sentinel": 2,
+    "pyramid-song": 3,
+    "royce--don-t-call-me-simon": 2,
+    "three-mouths-one-desire": 3,
+    "towerfall": 3,
+    "trust-no-one": 3
+   },
+   "sideboard": {
+    "detonate": 1,
+    "dying-night--v-s-pistol": 1,
+    "modded-kusanagi": 1,
+    "mt0d12-flathead": 1,
+    "psycho-squad": 2,
+    "royce--don-t-call-me-simon": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 35,
+    "exact2": 0,
+    "canon": 15
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# B G G - LuvSic.deck",
+   "sha256": "abe406b5bb1215ac677e495a9448927f438a7f546072a495887a1d240ff970c4",
+   "first_line": "# B G G - LuvSic",
+   "format": "B",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "G",
+     "G"
+    ],
+    "name": "LuvSic"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V — Corporate Exile (THS)",
+     "line_no": 4,
+     "card_id": "v--corporate-exile",
+     "full_name": "V - Corporate Exile",
+     "resolution": "exact2",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre — Man of the Cross (WNC)",
+     "line_no": 5,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles — Mama's Favorite (WNC)",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "exact2",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 3,
+    "don-t-fear-the-reaper": 3,
+    "dying-night--v-s-pistol": 2,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "memory-relapse": 2,
+    "netwatch-netdriver": 2,
+    "nocturne-op55-n1": 3,
+    "overwatch--panam-s-gift": 3,
+    "panam-palmer--strength-through-family": 2,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 2,
+    "rogue-amendiares--queen-of-the-afterlife": 1,
+    "sandevistan": 3,
+    "synapse-burnout": 3,
+    "wild-in-the-streets": 2
+   },
+   "sideboard": {
+    "mox-inciters": 1,
+    "riding-nomad": 3,
+    "saul-bright--stormrider": 1,
+    "take-control": 2
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 35,
+    "exact2": 15,
+    "canon": 0
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# B Y Y - YouKnowWho.deck",
+   "sha256": "39045b4df0d46e67c5385203db94a7451c6bc7d83ac587585c4bb41bf6194615",
+   "first_line": "# B Y Y - YouKnowWho",
+   "format": "B",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "Y",
+     "Y"
+    ],
+    "name": "YouKnowWho"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V — Corporate Exile (THS)",
+     "line_no": 4,
+     "card_id": "v--corporate-exile",
+     "full_name": "V - Corporate Exile",
+     "resolution": "exact2",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Muamar Reyes — El Capitán (WNC)",
+     "line_no": 5,
+     "card_id": "muamar-reyes--el-capit-n",
+     "full_name": "Muamar Reyes - El Capitán",
+     "resolution": "exact2",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "River Ward — Detective on the Hunt (WNC)",
+     "line_no": 6,
+     "card_id": "river-ward--detective-on-the-hunt",
+     "full_name": "River Ward - Detective on the Hunt",
+     "resolution": "exact2",
+     "colour": "Yellow"
+    }
+   ],
+   "main": {
+    "adrenaline-converter": 3,
+    "afterparty-at-lizzie-s": 3,
+    "bootleg-black-sapphire-show": 3,
+    "chrome-reverie": 3,
+    "dexter-deshawn--one-last-chance": 2,
+    "floor-it": 3,
+    "jackie-welles--ride-or-die-choom": 1,
+    "live-with-the-aftermath": 3,
+    "lizzy-wizzy--delicate-weapon": 1,
+    "maxtac-suppression-team": 1,
+    "mox-inciters": 2,
+    "nocturne-op55-n1": 3,
+    "placide--voodoo-sentinel": 3,
+    "psycho-squad": 3,
+    "safety-override": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "caliber--totentanz-s-top-dog": 3,
+    "heywood-ripperdoc": 1,
+    "lizzy-wizzy--delicate-weapon": 1,
+    "maxtac-suppression-team": 1,
+    "modded-kusanagi": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 36,
+    "exact2": 14,
+    "canon": 0
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G R - Cer0.deck",
+   "sha256": "79d493f8b4c955f4d3e222ab56ecd72a9d79116e8840c099eb954610c1b86e78",
+   "first_line": "# G G R - Cer0",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "R"
+    ],
+    "name": "Cer0"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre: Man of the Cross",
+     "line_no": 4,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Streetkid",
+     "line_no": 5,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 2,
+    "don-t-fear-the-reaper": 3,
+    "johnny-silverhand--never-stop-fighting": 2,
+    "mantis-blades": 3,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "memory-relapse": 3,
+    "meredith-stout--stone-cold-corpo": 3,
+    "overwatch--panam-s-gift": 3,
+    "peace-offering": 2,
+    "pepe-najarro--working-doubles": 3,
+    "sandevistan": 3,
+    "satori--sword-of-saburo": 1,
+    "synapse-burnout": 3,
+    "wild-in-the-streets": 3
+   },
+   "sideboard": {
+    "detonate": 2,
+    "riding-nomad": 2,
+    "riot-shield": 1,
+    "royce--don-t-call-me-simon": 2
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 33,
+    "exact2": 0,
+    "canon": 17
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G R - Elijah Cuevas.deck",
+   "sha256": "51372ea8a2a64b746eb7a31f6a2298f8c5df0efe9df16c9a3ff3ff11213e9b1a",
+   "first_line": "# G G R - Elijah Cuevas",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "R"
+    ],
+    "name": "Elijah Cuevas"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Johnny Silverhand: Rocking Renegade",
+     "line_no": 4,
+     "card_id": "johnny-silverhand--rocking-renegade",
+     "full_name": "Johnny Silverhand - Rocking Renegade",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre: Man of the Cross",
+     "line_no": 5,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 3,
+    "corporate-surveillance": 2,
+    "detonate": 1,
+    "don-t-fear-the-reaper": 3,
+    "industrial-assembly": 2,
+    "johnny-silverhand--never-stop-fighting": 3,
+    "mantis-blades": 3,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "memory-relapse": 2,
+    "meredith-stout--stone-cold-corpo": 2,
+    "overwatch--panam-s-gift": 2,
+    "pepe-najarro--working-doubles": 2,
+    "sandevistan": 3,
+    "satori--sword-of-saburo": 2,
+    "synapse-burnout": 2,
+    "take-control": 1,
+    "wild-in-the-streets": 1
+   },
+   "sideboard": {
+    "detonate": 2,
+    "riding-nomad": 3,
+    "synapse-burnout": 1,
+    "take-control": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 36,
+    "exact2": 0,
+    "canon": 14
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G R - Howtosurvive.deck",
+   "sha256": "c044822f988919deccb97c1749e7a569da721cb0ee5f918da26e03ddf9d234a2",
+   "first_line": "# G G R - Howtosurvive",
+   "format": "B",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "R"
+    ],
+    "name": "Howtosurvive"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles — Mama's Favorite (WNC)",
+     "line_no": 5,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre — Man of the Cross (WNC)",
+     "line_no": 6,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V — Streetkid (WNC)",
+     "line_no": 7,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "exact2",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "corpo-security": 2,
+    "don-t-fear-the-reaper": 3,
+    "johnny-silverhand--never-stop-fighting": 3,
+    "mantis-blades": 3,
+    "maxtac-av": 2,
+    "maxtac-squadron": 3,
+    "memory-relapse": 2,
+    "meredith-stout--stone-cold-corpo": 1,
+    "overwatch--panam-s-gift": 3,
+    "peace-offering": 2,
+    "pepe-najarro--working-doubles": 3,
+    "sandevistan": 3,
+    "satori--sword-of-saburo": 3,
+    "synapse-burnout": 3,
+    "valentino-street-racer": 1,
+    "we-gotta-live-together": 1,
+    "wild-in-the-streets": 2
+   },
+   "sideboard": {
+    "detonate": 2,
+    "riot-shield": 1,
+    "royce--don-t-call-me-simon": 3,
+    "valentino-street-racer": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 31,
+    "exact2": 19,
+    "canon": 0
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G R - OrionxHybrid.deck",
+   "sha256": "52b83997fa45f81bea6a850f509a910a5e9e2d82bc7dbdaa4c242435b1ad00a2",
+   "first_line": "# G G R - OrionxHybrid",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "R"
+    ],
+    "name": "OrionxHybrid"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre: Man of the Cross",
+     "line_no": 4,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Streetkid",
+     "line_no": 5,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 2,
+    "don-t-fear-the-reaper": 3,
+    "johnny-silverhand--never-stop-fighting": 2,
+    "mantis-blades": 3,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "memory-relapse": 3,
+    "meredith-stout--stone-cold-corpo": 2,
+    "overwatch--panam-s-gift": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 2,
+    "riot-shield": 2,
+    "sandevistan": 3,
+    "satori--sword-of-saburo": 2,
+    "synapse-burnout": 2,
+    "wild-in-the-streets": 2
+   },
+   "sideboard": {
+    "detonate": 2,
+    "riding-nomad": 2,
+    "royce--don-t-call-me-simon": 3
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 33,
+    "exact2": 0,
+    "canon": 17
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G R - Rellek330.deck",
+   "sha256": "069ce4102805ba2dfc2be85c4ba473faab46f94740684e9b7b66892dbae98567",
+   "first_line": "# G G R - Rellek330",
+   "format": "B",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "R"
+    ],
+    "name": "Rellek330"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre — Man of the Cross (WNC)",
+     "line_no": 4,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles — Mama's Favorite (WNC)",
+     "line_no": 5,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V — Streetkid (WNC)",
+     "line_no": 6,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "exact2",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "corpo-security": 3,
+    "don-t-fear-the-reaper": 3,
+    "johnny-silverhand--never-stop-fighting": 3,
+    "mantis-blades": 3,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "memory-relapse": 3,
+    "meredith-stout--stone-cold-corpo": 2,
+    "overwatch--panam-s-gift": 3,
+    "peace-offering": 2,
+    "pepe-najarro--working-doubles": 2,
+    "sandevistan": 3,
+    "satori--sword-of-saburo": 2,
+    "synapse-burnout": 2,
+    "take-control": 1,
+    "wild-in-the-streets": 2
+   },
+   "sideboard": {
+    "corporate-surveillance": 2,
+    "riding-nomad": 2,
+    "royce--don-t-call-me-simon": 2,
+    "take-control": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 33,
+    "exact2": 17,
+    "canon": 0
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G Y - Cameron Randall.deck",
+   "sha256": "b969277f95b345719f2ad9b35fc01735b9f3e2ad3fface7b1725b230e5cda4c3",
+   "first_line": "# G G Y - Cameron Randall",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "Y"
+    ],
+    "name": "Cameron Randall"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Panam Palmer: Nomad Cavalry",
+     "line_no": 4,
+     "card_id": "panam-palmer--nomad-cavalry",
+     "full_name": "Panam Palmer - Nomad Cavalry",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "River Ward: Detective on the Hunt",
+     "line_no": 5,
+     "card_id": "river-ward--detective-on-the-hunt",
+     "full_name": "River Ward - Detective on the Hunt",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 2,
+    "don-t-fear-the-reaper": 3,
+    "fool-on-the-hill": 1,
+    "jackie-welles--ride-or-die-choom": 2,
+    "maxtac-av": 2,
+    "maxtac-squadron": 3,
+    "maxtac-suppression-team": 2,
+    "memory-relapse": 3,
+    "offduty-malfini": 1,
+    "overwatch--panam-s-gift": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 3,
+    "sandevistan": 3,
+    "wild-in-the-streets": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "caliber--totentanz-s-top-dog": 2,
+    "heywood-ripperdoc": 2,
+    "riding-nomad": 3
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 37,
+    "exact2": 0,
+    "canon": 13
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G Y - Jibbie17.deck",
+   "sha256": "8155e311a110fae2fca5af8f569276f4f78431845ead51270d120e1d43149a92",
+   "first_line": "# G G Y - Jibbie17",
+   "format": "B",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "Y"
+    ],
+    "name": "Jibbie17"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Goro Takemura — Hands Unclean (EPS)",
+     "line_no": 4,
+     "card_id": "goro-takemura--hands-unclean",
+     "full_name": "Goro Takemura - Hands Unclean",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles — Mama's Favorite (WNC)",
+     "line_no": 5,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Muamar Reyes — El Capitán (WNC)",
+     "line_no": 6,
+     "card_id": "muamar-reyes--el-capit-n",
+     "full_name": "Muamar Reyes - El Capitán",
+     "resolution": "exact2",
+     "colour": "Yellow"
+    }
+   ],
+   "main": {
+    "augmented-negotiators": 2,
+    "corpo-security": 3,
+    "don-t-fear-the-reaper": 3,
+    "jackie-welles--ride-or-die-choom": 1,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "maxtac-suppression-team": 2,
+    "memory-relapse": 3,
+    "overwatch--panam-s-gift": 3,
+    "peace-offering": 2,
+    "pepe-najarro--working-doubles": 2,
+    "riot-shield": 2,
+    "sandevistan": 3,
+    "synapse-burnout": 2,
+    "wild-in-the-streets": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "caliber--totentanz-s-top-dog": 3,
+    "heywood-ripperdoc": 2,
+    "maxtac-suppression-team": 1,
+    "riding-nomad": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 38,
+    "exact2": 12,
+    "canon": 0
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G G Y - PlusTwo_Keagan.deck",
+   "sha256": "c1e6e99b1d46bf74942b3d53af590f79cc968e58bcb2f807a313c06077c6d67c",
+   "first_line": "# G G Y",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "Y"
+    ],
+    "name": null
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Muamar Reyes: El Capitán",
+     "line_no": 4,
+     "card_id": "muamar-reyes--el-capit-n",
+     "full_name": "Muamar Reyes - El Capitán",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Goro Takemura: Hands Unclean",
+     "line_no": 5,
+     "card_id": "goro-takemura--hands-unclean",
+     "full_name": "Goro Takemura - Hands Unclean",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 2,
+    "corporate-surveillance": 2,
+    "dexter-deshawn--one-last-chance": 3,
+    "don-t-fear-the-reaper": 3,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "maxtac-suppression-team": 1,
+    "memory-relapse": 3,
+    "overwatch--panam-s-gift": 3,
+    "riot-shield": 1,
+    "rockn-rockerboy": 1,
+    "sandevistan": 3,
+    "synapse-burnout": 2,
+    "valentino-street-racer": 3,
+    "we-gotta-live-together": 1,
+    "wild-in-the-streets": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "corpo-security": 1,
+    "heywood-ripperdoc": 1,
+    "maxtac-suppression-team": 1,
+    "riding-nomad": 1,
+    "take-control": 2,
+    "we-gotta-live-together": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 41,
+    "exact2": 0,
+    "canon": 9
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": [
+    "header_missing_player_name"
+   ]
+  },
+  {
+   "filename": "# G G Y - UrborgMage.deck",
+   "sha256": "c73bd721051d59c2fd6b005983e09a8bd4e98b6a5057b136be99e7b1634be471",
+   "first_line": "# G G Y - UrborgMage",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "G",
+     "Y"
+    ],
+    "name": "UrborgMage"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Muamar Reyes: El Capitán",
+     "line_no": 4,
+     "card_id": "muamar-reyes--el-capit-n",
+     "full_name": "Muamar Reyes - El Capitán",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Goro Takemura: Hands Unclean",
+     "line_no": 5,
+     "card_id": "goro-takemura--hands-unclean",
+     "full_name": "Goro Takemura - Hands Unclean",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 3,
+    "corporate-surveillance": 2,
+    "dexter-deshawn--one-last-chance": 3,
+    "don-t-fear-the-reaper": 3,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "memory-relapse": 3,
+    "overwatch--panam-s-gift": 3,
+    "rockn-rockerboy": 1,
+    "sandevistan": 3,
+    "synapse-burnout": 2,
+    "valentino-street-racer": 3,
+    "we-gotta-live-together": 2,
+    "wild-in-the-streets": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "heywood-ripperdoc": 1,
+    "maxtac-suppression-team": 2,
+    "riding-nomad": 2,
+    "take-control": 2
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 41,
+    "exact2": 0,
+    "canon": 9
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# G Y R - Brian Habrock.deck",
+   "sha256": "019f7a72ab64f738213259c1811dc86ef3685c1f3a27583d9926e69c78c3d301",
+   "first_line": "# G Y R - Brian Habrock",
+   "format": "B",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "G",
+     "Y",
+     "R"
+    ],
+    "name": "Brian Habrock"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles — Mama's Favorite (WNC)",
+     "line_no": 4,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "River Ward — Detective on the Hunt (WNC)",
+     "line_no": 5,
+     "card_id": "river-ward--detective-on-the-hunt",
+     "full_name": "River Ward - Detective on the Hunt",
+     "resolution": "exact2",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V — Streetkid (WNC)",
+     "line_no": 6,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "exact2",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "arasaka-emergency-radioport": 2,
+    "detonate": 3,
+    "dexter-deshawn--one-last-chance": 3,
+    "industrial-assembly": 3,
+    "mantis-blades": 3,
+    "maxtac-av": 3,
+    "memory-relapse": 3,
+    "meredith-stout--stone-cold-corpo": 3,
+    "offduty-malfini": 2,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 3,
+    "satori--sword-of-saburo": 3,
+    "synapse-burnout": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "heywood-ripperdoc": 2,
+    "over-the-edge": 3,
+    "royce--don-t-call-me-simon": 2
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 33,
+    "exact2": 17,
+    "canon": 0
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# R R G - Bryan Garza.deck",
+   "sha256": "9a91c8e37f4141b004337ef1172c4b0500ee5bc55cfe21f5e3fd5e28b7d2384e",
+   "first_line": "# R R G - Bryan Garza",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "R",
+     "R",
+     "G"
+    ],
+    "name": "Bryan Garza"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Saburo Arasaka: Stubborn Patriarch",
+     "line_no": 4,
+     "card_id": "saburo-arasaka--stubborn-patriarch",
+     "full_name": "Saburo Arasaka - Stubborn Patriarch",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Streetkid",
+     "line_no": 5,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Adam Smasher: Ender of Legends",
+     "line_no": 6,
+     "card_id": "adam-smasher--ender-of-legends",
+     "full_name": "Adam Smasher - Ender of Legends",
+     "resolution": "canon",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "6th-street-recruits": 3,
+    "animals-wrecker": 3,
+    "bonnie-and-clyde": 3,
+    "carnage-at-the-colosseum": 3,
+    "detonate": 2,
+    "industrial-assembly": 3,
+    "la-llorona--ghost-of-the-past": 2,
+    "mantis-blades": 3,
+    "memory-relapse": 2,
+    "meredith-stout--stone-cold-corpo": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 1,
+    "satori--sword-of-saburo": 3,
+    "yorinobu-arasaka--steel-dragon": 3
+   },
+   "sideboard": {
+    "riot-shield": 1,
+    "royce--don-t-call-me-simon": 2,
+    "synapse-burnout": 2,
+    "take-control": 2
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 31,
+    "exact2": 0,
+    "canon": 19
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# R R G - QueenSeal.deck",
+   "sha256": "06c7f2da2a76f9be7f37eb31282d1cb29190f69fcd271babb222b7ed844e5a27",
+   "first_line": "# R R G - QueenSeal",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "R",
+     "R",
+     "G"
+    ],
+    "name": "QueenSeal"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Goro Takemura: Vengeful Bodyguard",
+     "line_no": 4,
+     "card_id": "goro-takemura--vengeful-bodyguard",
+     "full_name": "Goro Takemura - Vengeful Bodyguard",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Streetkid",
+     "line_no": 5,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Adam Smasher: Ender of Legends",
+     "line_no": 6,
+     "card_id": "adam-smasher--ender-of-legends",
+     "full_name": "Adam Smasher - Ender of Legends",
+     "resolution": "canon",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "animals-wrecker": 2,
+    "bonnie-and-clyde": 3,
+    "carnage-at-the-colosseum": 3,
+    "corpo-security": 2,
+    "deadman-transmitter": 1,
+    "detonate": 1,
+    "gunpoint-diplomacy": 1,
+    "industrial-assembly": 3,
+    "maelstrom-zealots": 3,
+    "mantis-blades": 3,
+    "memory-relapse": 3,
+    "meredith-stout--stone-cold-corpo": 1,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 1,
+    "satori--sword-of-saburo": 1,
+    "saul-bright--stormrider": 1,
+    "synapse-burnout": 2,
+    "yorinobu-arasaka--steel-dragon": 3
+   },
+   "sideboard": {
+    "corpo-security": 1,
+    "deadman-transmitter": 1,
+    "meredith-stout--stone-cold-corpo": 1,
+    "riot-shield": 1,
+    "royce--don-t-call-me-simon": 2,
+    "saul-bright--stormrider": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 34,
+    "exact2": 0,
+    "canon": 16
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# R R G - ohN.deck",
+   "sha256": "cbdb2beecec2c2d6a9660c687f204b0c0d77f8e791a0ab031ab4519e96c7bad6",
+   "first_line": "# R R G - ohN",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "R",
+     "R",
+     "G"
+    ],
+    "name": "ohN"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre: Man of the Cross",
+     "line_no": 4,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Streetkid",
+     "line_no": 5,
+     "card_id": "v--streetkid",
+     "full_name": "V - Streetkid",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Adam Smasher: Ender of Legends",
+     "line_no": 6,
+     "card_id": "adam-smasher--ender-of-legends",
+     "full_name": "Adam Smasher - Ender of Legends",
+     "resolution": "canon",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "animals-wrecker": 3,
+    "bonnie-and-clyde": 3,
+    "carnage-at-the-colosseum": 3,
+    "detonate": 3,
+    "industrial-assembly": 3,
+    "maelstrom-zealots": 3,
+    "mantis-blades": 3,
+    "memory-relapse": 3,
+    "meredith-stout--stone-cold-corpo": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 1,
+    "synapse-burnout": 3,
+    "yorinobu-arasaka--steel-dragon": 3
+   },
+   "sideboard": {
+    "6th-street-recruits": 3,
+    "royce--don-t-call-me-simon": 3,
+    "sandayu-oda--hanako-s-guardian": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 34,
+    "exact2": 0,
+    "canon": 16
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# R R G - phirip.deck",
+   "sha256": "b69084c8beb96998eac171c37de15903b42666c9eb7084d0abc878aecc8dca66",
+   "first_line": "# R R G - phirip",
+   "format": "B",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "R",
+     "R",
+     "G"
+    ],
+    "name": "phirip"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Dexter DeShawn — Off the Grid (WNC)",
+     "line_no": 4,
+     "card_id": "dexter-deshawn--off-the-grid",
+     "full_name": "Dexter DeShawn - Off the Grid",
+     "resolution": "exact2",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Padre — Man of the Cross (WNC)",
+     "line_no": 5,
+     "card_id": "padre--man-of-the-cross",
+     "full_name": "Padre - Man of the Cross",
+     "resolution": "exact2",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles — Mama's Favorite (WNC)",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "exact2",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "corpo-security": 2,
+    "detonate": 2,
+    "don-t-fear-the-reaper": 3,
+    "johnny-silverhand--never-stop-fighting": 3,
+    "mantis-blades": 3,
+    "maxtac-av": 3,
+    "maxtac-squadron": 3,
+    "memory-relapse": 3,
+    "meredith-stout--stone-cold-corpo": 3,
+    "overwatch--panam-s-gift": 3,
+    "pepe-najarro--working-doubles": 1,
+    "riot-shield": 2,
+    "sandevistan": 3,
+    "satori--sword-of-saburo": 2,
+    "take-control": 1,
+    "wild-in-the-streets": 3
+   },
+   "sideboard": {
+    "riding-nomad": 2,
+    "royce--don-t-call-me-simon": 3,
+    "take-control": 1,
+    "valentino-street-racer": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 32,
+    "exact2": 18,
+    "canon": 0
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": [
+    "header_colours_mismatch_actual"
+   ]
+  },
+  {
+   "filename": "# R Y G - Robert Bryant.deck",
+   "sha256": "cea1c165d5888719af2096677596601437f98cbcdec68070b736fd23e06bf9be",
+   "first_line": "# R Y G - Robert Bryant",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "R",
+     "Y",
+     "G"
+    ],
+    "name": "Robert Bryant"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Dexter DeShawn: Off the Grid",
+     "line_no": 4,
+     "card_id": "dexter-deshawn--off-the-grid",
+     "full_name": "Dexter DeShawn - Off the Grid",
+     "resolution": "canon",
+     "colour": "Red"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Muamar Reyes: El Capitán",
+     "line_no": 5,
+     "card_id": "muamar-reyes--el-capit-n",
+     "full_name": "Muamar Reyes - El Capitán",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "arasaka-emergency-radioport": 2,
+    "detonate": 3,
+    "dexter-deshawn--one-last-chance": 1,
+    "heywood-ripperdoc": 1,
+    "mantis-blades": 3,
+    "maxtac-av": 3,
+    "maxtac-suppression-team": 2,
+    "memory-relapse": 2,
+    "meredith-stout--stone-cold-corpo": 3,
+    "over-the-edge": 3,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 2,
+    "satori--sword-of-saburo": 3,
+    "saul-bright--stormrider": 1,
+    "synapse-burnout": 2,
+    "take-control": 1,
+    "valentino-street-racer": 2,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "6th-street-recruits": 1,
+    "heywood-ripperdoc": 1,
+    "maxtac-suppression-team": 1,
+    "royce--don-t-call-me-simon": 3,
+    "saul-bright--stormrider": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 32,
+    "exact2": 0,
+    "canon": 18
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# Y Y B - SumoTurnip.deck",
+   "sha256": "5c5013eb74af2edf133a33403da064e1aae4460c934eb77bec2dcb07594adfaa",
+   "first_line": "# Y Y B - SumoTurnip",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "Y",
+     "Y",
+     "B"
+    ],
+    "name": "SumoTurnip"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Muamar Reyes: El Capitán",
+     "line_no": 4,
+     "card_id": "muamar-reyes--el-capit-n",
+     "full_name": "Muamar Reyes - El Capitán",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "River Ward: Detective on the Hunt",
+     "line_no": 5,
+     "card_id": "river-ward--detective-on-the-hunt",
+     "full_name": "River Ward - Detective on the Hunt",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Corporate Exile",
+     "line_no": 6,
+     "card_id": "v--corporate-exile",
+     "full_name": "V - Corporate Exile",
+     "resolution": "canon",
+     "colour": "Blue"
+    }
+   ],
+   "main": {
+    "adrenaline-converter": 3,
+    "bootleg-black-sapphire-show": 3,
+    "dexter-deshawn--one-last-chance": 2,
+    "dying-night--v-s-pistol": 2,
+    "floor-it": 3,
+    "gorilla-arms": 1,
+    "heywood-ripperdoc": 2,
+    "live-with-the-aftermath": 3,
+    "mandibular-upgrade": 2,
+    "maxtac-suppression-team": 3,
+    "mox-inciters": 3,
+    "nocturne-op55-n1": 3,
+    "placide--voodoo-sentinel": 2,
+    "psycho-squad": 2,
+    "safety-override": 3,
+    "secondhand-bombus": 1,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "augmented-negotiators": 2,
+    "caliber--totentanz-s-top-dog": 2,
+    "dexter-deshawn--one-last-chance": 1,
+    "offduty-malfini": 1,
+    "psycho-squad": 1
+   },
+   "main_size": 41,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 39,
+    "exact2": 0,
+    "canon": 12
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": [
+    "main_size_41_not_40"
+   ]
+  },
+  {
+   "filename": "# Y Y B - YBE_arlecc.deck",
+   "sha256": "1f425861fe412c99c1d046d60563d1c0590a7f85a3659ecadc4cc1569d187525",
+   "first_line": "# Y Y B - YBE_arlecc",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "Y",
+     "Y",
+     "B"
+    ],
+    "name": "YBE_arlecc"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Muamar Reyes: El Capitán",
+     "line_no": 4,
+     "card_id": "muamar-reyes--el-capit-n",
+     "full_name": "Muamar Reyes - El Capitán",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "River Ward: Detective on the Hunt",
+     "line_no": 5,
+     "card_id": "river-ward--detective-on-the-hunt",
+     "full_name": "River Ward - Detective on the Hunt",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "V: Corporate Exile",
+     "line_no": 6,
+     "card_id": "v--corporate-exile",
+     "full_name": "V - Corporate Exile",
+     "resolution": "canon",
+     "colour": "Blue"
+    }
+   ],
+   "main": {
+    "adrenaline-converter": 3,
+    "afterparty-at-lizzie-s": 3,
+    "bootleg-black-sapphire-show": 3,
+    "chrome-reverie": 3,
+    "dexter-deshawn--one-last-chance": 3,
+    "floor-it": 3,
+    "live-with-the-aftermath": 3,
+    "lizzy-wizzy--delicate-weapon": 2,
+    "maxtac-suppression-team": 1,
+    "mox-inciters": 2,
+    "nocturne-op55-n1": 3,
+    "placide--voodoo-sentinel": 3,
+    "psycho-squad": 2,
+    "safety-override": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "caliber--totentanz-s-top-dog": 3,
+    "jacked-in-voodoo-boy": 1,
+    "maxtac-suppression-team": 1,
+    "modded-kusanagi": 1,
+    "psycho-squad": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 36,
+    "exact2": 0,
+    "canon": 14
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# Y Y G - Lukas Kaupa.deck",
+   "sha256": "822566fc7950f0ae2eb3a95dc3b784664e805d27069f627465cd1ce2f268469a",
+   "first_line": "# Y Y G - Lukas Kaupa",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "Y",
+     "Y",
+     "G"
+    ],
+    "name": "Lukas Kaupa"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "River Ward: Detective on the Hunt",
+     "line_no": 4,
+     "card_id": "river-ward--detective-on-the-hunt",
+     "full_name": "River Ward - Detective on the Hunt",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Viktor Vektor: Sit Down and Relax",
+     "line_no": 5,
+     "card_id": "viktor-vektor--sit-down-and-relax",
+     "full_name": "Viktor Vektor - Sit Down and Relax",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Mama's Favorite",
+     "line_no": 6,
+     "card_id": "jackie-welles--mama-s-favorite",
+     "full_name": "Jackie Welles - Mama's Favorite",
+     "resolution": "canon",
+     "colour": "Green"
+    }
+   ],
+   "main": {
+    "adrenaline-converter": 3,
+    "bootleg-black-sapphire-show": 3,
+    "dexter-deshawn--one-last-chance": 2,
+    "heywood-ripperdoc": 1,
+    "kiroshi-optics": 2,
+    "live-with-the-aftermath": 3,
+    "mandibular-upgrade": 3,
+    "maxtac-av": 2,
+    "maxtac-suppression-team": 1,
+    "memory-relapse": 3,
+    "nadia--fighting-through-grief": 2,
+    "pepe-najarro--working-doubles": 3,
+    "riot-shield": 3,
+    "sandayu-oda--hanako-s-guardian": 2,
+    "saul-bright--stormrider": 2,
+    "synapse-burnout": 2,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "caliber--totentanz-s-top-dog": 2,
+    "corpo-security": 2,
+    "heywood-ripperdoc": 2,
+    "nadia--fighting-through-grief": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 33,
+    "exact2": 0,
+    "canon": 17
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "# Y Y R - JaykeCR.deck",
+   "sha256": "aa79b315a5c05bff400e5a5fb9f026aa66b34f4f300a6eb508c7fb86d09cd6cb",
+   "first_line": "# Y Y R - JaykeCR",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "Y",
+     "Y",
+     "R"
+    ],
+    "name": "JaykeCR"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "River Ward: Detective on the Hunt",
+     "line_no": 4,
+     "card_id": "river-ward--detective-on-the-hunt",
+     "full_name": "River Ward - Detective on the Hunt",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Viktor Vektor: Sit Down and Relax",
+     "line_no": 5,
+     "card_id": "viktor-vektor--sit-down-and-relax",
+     "full_name": "Viktor Vektor - Sit Down and Relax",
+     "resolution": "canon",
+     "colour": "Yellow"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Adam Smasher: Ender of Legends",
+     "line_no": 6,
+     "card_id": "adam-smasher--ender-of-legends",
+     "full_name": "Adam Smasher - Ender of Legends",
+     "resolution": "canon",
+     "colour": "Red"
+    }
+   ],
+   "main": {
+    "adrenaline-converter": 3,
+    "arasaka-emergency-radioport": 1,
+    "augmented-negotiators": 2,
+    "bootleg-black-sapphire-show": 3,
+    "detonate": 2,
+    "johnny-silverhand--never-stop-fighting": 3,
+    "live-with-the-aftermath": 3,
+    "mandibular-upgrade": 2,
+    "mantis-blades": 3,
+    "maxtac-suppression-team": 2,
+    "meredith-stout--stone-cold-corpo": 3,
+    "rockn-rockerboy": 2,
+    "safety-override": 3,
+    "satori--sword-of-saburo": 2,
+    "secondhand-bombus": 3,
+    "zetatech-faceplate": 3
+   },
+   "sideboard": {
+    "heywood-ripperdoc": 2,
+    "maxtac-suppression-team": 1,
+    "offduty-malfini": 1,
+    "royce--don-t-call-me-simon": 3
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 36,
+    "exact2": 0,
+    "canon": 14
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  },
+  {
+   "filename": "B B G - Ryan Miles.deck",
+   "sha256": "b12a968b218e53029864910a145ffbe7f28afb159c39ad87d0783d09c93db4ff",
+   "first_line": "# B B G - Ryan Miles",
+   "format": "A",
+   "header": {
+    "line_no": 1,
+    "colours": [
+     "B",
+     "B",
+     "G"
+    ],
+    "name": "Ryan Miles"
+   },
+   "legends": [
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Alt Cunningham: Soulkiller Architect",
+     "line_no": 4,
+     "card_id": "alt-cunningham--soulkiller-architect",
+     "full_name": "Alt Cunningham - Soulkiller Architect",
+     "resolution": "canon",
+     "colour": "Blue"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Hanako Arasaka: Daughter of the Emperor",
+     "line_no": 5,
+     "card_id": "hanako-arasaka--daughter-of-the-emperor",
+     "full_name": "Hanako Arasaka - Daughter of the Emperor",
+     "resolution": "canon",
+     "colour": "Green"
+    },
+    {
+     "section": "legends",
+     "count": 1,
+     "raw_name": "Jackie Welles: Pour One Out For Me",
+     "line_no": 6,
+     "card_id": "jackie-welles--pour-one-out-for-me",
+     "full_name": "Jackie Welles - Pour One Out For Me",
+     "resolution": "canon",
+     "colour": "Blue"
+    }
+   ],
+   "main": {
+    "chrome-reverie": 1,
+    "floor-it": 3,
+    "jacked-in-voodoo-boy": 3,
+    "les-l-mens": 3,
+    "maman-brigitte--spirit-of-death": 3,
+    "netwatch-netdriver": 1,
+    "nocturne-op55-n1": 3,
+    "peace-offering": 3,
+    "pepe-najarro--working-doubles": 3,
+    "pyramid-song": 3,
+    "riot-shield": 1,
+    "take-control": 2,
+    "three-mouths-one-desire": 3,
+    "towerfall": 3,
+    "trust-no-one": 3,
+    "valentino-street-racer": 2
+   },
+   "sideboard": {
+    "delamain--rideshare-ai": 2,
+    "memory-relapse": 1,
+    "mox-inciters": 1,
+    "riot-shield": 1,
+    "valentino-street-racer": 1,
+    "we-gotta-live-together": 1
+   },
+   "main_size": 40,
+   "sideboard_size": 7,
+   "resolution": {
+    "exact": 39,
+    "exact2": 0,
+    "canon": 11
+   },
+   "legal": true,
+   "issues": [],
+   "anomalies": []
+  }
+ ],
+ "pool_stats": {
+  "decks": 27,
+  "format_a": 20,
+  "format_b": 7,
+  "distinct_cards_non_legend": 78,
+  "distinct_legends": 19,
+  "main_sizes": {
+   "40": 26,
+   "41": 1
+  },
+  "sideboard_sizes": {
+   "7": 27
+  },
+  "resolution_totals": {
+   "exact": 961,
+   "exact2": 112,
+   "canon": 278
+  }
+ },
+ "known_anomalies": [
+  {
+   "id": "A1",
+   "file": "# R R G - phirip.deck",
+   "description": "Header colours 'R R G' do not match the deck's actual legend colours (R/G/G). The header is informational only; the deck is judged by its actual legends."
+  },
+  {
+   "id": "A2",
+   "file": "B B G - Ryan Miles.deck",
+   "description": "Filename lacks the '# ' prefix that the other 26 filenames carry. The file contents (header included) are well-formed."
+  },
+  {
+   "id": "A3",
+   "file": "# G G Y - PlusTwo_Keagan.deck",
+   "description": "Header line carries no player name; the name appears only in the filename."
+  },
+  {
+   "id": "A4",
+   "file": "# Y Y B - SumoTurnip.deck",
+   "description": "Main deck has 41 cards (legal: 40-50); recorded, not corrected."
+  }
+ ],
+ "importer": {
+  "module": "ctcg.cards.textdeck",
+  "resolution_ladder": [
+   "exact",
+   "exact2",
+   "canon"
+  ],
+  "policy": "typed errors (DeckFormatError / UnresolvedCardError); no fuzzy matching, no silent repair; originals read in place and never rewritten"
+ }
+}
