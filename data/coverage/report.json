@@ -1,0 +1,132 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-12-23T02:47:25Z",
+  "git_head": "4a89c4d94aeb345895cadefa9b86008d5aac73b1",
+  "git_dirty": [
+    {
+      "status": "??",
+      "path": "data/coverage/last_run.xml"
+    }
+  ],
+  "pytest_version": "9.2.0",
+  "plan": {
+    "path": "milestone_2_plan_v1.md",
+    "sha256": "8ebcdc46647d27c7304d331a1f677d29079b1cc748e7a6240995f911d2a93626"
+  },
+  "last_run_xml": {
+    "path": "data/coverage/last_run.xml",
+    "sha256": "c2962619d6f8d21c0ab621960bb259a555a598d86dc8930ce6950100e01ea15a"
+  },
+  "provenance": [
+    {
+      "path": "data/Gear.csv",
+      "sha256": "9b5750dc56d373365b9822dd4ba04f50a78c51d5416707756a9a54a96fb19421"
+    },
+    {
+      "path": "data/Legend.csv",
+      "sha256": "709476dd63579631434158f33ef1ed539aafdd4b54b36b77e3f39e36df9b9b88"
+    },
+    {
+      "path": "data/coverage/ability_spec.json",
+      "sha256": "5685ae642f0082cd6e4241f6d06c3a037947fe555e6582c71344b9d1723d74cd"
+    },
+    {
+      "path": "docs/rules_spec.md",
+      "sha256": "c9bf3183509c473ad9904e57f4bc21ccd9a532b44ddf29cd117ecdaebe88c353"
+    },
+    {
+      "path": "src/ctcg/coverage/__init__.py",
+      "sha256": "c049494ad24777685937ad7d331538d3bd6501cebc68ecb62faba57fb1291c1f"
+    },
+    {
+      "path": "src/ctcg/coverage/ability_coverage.py",
+      "sha256": "7db9d1d9af431993c76df4d947360218d106d2e2e2510ce9c747a9c6ae28409e"
+    },
+    {
+      "path": "src/ctcg/engine/abilities_legends.py",
+      "sha256": "2350286dfc71c8e44510dd691f23cf6f1b3e5c9981e340775f8ac65073077394"
+    },
+    {
+      "path": "src/ctcg/engine/errors.py",
+      "sha256": "99eaaf6b46bc17c070a21d39f2769c7402b7f64543f2321b3523a2f3df372d6e"
+    },
+    {
+      "path": "src/ctcg/engine/game.py",
+      "sha256": "d8f7d58b808ea1e641a0ab47804462ecf00022af98f8366c8e945995257f9d25"
+    },
+    {
+      "path": "src/ctcg/optim/optimiser.py",
+      "sha256": "9f9d770d6abc62e8263ec246e2ea9395acc4eda3d0f1cf36f90fdcc6ca31f58d"
+    },
+    {
+      "path": "src/ctcg/sim/match.py",
+      "sha256": "0929fb437ed333ef1c4aa57f638a9d9cb05d5aa9d7b28e396293dcd14b18b5e0"
+    },
+    {
+      "path": "tests/test_ability_coverage.py",
+      "sha256": "e486fad0c23fa806e5316a2cf40628145135015d0e563677029c6d1a3b3291e3"
+    },
+    {
+      "path": "tests/test_legends.py",
+      "sha256": "6ad0513ff3c573ea07fc80dd2c35f1d76125a3edfeef0bf89f6c90379b3b0d7d"
+    }
+  ],
+  "card_states": [
+    {
+      "card": "Deadman Transmitter",
+      "state": "VERIFIED"
+    },
+    {
+      "card": "Goro Takemura - Hands Unclean",
+      "state": "VERIFIED"
+    },
+    {
+      "card": "Mantis Blades",
+      "state": "VERIFIED"
+    },
+    {
+      "card": "V - Corporate Exile",
+      "state": "VERIFIED"
+    }
+  ],
+  "testcases": [
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_vce_go_solo_plays_ready",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_vce_go_solo_attacks_this_turn",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_vce_go_solo_removed_from_game",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_goro_go_solo_plays_ready",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_goro_go_solo_attacks_this_turn",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_goro_go_solo_removed_from_game",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_goro_blocker_redirects_attack",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_deadman_transmitter_defeats_instead_of_host",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_ability_coverage.py::test_mantis_blades_grants_plus_two_power",
+      "outcome": "PASSED"
+    }
+  ],
+  "evidence_model": "Integrity check only: this report is an integrity check that detects post-write modification of the referenced files; it is not a guarantee of cryptographic authenticity, provenance, or authorship.",
+  "envelope_sha256": "26f667a4e40b909425f4fd98932d8a570c4e338e4cb2995642f6e02d97c8bb18"
+}
