@@ -17,6 +17,17 @@ Status domain (R13) — exactly six values, no more:
 A status value outside this domain is rejected with
 :class:`~ctcg.versioning.errors.LegalityStatusError` (R22a/Amd-1).
 
+Update schedule (R16) — a *policy update event* (a :class:`LegalityList`, i.e.
+one versioned policy record) may be classified ``mid_set`` (scheduled ~mid-set
+update), ``main_set`` (main-set-release update) or ``emergency`` (exceptional
+change, Brief §3.4).  The classification is **optional**: ``None`` (absent) is
+valid and keeps every pre-existing policy record valid.  An ``emergency``
+update must carry both an announcement date and an effective date, with the
+effective date at least 14 calendar days (the "minimum two-week notice period"
+of Brief §3.4) after the announcement date.  All R16 validation failures raise
+:class:`PolicyEntryError` — deliberately **no sixth D5 error type**
+(R22a/Amd-1).
+
 Set rotation (R19) fields are **present but inert** until a rotation policy
 record exists.
 """
@@ -61,6 +72,37 @@ def validate_status(value: object, context: str = "status") -> str:
         raise LegalityStatusError(
             f"{context}: {value!r} is not a valid legality status "
             f"(must be one of {_LEGALITY_STATUSES})")
+    return value
+
+
+# ---------------------------------------------------------------------------
+# Update schedule (R16) — event-level classification
+# ---------------------------------------------------------------------------
+
+#: The three update-schedule kinds (R16 / Brief §3.4).  ``None`` (absent) is
+#: also valid and keeps every pre-existing policy record valid.
+UPDATE_KINDS: tuple[str, ...] = ("mid_set", "main_set", "emergency")
+
+#: Minimum notice period for an ``emergency`` update, in calendar days
+#: (Brief §3.4: "a minimum two-week notice period for emergency changes").
+EMERGENCY_MIN_NOTICE_DAYS = 14
+
+
+def validate_update_kind(value: object, context: str = "update_kind") -> str | None:
+    """Validate an R16 update-schedule classification.
+
+    ``None`` is valid (absent classification — backward compatible).  Any other
+    value must be one of :data:`UPDATE_KINDS`.  A value outside the domain is a
+    construction-time field-level defect and raises :class:`PolicyEntryError`
+    (R22e) — deliberately reusing an existing D5 error type, **not** a sixth
+    one (R22a/Amd-1).
+    """
+    if value is None:
+        return None
+    if not isinstance(value, str) or value not in UPDATE_KINDS:
+        raise PolicyEntryError(
+            f"{context}: {value!r} is not a valid update kind "
+            f"(must be one of {UPDATE_KINDS}, or None)")
     return value
 
 
@@ -244,6 +286,13 @@ class LegalityList:
     format: str | None              # None = all formats (policy-level default)
     entries: tuple[LegalityEntry, ...]
     superseded_by: str | None = None  # version ID of the replacing policy
+    # Update schedule (R16) — event-level classification of this policy record
+    # (one update event).  Optional: ``None`` (absent) keeps pre-existing
+    # records valid; the three kinds are ``mid_set`` / ``main_set`` /
+    # ``emergency``.
+    update_kind: str | None = None             # UPDATE_KINDS or None
+    update_announced_on: date | None = None    # event announcement date (R16)
+    update_effective_date: date | None = None  # event effective date (R16)
 
     def __post_init__(self) -> None:
         if not isinstance(self.version, str) or not self.version.strip():
@@ -252,6 +301,50 @@ class LegalityList:
             raise PolicyEntryError("LegalityList.format must be str or None")
         if not isinstance(self.entries, tuple):
             object.__setattr__(self, "entries", tuple(self.entries))
+
+        # --- Update schedule (R16) — event-level classification ---
+        # A bad *kind* is a field-level defect → PolicyEntryError (R22e),
+        # reusing an existing D5 type (never a sixth, R22a/Amd-1).
+        validate_update_kind(self.update_kind)
+
+        # Event date type checks (R16: field-level → PolicyEntryError).
+        if (self.update_announced_on is not None
+                and type(self.update_announced_on) is not date):
+            raise PolicyEntryError(
+                "LegalityList.update_announced_on must be a datetime.date or None")
+        if (self.update_effective_date is not None
+                and type(self.update_effective_date) is not date):
+            raise PolicyEntryError(
+                "LegalityList.update_effective_date must be a datetime.date or None")
+
+        # General ordering: an update's effective date must not precede its
+        # announcement date (mirrors the entry-level announced_on rule).
+        if (self.update_announced_on is not None
+                and self.update_effective_date is not None
+                and self.update_effective_date < self.update_announced_on):
+            raise PolicyEntryError(
+                f"LegalityList: update_effective_date {self.update_effective_date} "
+                f"is earlier than update_announced_on {self.update_announced_on}")
+
+        # Emergency updates require the Brief §3.4 minimum two-week (14-day)
+        # notice period: both dates present, effective >= announced + 14 days.
+        if self.update_kind == "emergency":
+            if self.update_announced_on is None:
+                raise PolicyEntryError(
+                    "LegalityList: an 'emergency' update requires "
+                    "update_announced_on (R16 / Brief §3.4)")
+            if self.update_effective_date is None:
+                raise PolicyEntryError(
+                    "LegalityList: an 'emergency' update requires "
+                    "update_effective_date (R16 / Brief §3.4)")
+            notice_days = (self.update_effective_date
+                           - self.update_announced_on).days
+            if notice_days < EMERGENCY_MIN_NOTICE_DAYS:
+                raise PolicyEntryError(
+                    f"LegalityList: an 'emergency' update requires at least "
+                    f"{EMERGENCY_MIN_NOTICE_DAYS} days notice (Brief §3.4): "
+                    f"announced {self.update_announced_on}, effective "
+                    f"{self.update_effective_date} — only {notice_days} day(s)")
 
     def resolve_status(
         self,
@@ -401,4 +494,8 @@ def _policy_from_dict(raw: dict) -> LegalityList:
         format=raw.get("format"),
         entries=entries,
         superseded_by=raw.get("superseded_by"),
+        # Update schedule (R16) — optional; absent in pre-existing files → None.
+        update_kind=raw.get("update_kind"),
+        update_announced_on=_date_or_none(raw.get("update_announced_on")),
+        update_effective_date=_date_or_none(raw.get("update_effective_date")),
     )

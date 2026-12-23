@@ -1049,6 +1049,8 @@ def test_mantis_blades_grants_plus_two_power():
 # reason code from the Stage-4 coverage suite and adds the
 # functional-in-casual leg (format-scoped pool + a real simulated game).
 # ---------------------------------------------------------------------------
+from datetime import date as _date  # noqa: E402
+
 from ctcg.legality import CASUAL_UNRESTRICTED, TOURNAMENT  # noqa: E402
 from test_legality import BANNED, build_deck, full_policy_overrides, service  # noqa: E402
 
@@ -1088,6 +1090,28 @@ def test_TST_BAN_001_banned_card_tournament_illegal_but_casual_functional():
     end_react(g)
     assert fu in g.players[0].field              # played, attacked, and survived by power
     assert g.players[1].field == []              # the rival was defeated: mechanics intact
+
+    # -- leg 4: date-gated — legal before the ban's effective date -----------
+    # The supplied policy's ban is dated: it becomes effective 2026-01-01.
+    # On a date before that, the ban record does not yet apply, so the same
+    # card resolves as *legal* (no ban in force).  This is the pre-effective
+    # counterpart of leg 1 (banned in the affected format today) and proves
+    # the dated policy's boundary rather than a timeless ban.
+    #
+    # The resolution is verified against the real legality API: in the casual
+    # (non-enforcing) context this resolves ``status == "legal"`` and, like
+    # every casual resolution, ``authoritative is False`` (the tournament
+    # context is the one that enforces and returns ``authoritative=True``).
+    svc_c_hist = service(CASUAL_UNRESTRICTED, banned_policy,
+                         as_of=_date(2025, 12, 31), db=db)
+    res_hist = svc_c_hist.is_legal(BANNED)
+    assert res_hist.status == "legal"
+    assert res_hist.authoritative is False
+    # The very next day the ban is in force: the same query now returns
+    # ``banned`` (verified: tournament 2026-01-01 -> banned/authoritative).
+    svc_t_eff = service(TOURNAMENT, banned_policy,
+                        as_of=_date(2026, 1, 1), db=db)
+    assert svc_t_eff.is_legal(BANNED).status == "banned"
 
 
 # ---------------------------------------------------------------------------

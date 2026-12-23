@@ -11,7 +11,7 @@ import json
 import random
 import tempfile
 from dataclasses import FrozenInstanceError, fields
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -57,7 +57,15 @@ from ctcg.versioning.errors import (
     VersioningArgumentError,
     VersioningError,
 )
-from ctcg.versioning.policy import LegalityEntry, LegalityList, validate_status
+from ctcg.versioning.policy import (
+    EMERGENCY_MIN_NOTICE_DAYS,
+    LegalityEntry,
+    LegalityList,
+    UPDATE_KINDS,
+    load_policy_file,
+    validate_status,
+    validate_update_kind,
+)
 from ctcg.versioning.source import SourceRecord
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -939,3 +947,244 @@ def test_T052_casual_import_structural_failure_is_typed_rejection():
     assert rej.reason_code == "UNKNOWN_CARD"
     # F4: the specific unknown card is identified in offending_cards.
     assert ("A Card That Is Not In The DB", None, "UNKNOWN_CARD") in rej.offending_cards
+
+
+# ---------------------------------------------------------------------------
+# R16 — Update schedule classification (event level; Brief §3.4)
+#
+# A policy update *event* — a :class:`LegalityList`, i.e. one versioned
+# policy record — may be classified ``mid_set`` (scheduled ~mid-set update),
+# ``main_set`` (main-set-release update) or ``emergency`` (exceptional
+# change).  The classification is **optional**: absence (``None``) keeps
+# every pre-existing policy record valid (backward compatible).  An
+# ``emergency`` update must observe the Brief §3.4 "minimum two-week notice
+# period": at least 14 calendar days between the announcement date and the
+# effective date.  Every R16 validation failure raises
+# :class:`PolicyEntryError` — deliberately reusing an existing D5 error type
+# and **never** introducing a sixth one (R22a/Amd-1).  T053–T060 continue the
+# T-numbering convention of this file (T001–T052 precede them).
+# ---------------------------------------------------------------------------
+
+def test_T053_all_three_update_kinds_accepted():
+    # R16 / Brief §3.4: mid-set scheduled updates, main-set-release updates,
+    # and exceptional/emergency changes are the three kinds.  All three are
+    # accepted at construction.
+    announced = date(2026, 8, 1)
+    effective = announced + timedelta(days=14)
+    for kind in UPDATE_KINDS:
+        assert kind in ("mid_set", "main_set", "emergency")
+        pol = LegalityList(version=f"stage6-{kind}", format=None, entries=(),
+                           update_kind=kind,
+                           update_announced_on=announced,
+                           update_effective_date=effective)
+        assert pol.update_kind == kind
+        assert pol.update_announced_on == announced
+        assert pol.update_effective_date == effective
+    assert UPDATE_KINDS == ("mid_set", "main_set", "emergency")
+
+
+def test_T054_invalid_update_kind_is_policy_entry_error():
+    # R16: a classification outside the three-kind domain (including
+    # case/space variants, empty string and non-string values) is a
+    # field-level defect → PolicyEntryError (R22e), not a LegalityStatusError
+    # and not a new error type.
+    for bad in ("weekly", "EMERGENCY", "Emergency", "mid set", "", 42, 7):
+        with pytest.raises(PolicyEntryError):
+            LegalityList(version="stage6-badkind", format=None, entries=(),
+                         update_kind=bad)
+    # The standalone validator raises the same typed error (R22e reuse).
+    with pytest.raises(PolicyEntryError):
+        validate_update_kind("quarterly")
+
+
+def test_T055_absent_classification_is_backward_compatible():
+    # R16 / F6: classification is optional — an absent update_kind (None)
+    # keeps every pre-existing policy record valid, and the protected
+    # Stage-3 fixture files (which predate R16) still load unchanged.
+    pol = LegalityList(version="stage6-absent", format=None, entries=())
+    assert pol.update_kind is None
+    assert pol.update_announced_on is None
+    assert pol.update_effective_date is None
+    synthetic = load_policy_file(POLICY_DIR / "synthetic_policy.json")
+    assert synthetic.update_kind is None and len(synthetic.entries) == 17
+    supplied = load_policy_file(POLICY_DIR / "supplied_policy.json")
+    assert supplied.update_kind is None and len(supplied.entries) == 1
+
+
+def test_T056_emergency_with_exactly_14_days_notice_accepted():
+    # Brief §3.4: "a minimum two-week notice period for emergency changes".
+    # Exactly 14 calendar days is the boundary and is ACCEPTED (>=, not >).
+    announced = date(2026, 8, 1)
+    effective = date(2026, 8, 15)          # exactly +14 calendar days
+    assert (effective - announced).days == 14
+    assert EMERGENCY_MIN_NOTICE_DAYS == 14
+    pol = LegalityList(version="stage6-emg14", format=None, entries=(),
+                       update_kind="emergency",
+                       update_announced_on=announced,
+                       update_effective_date=effective)
+    assert pol.update_kind == "emergency"
+
+
+def test_T057_emergency_with_13_days_notice_rejected():
+    # Brief §3.4: 13 calendar days of notice is below the minimum two-week
+    # period → rejected with PolicyEntryError (R22e).
+    announced = date(2026, 8, 1)
+    with pytest.raises(PolicyEntryError) as ei:
+        LegalityList(version="stage6-emg13", format=None, entries=(),
+                     update_kind="emergency",
+                     update_announced_on=announced,
+                     update_effective_date=date(2026, 8, 14))  # +13 days
+    assert "14" in str(ei.value)            # the required minimum is stated
+    assert "emergency" in str(ei.value).lower()
+
+
+def test_T058_emergency_missing_required_dates_rejected():
+    # R16 / Brief §3.4: an emergency update must be announced with a known
+    # effective date — missing either date is a PolicyEntryError (the
+    # two-week notice cannot be evidenced without both dates).
+    with pytest.raises(PolicyEntryError) as ei:
+        LegalityList(version="stage6-emg-noann", format=None, entries=(),
+                     update_kind="emergency",
+                     update_effective_date=date(2026, 8, 15))
+    assert "update_announced_on" in str(ei.value)
+    with pytest.raises(PolicyEntryError) as ei2:
+        LegalityList(version="stage6-emg-noeff", format=None, entries=(),
+                     update_kind="emergency",
+                     update_announced_on=date(2026, 8, 1))
+    assert "update_effective_date" in str(ei2.value)
+
+
+def test_T059_effective_before_announcement_rejected():
+    # R16: an update's effective date must not precede its announcement
+    # date — enforced for every kind (checked here on a non-emergency kind
+    # to prove the rule is not emergency-only).
+    with pytest.raises(PolicyEntryError) as ei:
+        LegalityList(version="stage6-reversed", format=None, entries=(),
+                     update_kind="mid_set",
+                     update_announced_on=date(2026, 8, 15),
+                     update_effective_date=date(2026, 8, 1))
+    assert "earlier than" in str(ei.value)
+
+
+def test_T060_r16_failures_never_introduce_a_sixth_d5_type():
+    # R22a/Amd-1 invariant under R16: the D5 raised-error set is still
+    # exactly five, and every R16 validation failure above is a member of
+    # that set (PolicyEntryError) — no sixth D5 error type exists.
+    d5 = d5_set()
+    assert len(d5) == 5
+    assert PolicyEntryError in d5
+    # Every R16 failure path raises exactly PolicyEntryError (a D5 member).
+    cases = [
+        dict(update_kind="weekly"),
+        dict(update_kind="emergency"),  # emergency with no dates at all
+        dict(update_kind="emergency",
+             update_announced_on=date(2026, 8, 1),
+             update_effective_date=date(2026, 8, 14)),
+        dict(update_kind="main_set",
+             update_announced_on=date(2026, 8, 15),
+             update_effective_date=date(2026, 8, 1)),
+    ]
+    for kw in cases:
+        with pytest.raises(PolicyEntryError):
+            LegalityList(version="stage6-d5", format=None, entries=(), **kw)
+    # And the module gained no new public error type of its own:
+    import ctcg.versioning.errors as errors_mod
+    d5_names = {c.__name__ for c in d5}
+    assert "UpdateScheduleError" not in dir(errors_mod)
+    assert "UpdateKindError" not in dir(errors_mod)
+    assert d5_names == {
+        "PolicyConflictError", "TournamentPolicyMissingError",
+        "LegalityStatusError", "HeatOutOfRangeError", "PolicyEntryError",
+    }
+
+
+# ---------------------------------------------------------------------------
+# R18 — Errata and legality stay separate (Brief §3.5)
+# ---------------------------------------------------------------------------
+
+def test_T061_R18_functional_erratum_does_not_change_tournament_legality():
+    # R18 / Brief §3.5 — errata and legality are SEPARATE systems:
+    #   (a) a functional erratum does not ban the card;
+    #   (b) a clarification / printing-correction is not treated as a ban;
+    #   (c) a Legend can receive functional errata while its physical
+    #       printing stays legal.
+    # Legality resolves ONLY from versioned policy records (LegalityService
+    # has no errata input at all); errata change only the effective text
+    # (R9).  Proven behaviourally: a verified functional erratum is
+    # demonstrated to be genuinely in force (effective text replaced) and a
+    # clarification is present, yet tournament legality for every affected
+    # card is exactly what the policy says — legal, unbounded, authoritative,
+    # and a deck containing the errata-affected Legend is accepted, not
+    # rejected as BANNED_CARD.
+    from ctcg.cards.deck import MAX_COPIES
+    from ctcg.versioning.errata import (
+        ErrataRecord, ErrataRegistry, effective_text, get_clarifications)
+
+    db = get_db()
+    # All three are cards that fit the LEGENDS' RAM budget (members of the
+    # legal pool for LEGENDS) and each has a non-empty rules_text baseline so
+    # a functional erratum can genuinely change the effective text (R9).
+    unit = db.by_full_name["hacked corpo"]                        # non-Legend (leg a)
+    legend = db.by_full_name["adam smasher - ender of legends"]  # Legend (leg c)
+    clar_card = db.by_full_name["minotaur"]                       # non-Legend (leg b)
+    fmt, as_of = "bo3", AS_OF
+
+    def rec(errata_id: str, card, kind: str, **kw) -> ErrataRecord:
+        return ErrataRecord(
+            errata_id=errata_id, card_full_name=card.full_name, kind=kind,
+            applicable_formats=(), effective_date=date(2026, 1, 1),
+            source=src(), **kw)
+
+    unit_err = rec("r18-u1", unit, "functional",
+                   corrected_text="R18 test: complete functional replacement text.")
+    legend_err = rec("r18-l1", legend, "functional",
+                     corrected_text="R18 test: complete functional replacement text (Legend).")
+    clar_err = rec("r18-c1", clar_card, "clarification",
+                   clarification="R18 test: a clarification statement (never applied).")
+    reg = ErrataRegistry((unit_err, legend_err, clar_err))
+
+    # --- The functional errata are genuinely IN FORCE (proven, not assumed):
+    #     effective text is replaced by the complete corrected text (R9). ---
+    for card, err in ((unit, unit_err), (legend, legend_err)):
+        prov = effective_text(card, fmt, as_of, reg)
+        assert prov.applied_erratum is err
+        assert prov.text == err.corrected_text
+        assert prov.text != prov.baseline, "a functional erratum must actually change the text"
+    # The clarification is visible but never applied (R9).
+    assert get_clarifications(clar_card, fmt, as_of, reg) == (clar_err,)
+
+    # --- Policy: EVERY card in the DB is explicitly legal (verified) — so the
+    #     only thing that could make an errata-affected card illegal would be
+    #     the erratum itself, which R18 says it must not be. ---
+    pol = full_db_policy(db)
+    svc = service(TOURNAMENT, pol, db=db)
+
+    # --- (a)/(b)/(c): with the errata in force, tournament legality is
+    #     exactly what the policy says — legal, unbounded, authoritative. ---
+    for card in (unit, legend, clar_card):
+        res = svc.is_legal(card.full_name, fmt)
+        assert res.status == "legal"
+        assert res.copy_limit is None
+        assert res.authoritative is True
+        assert svc.max_copies(card.full_name, fmt) == MAX_COPIES
+
+    # --- The functional erratum does not ban: a structurally valid deck
+    #     containing the errata-affected Legend (in its legends slot) and the
+    #     errata-affected non-Legend unit (in main) is ACCEPTED by the
+    #     tournament gate — no BANNED_CARD / any rejection — unlike an R27
+    #     banned card. Every card is RAM-valid (drawn from the legal pool for
+    #     LEGENDS) and full_db_policy bans nothing, so the ONLY thing that
+    #     could reject the deck is a ban; the in-force erratum adds no ban. ---
+    pool = [c for c in legal_pool(db, LEGENDS)
+            if c.full_name not in (unit.full_name, clar_card.full_name)]
+    main = {unit.full_name: 3, clar_card.full_name: 3}
+    for c in pool:
+        main[c.full_name] = 3
+        if sum(main.values()) >= 40:
+            break
+    deck = Deck(legends=list(LEGENDS), main=main, sideboard={})
+    issues = validate_deck(deck, db)
+    assert not issues, f"test deck must be structurally valid: {issues}"
+    assert unit.full_name in deck.main and clar_card.full_name in deck.main
+    assert legend.full_name in deck.legends            # the errata'd Legend is in the deck
+    assert svc.classify_rejection(deck, db) is None

@@ -14,7 +14,9 @@ Public surface:
   :class:`TextProvenance`;
 - legality policy (R11–R13, R22): :class:`LegalityEntry`,
   :class:`LegalityList`, :class:`StatusTransition`, :data:`LEGALITY_STATUSES`,
-  :func:`validate_status`, :func:`load_policy_file`;
+  :func:`validate_status`, :func:`load_policy_file`; update schedule (R16):
+  :data:`UPDATE_KINDS`, :data:`EMERGENCY_MIN_NOTICE_DAYS`,
+  :func:`validate_update_kind`;
 - typed errors: everything in :mod:`ctcg.versioning.errors`, including the five
   Stage-3 D5 legality error types (R22a/Amd-1) and the two
   ``TournamentPolicyMissingError`` reason constants (R22a/Amd-7).
@@ -50,12 +52,15 @@ from .errata import (
     resolve_erratum,
 )
 from .policy import (
+    EMERGENCY_MIN_NOTICE_DAYS,
     LEGALITY_STATUSES,
     LegalityEntry,
     LegalityList,
     StatusTransition,
+    UPDATE_KINDS,
     load_policy_file,
     validate_status,
+    validate_update_kind,
 )
 from .provenance import TextProvenance
 from .ruleset import (
@@ -77,6 +82,7 @@ from .validate import (
 )
 
 __all__ = [
+    "EMERGENCY_MIN_NOTICE_DAYS",
     "ERRATA_KINDS",
     "ErrataConflictError",
     "ErrataMetadataError",
@@ -105,6 +111,7 @@ __all__ = [
     "TextProvenance",
     "TextProvenanceError",
     "TournamentPolicyMissingError",
+    "UPDATE_KINDS",
     "VersioningArgumentError",
     "VersioningError",
     "coerce_formats",
@@ -122,4 +129,5 @@ __all__ = [
     "resolve_erratum",
     "resolve_ruleset",
     "validate_status",
+    "validate_update_kind",
 ]

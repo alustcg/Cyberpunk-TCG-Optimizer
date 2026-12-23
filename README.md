@@ -161,8 +161,10 @@ Milestone 2 — Rule-Correctness & Data-Integrity Foundation:
 - Stage 1 — Eddie and sell-tag correctness: complete, accepted, committed and pushed.
 - Stage 2 — Card identity, printing, ruleset versioning and errata: complete, accepted, committed and pushed.
 - Stage 3 — Tournament legality and Night City's Most Wanted legality policy: complete, accepted, committed and pushed.
-- Stage 4 — Ability coverage and execution correctness (R23–R27): design review in progress; implementation not yet authorised.
-- Stage 5 — Simulation run records and version compatibility (R28–R29): pending.
-- Stage 6 — Full integration and final acceptance: pending.
+- Stage 4 — Ability coverage and execution correctness (R23–R27): complete and committed.
+- Stage 5 — Simulation run records and version compatibility (R28–R29): complete and committed.
+- Stage 6 — Full integration and final acceptance: in progress.
+
+Milestone 2 is **not yet accepted**. Stages 0–5 are implemented and committed; their committed state is not an acceptance of the Milestone 2 milestone as a whole. Acceptance is pending completion of Stage 6 and the full-milestone acceptance review described in the controlling project brief.
 
 Stage completion and acceptance are tracked separately from implementation and test results. Future milestones and workstreams will address the remaining competitive intelligence, advanced AI, validation, user interface and reporting requirements defined by the controlling project brief.
