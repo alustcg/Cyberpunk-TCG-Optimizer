@@ -1,0 +1,278 @@
+{
+  "suite": "eor2026_chicago",
+  "version": 1,
+  "generated_from": "data/pools/eor2026_chicago/manifest.json",
+  "manifest_sha256": "ccfc7b49b852e1406b04507f12df54b01153fe7ec4fb976f45598c72af2c76e5",
+  "key_format": "sorted Legend full names joined by '|'",
+  "canonical_rule": "lexicographically first matching filename",
+  "key_count": 18,
+  "deck_count": 27,
+  "keys": {
+    "Adam Smasher - Ender of Legends|Goro Takemura - Vengeful Bodyguard|V - Streetkid": {
+      "canonical": {
+        "filename": "# R R G - QueenSeal.deck",
+        "sha256": "06c7f2da2a76f9be7f37eb31282d1cb29190f69fcd271babb222b7ed844e5a27"
+      },
+      "decks": [
+        {
+          "filename": "# R R G - QueenSeal.deck",
+          "sha256": "06c7f2da2a76f9be7f37eb31282d1cb29190f69fcd271babb222b7ed844e5a27"
+        }
+      ]
+    },
+    "Adam Smasher - Ender of Legends|Padre - Man of the Cross|V - Streetkid": {
+      "canonical": {
+        "filename": "# R R G - ohN.deck",
+        "sha256": "cbdb2beecec2c2d6a9660c687f204b0c0d77f8e791a0ab031ab4519e96c7bad6"
+      },
+      "decks": [
+        {
+          "filename": "# R R G - ohN.deck",
+          "sha256": "cbdb2beecec2c2d6a9660c687f204b0c0d77f8e791a0ab031ab4519e96c7bad6"
+        }
+      ]
+    },
+    "Adam Smasher - Ender of Legends|River Ward - Detective on the Hunt|Viktor Vektor - Sit Down and Relax": {
+      "canonical": {
+        "filename": "# Y Y R - JaykeCR.deck",
+        "sha256": "aa79b315a5c05bff400e5a5fb9f026aa66b34f4f300a6eb508c7fb86d09cd6cb"
+      },
+      "decks": [
+        {
+          "filename": "# Y Y R - JaykeCR.deck",
+          "sha256": "aa79b315a5c05bff400e5a5fb9f026aa66b34f4f300a6eb508c7fb86d09cd6cb"
+        }
+      ]
+    },
+    "Adam Smasher - Ender of Legends|Saburo Arasaka - Stubborn Patriarch|V - Streetkid": {
+      "canonical": {
+        "filename": "# R R G - Bryan Garza.deck",
+        "sha256": "9a91c8e37f4141b004337ef1172c4b0500ee5bc55cfe21f5e3fd5e28b7d2384e"
+      },
+      "decks": [
+        {
+          "filename": "# R R G - Bryan Garza.deck",
+          "sha256": "9a91c8e37f4141b004337ef1172c4b0500ee5bc55cfe21f5e3fd5e28b7d2384e"
+        }
+      ]
+    },
+    "Alt Cunningham - Soulkiller Architect|Dexter DeShawn - Off the Grid|Wakako Okada - Peace and Harmony": {
+      "canonical": {
+        "filename": "# B B R - Christian Calcano.deck",
+        "sha256": "32e4bea8cee2901dc61f93da4501ce13e9af2b7b11012479c31f58d27e4fa4e9"
+      },
+      "decks": [
+        {
+          "filename": "# B B R - Christian Calcano.deck",
+          "sha256": "32e4bea8cee2901dc61f93da4501ce13e9af2b7b11012479c31f58d27e4fa4e9"
+        }
+      ]
+    },
+    "Alt Cunningham - Soulkiller Architect|Hanako Arasaka - Daughter of the Emperor|Jackie Welles - Pour One Out For Me": {
+      "canonical": {
+        "filename": "# B B G - Jan Moy.deck",
+        "sha256": "51f48fc1c778df01d946a9b04168e295acc548c0f69dcc0ff2a762eca5211a48"
+      },
+      "decks": [
+        {
+          "filename": "# B B G - Jan Moy.deck",
+          "sha256": "51f48fc1c778df01d946a9b04168e295acc548c0f69dcc0ff2a762eca5211a48"
+        },
+        {
+          "filename": "# B B G - Ryan Miles.deck",
+          "sha256": "b12a968b218e53029864910a145ffbe7f28afb159c39ad87d0783d09c93db4ff"
+        },
+        {
+          "filename": "# B B G - Tyguy.deck",
+          "sha256": "eb9ac8e14876114c7f22abc3be05bc9f67bd08a1fd43002823dda90c37f8933e"
+        }
+      ]
+    },
+    "Alt Cunningham - Soulkiller Architect|V - Streetkid|Wakako Okada - Peace and Harmony": {
+      "canonical": {
+        "filename": "# B B R - cameroncshenoy.deck",
+        "sha256": "5b106fd46900d1b2c438557f97fe01b3ca206fd980df1b4c1dc994d1ff773dc8"
+      },
+      "decks": [
+        {
+          "filename": "# B B R - cameroncshenoy.deck",
+          "sha256": "5b106fd46900d1b2c438557f97fe01b3ca206fd980df1b4c1dc994d1ff773dc8"
+        }
+      ]
+    },
+    "Dexter DeShawn - Off the Grid|Jackie Welles - Mama's Favorite|Muamar Reyes - El Capit\u00e1n": {
+      "canonical": {
+        "filename": "# R Y G - Robert Bryant.deck",
+        "sha256": "cea1c165d5888719af2096677596601437f98cbcdec68070b736fd23e06bf9be"
+      },
+      "decks": [
+        {
+          "filename": "# R Y G - Robert Bryant.deck",
+          "sha256": "cea1c165d5888719af2096677596601437f98cbcdec68070b736fd23e06bf9be"
+        }
+      ]
+    },
+    "Dexter DeShawn - Off the Grid|Jackie Welles - Mama's Favorite|Padre - Man of the Cross": {
+      "canonical": {
+        "filename": "# R R G - phirip.deck",
+        "sha256": "b69084c8beb96998eac171c37de15903b42666c9eb7084d0abc878aecc8dca66"
+      },
+      "decks": [
+        {
+          "filename": "# R R G - phirip.deck",
+          "sha256": "b69084c8beb96998eac171c37de15903b42666c9eb7084d0abc878aecc8dca66"
+        }
+      ]
+    },
+    "Goro Takemura - Hands Unclean|Jackie Welles - Mama's Favorite|Muamar Reyes - El Capit\u00e1n": {
+      "canonical": {
+        "filename": "# G G Y - Jibbie17.deck",
+        "sha256": "8155e311a110fae2fca5af8f569276f4f78431845ead51270d120e1d43149a92"
+      },
+      "decks": [
+        {
+          "filename": "# G G Y - Jibbie17.deck",
+          "sha256": "8155e311a110fae2fca5af8f569276f4f78431845ead51270d120e1d43149a92"
+        },
+        {
+          "filename": "# G G Y - PlusTwo_Keagan.deck",
+          "sha256": "c1e6e99b1d46bf74942b3d53af590f79cc968e58bcb2f807a313c06077c6d67c"
+        },
+        {
+          "filename": "# G G Y - UrborgMage.deck",
+          "sha256": "c73bd721051d59c2fd6b005983e09a8bd4e98b6a5057b136be99e7b1634be471"
+        }
+      ]
+    },
+    "Jackie Welles - Mama's Favorite|Johnny Silverhand - Rocking Renegade|Padre - Man of the Cross": {
+      "canonical": {
+        "filename": "# G G R - Elijah Cuevas.deck",
+        "sha256": "51372ea8a2a64b746eb7a31f6a2298f8c5df0efe9df16c9a3ff3ff11213e9b1a"
+      },
+      "decks": [
+        {
+          "filename": "# G G R - Elijah Cuevas.deck",
+          "sha256": "51372ea8a2a64b746eb7a31f6a2298f8c5df0efe9df16c9a3ff3ff11213e9b1a"
+        }
+      ]
+    },
+    "Jackie Welles - Mama's Favorite|Padre - Man of the Cross|V - Corporate Exile": {
+      "canonical": {
+        "filename": "# B G G - LuvSic.deck",
+        "sha256": "abe406b5bb1215ac677e495a9448927f438a7f546072a495887a1d240ff970c4"
+      },
+      "decks": [
+        {
+          "filename": "# B G G - LuvSic.deck",
+          "sha256": "abe406b5bb1215ac677e495a9448927f438a7f546072a495887a1d240ff970c4"
+        }
+      ]
+    },
+    "Jackie Welles - Mama's Favorite|Padre - Man of the Cross|V - Streetkid": {
+      "canonical": {
+        "filename": "# G G R - Cer0.deck",
+        "sha256": "79d493f8b4c955f4d3e222ab56ecd72a9d79116e8840c099eb954610c1b86e78"
+      },
+      "decks": [
+        {
+          "filename": "# G G R - Cer0.deck",
+          "sha256": "79d493f8b4c955f4d3e222ab56ecd72a9d79116e8840c099eb954610c1b86e78"
+        },
+        {
+          "filename": "# G G R - Howtosurvive.deck",
+          "sha256": "c044822f988919deccb97c1749e7a569da721cb0ee5f918da26e03ddf9d234a2"
+        },
+        {
+          "filename": "# G G R - OrionxHybrid.deck",
+          "sha256": "52b83997fa45f81bea6a850f509a910a5e9e2d82bc7dbdaa4c242435b1ad00a2"
+        },
+        {
+          "filename": "# G G R - Rellek330.deck",
+          "sha256": "069ce4102805ba2dfc2be85c4ba473faab46f94740684e9b7b66892dbae98567"
+        }
+      ]
+    },
+    "Jackie Welles - Mama's Favorite|Panam Palmer - Nomad Cavalry|River Ward - Detective on the Hunt": {
+      "canonical": {
+        "filename": "# G G Y - Cameron Randall.deck",
+        "sha256": "b969277f95b345719f2ad9b35fc01735b9f3e2ad3fface7b1725b230e5cda4c3"
+      },
+      "decks": [
+        {
+          "filename": "# G G Y - Cameron Randall.deck",
+          "sha256": "b969277f95b345719f2ad9b35fc01735b9f3e2ad3fface7b1725b230e5cda4c3"
+        }
+      ]
+    },
+    "Jackie Welles - Mama's Favorite|River Ward - Detective on the Hunt|V - Streetkid": {
+      "canonical": {
+        "filename": "# G Y R - Brian Habrock.deck",
+        "sha256": "019f7a72ab64f738213259c1811dc86ef3685c1f3a27583d9926e69c78c3d301"
+      },
+      "decks": [
+        {
+          "filename": "# G Y R - Brian Habrock.deck",
+          "sha256": "019f7a72ab64f738213259c1811dc86ef3685c1f3a27583d9926e69c78c3d301"
+        }
+      ]
+    },
+    "Jackie Welles - Mama's Favorite|River Ward - Detective on the Hunt|Viktor Vektor - Sit Down and Relax": {
+      "canonical": {
+        "filename": "# Y Y G - Lukas Kaupa.deck",
+        "sha256": "822566fc7950f0ae2eb3a95dc3b784664e805d27069f627465cd1ce2f268469a"
+      },
+      "decks": [
+        {
+          "filename": "# Y Y G - Lukas Kaupa.deck",
+          "sha256": "822566fc7950f0ae2eb3a95dc3b784664e805d27069f627465cd1ce2f268469a"
+        }
+      ]
+    },
+    "Muamar Reyes - El Capit\u00e1n|River Ward - Detective on the Hunt|V - Corporate Exile": {
+      "canonical": {
+        "filename": "# B Y Y - YouKnowWho.deck",
+        "sha256": "39045b4df0d46e67c5385203db94a7451c6bc7d83ac587585c4bb41bf6194615"
+      },
+      "decks": [
+        {
+          "filename": "# B Y Y - YouKnowWho.deck",
+          "sha256": "39045b4df0d46e67c5385203db94a7451c6bc7d83ac587585c4bb41bf6194615"
+        },
+        {
+          "filename": "# Y Y B - SumoTurnip.deck",
+          "sha256": "5c5013eb74af2edf133a33403da064e1aae4460c934eb77bec2dcb07594adfaa"
+        },
+        {
+          "filename": "# Y Y B - YBE_arlecc.deck",
+          "sha256": "1f425861fe412c99c1d046d60563d1c0590a7f85a3659ecadc4cc1569d187525"
+        }
+      ]
+    },
+    "Padre - Man of the Cross|Sasha Yakovleva - Won't Let You Down|V - Corporate Exile": {
+      "canonical": {
+        "filename": "# B B G - HomieChan.deck",
+        "sha256": "480bb05234ee0459f32e0a630ba11c8f71fd20eb31baf907560c7da542bc7836"
+      },
+      "decks": [
+        {
+          "filename": "# B B G - HomieChan.deck",
+          "sha256": "480bb05234ee0459f32e0a630ba11c8f71fd20eb31baf907560c7da542bc7836"
+        }
+      ]
+    }
+  },
+  "pinned_files": {
+    "src/ctcg/cards/textdeck.py": "6463a4b356bdc06d89e5166b9884b745fd6d4e2a1b6b44475cd49085694957bb",
+    "src/ctcg/cards/deck.py": "caacd6b63e6b7d44aa1c04deb70979e4e4186ac634a5fd125fd304188ca4f05a",
+    "src/ctcg/cards/loader.py": "fbb4797769645e3b8dcb9228ce3095728b94f56e6f8149296c597640bfc5b3e9",
+    "src/ctcg/cards/models.py": "128a8f9c9b6f56c833331eabcd293147bf526ec117b517359507a34a6a9f747b",
+    "src/ctcg/versioning/source.py": "730a167e14e9d1c95a9e2268272aa671a7aaa2ccceca37db252f1ace25df3e48",
+    "src/ctcg/versioning/errors.py": "1e3c3ed17519464c943879131ce8e37b3355fc2d7134b1615cb96144cee8a362",
+    "src/ctcg/versioning/validate.py": "8dde1e0bdbd2d1d59a4198d83d3c839a7ad89daa5664ca38055dd6cc124d1257",
+    "data/Gear.csv": "9b5750dc56d373365b9822dd4ba04f50a78c51d5416707756a9a54a96fb19421",
+    "data/Legend.csv": "709476dd63579631434158f33ef1ed539aafdd4b54b36b77e3f39e36df9b9b88",
+    "data/Program.csv": "c7fef27a8a71a24a3d9d3c0de12374a177dd544156a0b2d74e55a7b2ed503a8a",
+    "data/Unit.csv": "b30f8437c21bd12cd630a977231a94b72f806b99b1ebc484eec923609b363854",
+    "data/rulesets/ruleset_versions.json": "eb122866a8dd5021866000ce0640d34043aea3bc7c0aa6e2df96ae94d945286d"
+  }
+}

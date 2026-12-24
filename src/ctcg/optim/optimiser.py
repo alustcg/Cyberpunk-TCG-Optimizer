@@ -28,7 +28,7 @@ from ..sim.match import play_match
 from ..sim.tournament import wilson
 from . import InfeasibleDeckError, CheckpointIdentityError
 from .genome import _add, _random_card, copy_deck, crossover, diff, key, mutate, repair
-from .matchup import MatchupTable, TableSideboard
+from .matchup import FastSideboard, MatchupTable, TableSideboard
 
 _DB_CACHE: dict[str, CardDB] = {}
 
@@ -55,7 +55,7 @@ def evaluate_task(task: tuple) -> dict:
 
     Game 1 starter is decided by ``seed + m`` inside ``play_match`` (deterministic per match).
     Games 2–3 follow Tournament Rule 3.4.1: the loser of the previous game picks who starts
-    (via the ``TableSideboard``/``NoSideboard`` policy's ``pick_first`` method). No alternating
+    (via the ``FastSideboard``/``NoSideboard`` policy's ``pick_first`` method). No alternating
     ``first=m % 2`` heuristic is used here.
 
     The task tuple is the historical 10 elements; Stage 3 (R15/F13) optionally appends
@@ -92,7 +92,7 @@ def evaluate_task(task: tuple) -> dict:
     if run_context is not None:
         _gate_deck(run_context, db, cand)
         _gate_deck(run_context, db, opp)
-    pol = TableSideboard(MatchupTable.from_dict(table_dict))
+    pol = FastSideboard(MatchupTable.from_dict(table_dict))
     points, records = 0.0, []
     n_before = len(coverage_ctx.disclosures) if coverage_ctx is not None else 0
     for m in range(matches):

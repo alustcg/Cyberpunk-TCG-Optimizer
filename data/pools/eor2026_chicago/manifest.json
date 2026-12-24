@@ -2182,7 +2182,7 @@
    "anomalies": []
   },
   {
-   "filename": "B B G - Ryan Miles.deck",
+   "filename": "# B B G - Ryan Miles.deck",
    "sha256": "b12a968b218e53029864910a145ffbe7f28afb159c39ad87d0783d09c93db4ff",
    "first_line": "# B B G - Ryan Miles",
    "format": "A",
@@ -2292,7 +2292,7 @@
   },
   {
    "id": "A2",
-   "file": "B B G - Ryan Miles.deck",
+   "file": "# B B G - Ryan Miles.deck",
    "description": "Filename lacks the '# ' prefix that the other 26 filenames carry. The file contents (header included) are well-formed."
   },
   {

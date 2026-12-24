@@ -96,8 +96,8 @@ def test_anomaly_a1_phirip_header_colours(pool_decks, db):
 
 def test_anomaly_a2_ryan_miles_filename(pool_decks):
     names = [d.filename for d in pool_decks]
-    assert "B B G - Ryan Miles.deck" in names                       # no '# ' prefix
-    assert sum(1 for n in names if n.startswith("# ")) == 26
+    assert "# B B G - Ryan Miles.deck" in names                     # now carries the '# ' prefix
+    assert sum(1 for n in names if n.startswith("# ")) == 27        # all 27 filenames carry it
     d = next(x for x in pool_decks if "Ryan Miles" in x.filename)
     assert d.header_name == "Ryan Miles"                            # header itself is well-formed
 

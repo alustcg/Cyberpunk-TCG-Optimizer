@@ -16,7 +16,7 @@ from ctcg.cards.models import Card, Colour
 from ctcg.engine import Game
 from ctcg.optim import InfeasibleDeckError
 from ctcg.optim.genome import copy_deck, crossover, diff, key, mutate, repair
-from ctcg.optim.matchup import MatchupTable, NoSideboard, TableSideboard
+from ctcg.optim.matchup import FastSideboard, MatchupTable, NoSideboard, TableSideboard
 from ctcg.optim.optimiser import Config, Optimiser, crossover_constrained, mutate_constrained
 from ctcg.sim.match import play_match
 from helpers import get_db
@@ -128,6 +128,12 @@ def test_matchup_table_learns_and_shrinks():
 
 
 def test_sideboard_policy_swaps_only_when_the_table_prefers_it():
+    """Score-based planning (Step 5: pinned for BOTH score policies).
+
+    The competitive policy (`TableSideboard`, unchanged by Step 5) and the named fast
+    inner-loop policy (`FastSideboard`, what the optimiser's evaluation loop now uses)
+    must make the same table-driven decision: swap when the table clearly prefers the
+    sideboard card, and do nothing when the table has no opinion about the opponent."""
     db = get_db()
     d = decks(1, 4)[0]
     main_card, side_card = next(iter(d.main)), next(iter(d.sideboard))
@@ -135,11 +141,14 @@ def test_sideboard_policy_swaps_only_when_the_table_prefers_it():
     for _ in range(40):
         t.add_game({"a": (side_card,), "la": ("Me",), "b": (), "lb": ("Opp",), "winner": 0})
         t.add_game({"a": (main_card,), "la": ("Me",), "b": (), "lb": ("Opp",), "winner": 1})
-    new = TableSideboard(t, min_gain=0.05).plan(db, d, ["Opp"])
-    assert side_card in new.main and new.main.get(main_card, 0) < d.main[main_card]
-    assert sum(new.main.values()) == sum(d.main.values()) and validate_deck(new, db) == []
-    assert TableSideboard(t).plan(db, d, ["Different Legend"]).main == d.main        # no opinion: no swaps
+    for pol in (TableSideboard(t, min_gain=0.05), FastSideboard(t, min_gain=0.05)):
+        new = pol.plan(db, d, ["Opp"])
+        assert side_card in new.main and new.main.get(main_card, 0) < d.main[main_card]
+        assert sum(new.main.values()) == sum(d.main.values()) and validate_deck(new, db) == []
+        assert pol.plan(db, d, ["Different Legend"]).main == d.main        # no opinion: no swaps
     assert NoSideboard().plan(db, d, ["Opp"]) is d
+    # FastSideboard is the *named* inner-loop policy and records its identity
+    assert FastSideboard(t).identity["policy"] == "FastSideboard"
 
 
 # ------------------------------------------------------------------------ match rules
@@ -288,6 +297,8 @@ def test_rule_3_4_4_validator_accepts_swaps_and_rejects_everything_else():
 
 
 def test_no_table_can_make_the_planner_break_rule_3_4_4():
+    """No score table can make EITHER score policy break Rule 3.4.4 (Step 5: rescoped to
+    cover the competitive `TableSideboard` and the named fast inner-loop `FastSideboard`)."""
     from ctcg.cards import sideboarding_problems
     db = get_db()
     rng = random.Random(8)
@@ -299,11 +310,14 @@ def test_no_table_can_make_the_planner_break_rule_3_4_4():
             c = rng.choice(cards)
             t.add_game({"a": (c,), "la": (), "b": (), "lb": ("Opp",), "winner": rng.choice([0, 1])})
         for min_gain in (0.0, 0.01, 0.05):
-            new = TableSideboard(t, min_gain=min_gain).plan(db, deck, ["Opp"])
-            assert sideboarding_problems(deck, new) == []
+            for pol in (TableSideboard(t, min_gain=min_gain), FastSideboard(t, min_gain=min_gain)):
+                new = pol.plan(db, deck, ["Opp"])
+                assert sideboarding_problems(deck, new) == []
 
 
 def test_planner_may_add_or_cut_cards_when_the_signal_is_strong():
+    """A strong table signal lets BOTH score policies add or cut a card (Step 5: rescoped
+    to cover the competitive `TableSideboard` and the named fast inner-loop `FastSideboard`)."""
     db = get_db()
     deck = decks(1, 22)[0]
     s_card = next(iter(deck.sideboard))
@@ -311,8 +325,9 @@ def test_planner_may_add_or_cut_cards_when_the_signal_is_strong():
     for _ in range(60):
         t.add_game({"a": (s_card,), "la": (), "b": (), "lb": ("Opp",), "winner": 0})
         t.add_game({"a": ("Filler",), "la": (), "b": (), "lb": ("Opp",), "winner": 1})
-    new = TableSideboard(t, min_gain=0.01, max_moves=1).plan(db, deck, ["Opp"])
-    assert sum(new.main.values()) in (40, 41)                      # a swap or an extra card, both legal
+    for pol in (TableSideboard(t, min_gain=0.01, max_moves=1), FastSideboard(t, min_gain=0.01, max_moves=1)):
+        new = pol.plan(db, deck, ["Opp"])
+        assert sum(new.main.values()) in (40, 41)                     # a swap or an extra card, both legal
     # cutting: a clearly bad main-deck card goes to a sideboard that has room
     from ctcg.optim.genome import copy_deck
     roomy = copy_deck(deck)
@@ -327,9 +342,10 @@ def test_planner_may_add_or_cut_cards_when_the_signal_is_strong():
         t2.add_game({"a": (bad,), "la": (), "b": (), "lb": ("Opp",), "winner": 1})
         t2.add_game({"a": ("Filler",), "la": (), "b": (), "lb": ("Opp",), "winner": 0})
     from ctcg.cards import sideboarding_problems
-    cut = TableSideboard(t2, min_gain=0.01, max_moves=1).plan(db, roomy, ["Opp"])
-    assert cut.main.get(bad, 0) < roomy.main[bad]                      # the bad card came out (swap or cut)
-    assert sideboarding_problems(roomy, cut) == []
+    for pol in (TableSideboard(t2, min_gain=0.01, max_moves=1), FastSideboard(t2, min_gain=0.01, max_moves=1)):
+        cut = pol.plan(db, roomy, ["Opp"])
+        assert cut.main.get(bad, 0) < roomy.main[bad]                # the bad card came out (swap or cut)
+        assert sideboarding_problems(roomy, cut) == []
 
 
 def test_a_match_refuses_an_illegal_sideboard():
@@ -1060,6 +1076,413 @@ def test_checkpoint_constrained_reject_missing_initial_key(tmp_path):
     assert str(exc.value)
     after = hashlib.sha256((tmp_path / "o" / "checkpoint.json").read_bytes()).hexdigest()
     assert after == before                                 # non-destructive: file untouched
+
+
+# ------------------------------------------------------------------------------ step 5: sideboard planning
+from ctcg.optim import SideboardBudgetError                 # noqa: E402
+from ctcg.optim.sideboard_plan import (                     # noqa: E402
+    TO_MAIN, TO_SIDE, Move, SideboardStatus, _enumerate_moves, _rank, apply_move)
+
+
+def test_move_is_frozen_orderable():
+    a, b = Move("Card A", TO_SIDE, 2), Move("Card A", TO_MAIN, 1)
+    assert b < a and sorted([a, b, b]) == [b, b, a]         # (card, to, copies): "main" < "side"
+    with pytest.raises(Exception):
+        a.card = "Card B"                                    # frozen
+
+
+def test_enumerate_moves_exhaustive_when_sideboard_full():
+    d = decks(1, 42)[0]                                     # main 40, sideboard 7 (full)
+    moves = _enumerate_moves(d)
+    expected = []
+    for card in sorted(d.sideboard):                         # side -> main, up to 3 copies each
+        expected.extend(Move(card, TO_MAIN, n) for n in range(1, d.sideboard[card] + 1))
+    assert moves == expected                                 # zero main -> side moves (sideboard full)
+
+
+def test_enumerate_moves_room_bounded_both_ways():
+    d = copy_deck(decks(1, 42)[0])
+    card = sorted(d.sideboard)[0]
+    d.main[card] = d.main.get(card, 0) + 1
+    d.sideboard[card] -= 1
+    assert sum(d.sideboard.values()) == 6                    # one slot of room to sideboard
+    moves = _enumerate_moves(d)
+    assert Move(card, TO_SIDE, 1) in moves
+    assert Move(card, TO_SIDE, 2) not in moves               # bounded by free room
+    assert moves == sorted(moves)                            # deterministic canonical order
+
+
+def test_apply_move_preserves_totals_and_legality_and_input():
+    d = decks(1, 7)[0]
+    card = sorted(d.sideboard)[0]
+    m = Move(card, TO_MAIN, 1)
+    assert m in _enumerate_moves(d)
+    before = (dict(d.main), dict(d.sideboard), sum(d.main.values()), sum(d.sideboard.values()))
+    out = apply_move(d, m)
+    assert out is not d
+    assert (dict(d.main), dict(d.sideboard)) == (before[0], before[1])   # input unmutated
+    assert sum(out.main.values()) == before[2] + 1
+    assert sum(out.sideboard.values()) == before[3] - 1
+    assert sum(out.main.values()) + sum(out.sideboard.values()) == before[2] + before[3]
+    assert out.main[card] == d.main.get(card, 0) + 1
+    assert out.sideboard.get(card, 0) == d.sideboard[card] - 1
+    if out.sideboard.get(card, 0) == 0:
+        assert card not in out.sideboard
+    assert validate_deck(out, get_db()) == []
+
+
+def test_apply_move_out_of_enumeration_is_rejected():
+    d = decks(1, 7)[0]                                       # sideboard full
+    card = sorted(d.main)[0]
+    with pytest.raises(AssertionError, match="Rule 3.4.4"):
+        apply_move(d, Move(card, TO_SIDE, 1))               # would overflow the sideboard
+
+
+def test_sideboard_status_vocabulary():
+    assert {s.value for s in SideboardStatus} == {"planned", "no_legal_swaps", "no_improvement"}
+
+
+def test_sideboard_budget_error_carries_accounting():
+    err = SideboardBudgetError("out of budget", games_played=18, budget=18, key="A|B|C")
+    assert err.games_played == 18 and err.budget == 18
+    assert err.details == {"key": "A|B|C"}
+
+
+def _opinion_table():
+    t = MatchupTable()
+    t.add_game({"a": ["Good Card"], "la": ["L - A"], "b": ["Filler"], "lb": ["Z - V"], "winner": 0})
+    t.add_game({"a": ["Bad Card"], "la": ["L - A"], "b": ["Filler"], "lb": ["Z - V"], "winner": 1})
+    return t
+
+
+def test_rank_orders_by_table_opinion():
+    t = _opinion_table()
+    assert t.score("Good Card", ["Z - V"]) > 0.0 > t.score("Bad Card", ["Z - V"])
+    moves = [Move("Bad Card", TO_SIDE), Move("Neutral Card", TO_MAIN), Move("Good Card", TO_SIDE)]
+    ranked = _rank(moves, t, ["Z - V"])
+    assert ranked[0].card == "Good Card" and ranked[-1].card == "Bad Card"
+    assert ranked == _rank(list(reversed(moves)), t, ["Z - V"])   # input order irrelevant
+
+
+def test_rank_zero_prior_falls_back_to_canonical_order():
+    t = MatchupTable.from_dict(None)                             # no data: no opinion
+    moves = [Move("Zed", TO_MAIN), Move("Alpha", TO_SIDE, 2), Move("Alpha", TO_MAIN, 1)]
+    assert _rank(moves, t, ["L - A"]) == sorted(moves)
+
+
+# ------------------------------------------------------------------------------ step 5: reference suite
+import json as _json                                          # noqa: E402
+import hashlib as _hashlib                                    # noqa: E402
+
+from ctcg.optim import ReferenceSuiteError                    # noqa: E402
+from ctcg.optim.reference_suite import (                      # noqa: E402
+    DEFAULT_POOL_DIR, ReferenceSuite, key_from_legends)
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+SUITE = REPO / "data" / "pools" / "eor2026_chicago" / "reference_suite_v1.json"
+MANIFEST = REPO / "data" / "pools" / "eor2026_chicago" / "manifest.json"
+POOL_DIR = REPO / "data" / "training_data" / "eor2026" / "chicago"
+
+
+def _suite():
+    return ReferenceSuite(REPO, POOL_DIR, get_db())
+
+
+def test_reference_suite_shape_and_canonical_selection():
+    data = _json.loads(SUITE.read_text(encoding="utf-8"))
+    assert data["suite"] == "eor2026_chicago" and data["version"] == 1
+    assert data["key_count"] == 18 and data["deck_count"] == 27
+    assert len(data["keys"]) == 18 and sum(len(v["decks"]) for v in data["keys"].values()) == 27
+    assert len(data["pinned_files"]) == 12
+    # manifest is the source of truth: per-key canonical = lexicographically first filename
+    man = _json.loads(MANIFEST.read_text(encoding="utf-8"))
+    deck_keys = {"|".join(sorted(l["full_name"] for l in d["legends"])): d for d in man["decks"]}
+    assert set(data["keys"]) == set(deck_keys)
+    for key, v in data["keys"].items():
+        matching = sorted(d["filename"] for d in man["decks"]
+                          if "|".join(sorted(l["full_name"] for l in d["legends"])) == key)
+        assert matching, key
+        assert v["canonical"]["filename"] == matching[0]
+        assert v["decks"][0]["filename"] == matching[0]
+    # 27 decks over 18 keys: 14 singletons, 3 keys with 3 decks, 1 key (Jackie/Padre/V) with 4
+    from collections import Counter
+    assert Counter(len(v["decks"]) for v in data["keys"].values()) == Counter({1: 14, 3: 3, 4: 1})
+
+
+def test_reference_suite_selected_every_key_is_legal():
+    s = _suite()
+    assert len(s.keys) == 18
+    for key in s.keys:
+        deck = s.selected(key)
+        assert validate_deck(deck, get_db()) == []
+        assert key_from_legends(deck.legends, get_db()) == key
+        assert s.decks_for(key)[0]["filename"] == s.data["keys"][key]["canonical"]["filename"]
+
+
+def test_reference_suite_pinned_files_actually_hashed():
+    data = _json.loads(SUITE.read_text(encoding="utf-8"))
+    for rel, want in data["pinned_files"].items():
+        actual = _hashlib.sha256((REPO / rel).read_bytes()).hexdigest()
+        assert actual == want, rel
+
+
+def test_reference_suite_fail_closed_unknown_key():
+    s = _suite()
+    with pytest.raises(ReferenceSuiteError) as exc:
+        s.selected("Nobody - Here|Nobody - There|Nobody - Else")
+    assert "unknown reference key" in str(exc.value)
+    assert len(exc.value.details["known_keys"]) == 18
+
+
+def test_reference_suite_fail_closed_identity_change(tmp_path):
+    data = _json.loads(SUITE.read_text(encoding="utf-8"))
+    victim = sorted(data["pinned_files"])[0]
+    data["pinned_files"][victim] = "0" * 64
+    fake = tmp_path / "suite.json"
+    fake.write_text(_json.dumps(data), encoding="utf-8")
+    s = ReferenceSuite(REPO, POOL_DIR, get_db(), suite_path=fake)
+    with pytest.raises(ReferenceSuiteError) as exc:
+        s.verify_identity()
+    assert exc.value.details["file"] == victim
+
+
+def test_reference_suite_fail_closed_missing_pool_file(tmp_path):
+    data = _json.loads(SUITE.read_text(encoding="utf-8"))
+    key = sorted(data["keys"])[0]
+    data["keys"][key]["canonical"]["sha256"] = "f" * 64     # file that does not exist
+    fake = tmp_path / "suite.json"
+    fake.write_text(_json.dumps(data), encoding="utf-8")
+    s = ReferenceSuite(REPO, POOL_DIR, get_db(), suite_path=fake)
+    with pytest.raises(ReferenceSuiteError, match="not present"):
+        s.selected(key)
+
+
+# ------------------------------------------------------------------------------ step 5: probe + planner
+from ctcg.optim.sideboard_plan import (                  # noqa: E402
+    SEED, CandidateResult, ProbeResult, SideboardPlanner, _probe_pts, _select)
+
+
+def test_seed_formula_and_disjoint_bands():
+    assert SEED(0, 0) == 9_000_000 and SEED(0, 1) == 9_000_001
+    assert SEED(17, 1) == 10_700_001                      # last key, seat 1
+    bands = [SEED(k, 0) for k in range(18)]
+    assert all(bands[i + 1] - bands[i] == 100_000 for i in range(17))   # ordered, disjoint bands
+    with pytest.raises(ValueError):
+        SEED(18, 0)
+    with pytest.raises(ValueError):
+        SEED(0, 2)
+
+
+def test_select_partial_exclusion_gate_and_ordering():
+    a, b, c = Move("A", TO_SIDE), Move("B", TO_MAIN), Move("C", TO_SIDE)
+    below = CandidateResult(move=a, gain=0.25, seat_gain=(0.25, 0.25), candidate_pts=(0.25, 0.25))
+    at_gate_1 = CandidateResult(move=b, gain=0.5, seat_gain=(0.5, 0.5), candidate_pts=(0.5, 0.5))
+    at_gate_2 = CandidateResult(move=c, gain=0.5, seat_gain=(1.0, 0.0), candidate_pts=(1.0, 0.0))
+    # everything below the gate is dropped; the best of the rest wins:
+    assert _select((below, at_gate_1, at_gate_2), gate=0.5).move == b   # gain desc, then move asc
+    # the gate is inclusive (>= 0.5), and a lone candidate exactly at the gate is eligible:
+    assert _select((below,), gate=0.5) is None
+    assert _select((at_gate_2,), gate=0.5).move == c
+    # no candidates at all -> None (the caller reports NO_IMPROVEMENT, never forces a move):
+    assert _select((), gate=0.5) is None
+
+
+def test_probe_pts_zero_candidate_path_played_baseline_only():
+    db = get_db()
+    deck = random_deck(db, random.Random(3), 40, 7)
+    s = _suite()
+    opp = s.selected(s.keys[0])
+    probe = _probe_pts(db, 0, deck, opp, [])
+    assert probe.games_played == 2 and probe.candidates == ()
+    assert all(p in (0.0, 0.5, 1.0) for p in probe.baseline)
+    assert probe.key_index == 0
+    assert probe.identity["seats"] == {"0": SEED(0, 0), "1": SEED(0, 1)}
+
+
+def test_probe_pts_real_games_paired_accounting_and_identity():
+    db = get_db()
+    deck = random_deck(db, random.Random(11), 40, 7)
+    s = _suite()
+    opp = s.selected(s.keys[0])
+    move = _enumerate_moves(deck)[0]
+    probe = _probe_pts(db, 2, deck, opp, [move])
+    assert probe.games_played == 4                            # 2 baseline + 1 candidate x 2 seats
+    (c,) = probe.candidates
+    assert c.move == move
+    for seat in (0, 1):                                       # paired per-seat accounting (D8)
+        assert c.candidate_pts[seat] - probe.baseline[seat] == c.seat_gain[seat]
+    assert c.gain == (c.seat_gain[0] + c.seat_gain[1]) / 2.0
+    assert probe.identity == {                                # D9 identity, pinned verbatim
+        "policy": "SideboardPlanner",
+        "fmt": "bo1",
+        "agents": {"0": "greedy", "1": "greedy"},
+        "eval": "HAND_EVAL",
+        "model": None,
+        "opponent_policy": "NoSideboard",
+        "seats": {"0": SEED(2, 0), "1": SEED(2, 1)},
+    }
+
+
+def _scripted_probe(calls, gains):
+    """Stands in for `_probe_pts` in planner plumbing tests: deterministic gains per candidate."""
+    def fake(db, key_index, deck, opp_deck, moves):
+        calls.append(len(moves))
+        cands = tuple(
+            CandidateResult(move=m, gain=g, seat_gain=(g / 2, g / 2), candidate_pts=(g / 2, g / 2))
+            for m, g in zip(moves, gains))
+        return ProbeResult(key_index, (0.0, 0.0), cands, 2 + 2 * len(moves), {"policy": "scripted"})
+    return fake
+
+
+def test_planner_planned_applies_single_best_gated_move(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(21), 40, 7)
+    s = _suite()
+    calls = []
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe(calls, [0.75, 0.25]))
+    p = SideboardPlanner(db, s, 0, s.keys[0])
+    report = p.plan_reported(deck)
+    n_probe = min(8, len(_enumerate_moves(deck)))
+    assert calls == [n_probe]                                 # exactly one probe (round 2 off by default)
+    assert report["status"] == "planned"
+    assert report["move"] == _enumerate_moves(deck)[0]        # best gain (0.75), top of the ranked list
+    assert report["gain"] == 0.75
+    expected = apply_move(deck, report["move"])
+    assert report["deck"] is not deck
+    assert (report["deck"].main, report["deck"].sideboard) == (expected.main, expected.sideboard)
+    assert validate_deck(report["deck"], db) == []
+    assert report["games_played"] == 2 + 2 * n_probe
+    assert p.plan(deck).main == report["deck"].main
+
+
+def test_planner_no_improvement_keeps_deck_and_reports_none(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(22), 40, 7)
+    s = _suite()
+    calls = []
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe(calls, [0.4, 0.1]))
+    p = SideboardPlanner(db, s, 0, s.keys[0])
+    report = p.plan_reported(deck)
+    assert report["status"] == "no_improvement"
+    assert report["deck"] is deck                             # unchanged (same object)
+    assert report["move"] is None and report["gain"] is None
+    assert report["games_played"] == 2 + 2 * min(8, len(_enumerate_moves(deck)))
+    assert calls                                              # the probe ran; nothing cleared the gate
+
+
+def test_planner_no_legal_swaps_consumes_zero_games(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(23), 50, 7)          # main 50 + side 7: no transfer legal
+    assert _enumerate_moves(deck) == []
+    s = _suite()
+    calls = []
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe(calls, [0.75]))
+    p = SideboardPlanner(db, s, 0, s.keys[0])
+    report = p.plan_reported(deck)
+    assert calls == []                                        # no probe, no games
+    assert report["status"] == "no_legal_swaps"
+    assert report["deck"] is deck
+    assert report["move"] is None and report["gain"] is None
+    assert report["games_played"] == 0
+    round1 = report["rounds"][0]
+    assert round1["baseline"] is None and round1["candidates"] == () and round1["identity"] is None
+
+
+def test_planner_budget_exhaustion_raises_explicitly(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(24), 40, 7)
+    s = _suite()
+    calls = []
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe(calls, [0.75]))
+    p = SideboardPlanner(db, s, 0, s.keys[0], budget=3)       # needs 2 + 2*n_probe > 3
+    with pytest.raises(SideboardBudgetError) as exc:
+        p.plan(deck)
+    assert calls == []                                        # refused before any game
+    assert exc.value.games_played == 0 and exc.value.budget == 3
+    assert exc.value.details == {"key": s.keys[0], "candidates": min(8, len(_enumerate_moves(deck)))}
+    assert isinstance(exc.value, RuntimeError)
+
+
+def test_planner_round2_opt_in_second_round_runs_on_updated_deck(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(25), 40, 7)
+    s = _suite()
+    calls = []
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe(calls, [0.75, 0.25]))
+    p = SideboardPlanner(db, s, 0, s.keys[0], round2=True)
+    report = p.plan_reported(deck)
+    assert [r["round"] for r in report["rounds"]] == [1, 2]
+    assert [r["status"] for r in report["rounds"]] == ["planned", "planned"]
+    assert len(calls) == 2                                    # one probe per round
+    after_r1 = report["rounds"][0]["deck"]
+    assert report["deck"] is not after_r1                     # round 2 planned on the updated deck
+    expected_r2 = apply_move(after_r1, report["rounds"][1]["move"])
+    assert (report["deck"].main, report["deck"].sideboard) == (expected_r2.main, expected_r2.sideboard)
+    assert report["games_played"] == sum(r["games_played"] for r in report["rounds"])
+    # statuses stay inside the three-value vocabulary (round 2 adds no new status):
+    assert {r["status"] for r in report["rounds"]} <= {"planned", "no_legal_swaps", "no_improvement"}
+
+
+def test_planner_round2_default_off_single_round(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(29), 40, 7)
+    s = _suite()
+    calls = []
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe(calls, [0.75, 0.25]))
+    p = SideboardPlanner(db, s, 0, s.keys[0])
+    report = p.plan_reported(deck)
+    assert len(report["rounds"]) == 1 and len(calls) == 1
+
+
+def test_planner_max_moves_is_source_compatibility_only(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(26), 40, 7)
+    s = _suite()
+    calls = []
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe(calls, [0.75, 0.25]))
+    p = SideboardPlanner(db, s, 0, s.keys[0], max_moves=1)
+    assert p.max_moves == 1
+    report = p.plan_reported(deck)
+    assert report["status"] == "planned"
+    applied = [r for r in report["rounds"] if r["status"] == "planned"]
+    assert len(applied) == 1 and len(report["rounds"]) == 1   # <= 1 move per round; max_moves changes nothing
+
+
+def test_planner_report_carries_suite_provenance(monkeypatch):
+    db = get_db()
+    deck = random_deck(db, random.Random(27), 40, 7)
+    s = _suite()
+    monkeypatch.setattr("ctcg.optim.sideboard_plan._probe_pts",
+                        _scripted_probe([], [0.75, 0.25]))
+    key = s.keys[0]
+    p = SideboardPlanner(db, s, 0, key)
+    report = p.plan_reported(deck)
+    assert report["opponent_key"] == key and report["key_index"] == 0
+    assert report["budget"] == SideboardPlanner.DEFAULT_BUDGET == 18
+    prov = report["provenance"]
+    assert prov["reference_suite"] == str(s.suite_path)
+    assert prov["opponent_key"] == key
+    assert prov["opponent_deck"] == dict(s.data["keys"][key]["canonical"])
+    assert prov["identity_verified"] is True
+
+
+def test_planner_refuses_to_plan_on_stale_identity(tmp_path):
+    data = _json.loads(SUITE.read_text(encoding="utf-8"))
+    victim = sorted(data["pinned_files"])[0]
+    data["pinned_files"][victim] = "0" * 64                  # tampered pin: must fail closed
+    fake = tmp_path / "suite.json"
+    fake.write_text(_json.dumps(data), encoding="utf-8")
+    s = ReferenceSuite(REPO, POOL_DIR, get_db(), suite_path=fake)
+    p = SideboardPlanner(get_db(), s, 0, s.keys[0])
+    with pytest.raises(ReferenceSuiteError):
+        p.plan_reported(random_deck(get_db(), random.Random(28), 40, 7))
 
 
 # ============================================================================

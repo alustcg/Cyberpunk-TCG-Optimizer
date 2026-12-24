@@ -139,3 +139,54 @@ class TableSideboard:
             if kind in ("swap", "add"):
                 self._move(d.sideboard, d.main, s_card)
         return d
+
+
+class FastSideboard:
+    """The named *fast* sideboard policy for the optimiser's inner evaluation loop (Step 5, item 7).
+
+    Step 5 separates the policies by role, so each is a distinct, *named* thing:
+
+    - ``NoSideboard``      — the baseline: never swaps.
+    - ``TableSideboard``   — the *competitive* policy (phase-6.3 scripts, the paired report,
+      the baseline harnesses). Unchanged by Step 5.
+    - ``SideboardPlanner`` — the *measured* tournament policy (probe budget, Rule 3.4.4).
+    - ``FastSideboard``    — this class: the *fast inner-loop* policy the optimiser uses to
+      evaluate decks.
+
+    ``FastSideboard`` is deliberately fast: it plans from the table scores only — no probe
+    games, no budget, no measurement — so the optimiser's thousands of inner-loop evaluations
+    stay cheap. Its planning behaviour is identical to the competitive ``TableSideboard``
+    (delegated to the same score-based algorithm), but it is a separate, named policy that
+    *records its identity* (``FastSideboard.identity``), so a run can state exactly which
+    policy produced an evaluation and it stays distinguishable from both the competitive
+    ``TableSideboard`` and the measured ``SideboardPlanner``.
+    """
+
+    def __init__(self, table: MatchupTable, min_gain: float = 0.01, max_moves: int = 7) -> None:
+        self.table, self.min_gain, self.max_moves = table, min_gain, max_moves
+        self._impl = TableSideboard(table, min_gain=min_gain, max_moves=max_moves)
+
+    @property
+    def identity(self) -> dict:
+        """A serialisable record of which fast policy this is and how it is configured.
+
+        The "recorded identity" the Step 5 inner loop carries: the policy name, its move
+        bounds, and the table prior it scores against — enough for a run record to name the
+        exact policy that evaluated a deck, and to tell it apart from the competitive
+        ``TableSideboard`` (which carries no such identity) and the measured ``SideboardPlanner``.
+        """
+        return {
+            "policy": type(self).__name__,
+            "min_gain": self.min_gain,
+            "max_moves": self.max_moves,
+            "table_prior": self.table.prior,
+            "table_games": self.table.games,
+        }
+
+    def plan(self, db: CardDB, deck: Deck, opp_legends: list[str], *, match_state: dict | None = None) -> Deck:
+        """Plan from the table scores (fast, no measurement); see ``TableSideboard.plan``."""
+        return self._impl.plan(db, deck, opp_legends, match_state=match_state)
+
+    def pick_first(self, game_no: int, my_score: int, opp_score: int) -> int:
+        """The loser (self) starts — the same conservative default as ``TableSideboard``."""
+        return self._impl.pick_first(game_no, my_score, opp_score)

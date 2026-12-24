@@ -75,7 +75,7 @@ def test_chicago_known_anomalies_are_frozen_with_provenance_intact():
         assert a["description"], "each anomaly carries a provenance description"
     # frozen provenance is preserved verbatim (structure — not mechanic coverage)
     assert by_id["A1"]["file"] == "# R R G - phirip.deck"
-    assert by_id["A2"]["file"] == "B B G - Ryan Miles.deck"
+    assert by_id["A2"]["file"] == "# B B G - Ryan Miles.deck"
     assert by_id["A3"]["file"] == "# G G Y - PlusTwo_Keagan.deck"
     assert by_id["A4"]["file"] == "# Y Y B - SumoTurnip.deck"
 

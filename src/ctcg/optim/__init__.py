@@ -48,9 +48,37 @@ class CheckpointIdentityError(RuntimeError):
         self.details = details
 
 
+class SideboardBudgetError(RuntimeError):
+    """Raised by `SideboardPlanner.plan()` / `plan_reported()` when the probe budget
+    (baseline + one game per candidate, per seat) is exhausted before a plan is chosen.
+
+    Deliberate: no silent fallback, no partial selection — the caller must see the
+    budget exhaustion explicitly."""
+
+    def __init__(self, message: str, *, games_played: int = 0, budget: int = 0, **details) -> None:
+        super().__init__(message)
+        self.games_played = games_played
+        self.budget = budget
+        self.details = details
+
+
+class ReferenceSuiteError(RuntimeError):
+    """Fail-closed failure of the Step-5 reference suite: a pinned identity file changed,
+    a key is unknown, or a suite file cannot be resolved in the pool directory.
+    Never falls back to a substitute deck or a stale identity."""
+
+    def __init__(self, message: str, *, details: dict | None = None) -> None:
+        super().__init__(message)
+        self.details = details or {}
+
+
 # --- imports AFTER the exception definitions (safe: they are already in the package namespace) ---
 from .optimiser import Config, Optimiser        # noqa: F401  (public re-export)
 from . import genome                             # noqa: F401  (mutate/crossover/repair/key for tests)
+from . import sideboard_plan                     # noqa: F401  (Step 5: Move / _rank / SideboardPlanner)
+from . import reference_suite                    # noqa: F401  (Step 5: ReferenceSuite / selected(K))
+from .matchup import FastSideboard, MatchupTable, NoSideboard, TableSideboard   # noqa: F401  (named policies)
 
 __all__ = ["Config", "Optimiser", "InfeasibleDeckError", "CheckpointIdentityError",
-           "CoverageFailureError", "AllUnevaluableError"]
+           "SideboardBudgetError", "ReferenceSuiteError", "CoverageFailureError", "AllUnevaluableError",
+           "MatchupTable", "NoSideboard", "TableSideboard", "FastSideboard"]
