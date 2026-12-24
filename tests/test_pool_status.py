@@ -58,6 +58,28 @@ def test_shipped_manifests_carry_vocabulary_status():
     assert holdout["used"] is False
 
 
+# ----------------------------------------------------------------------- Step 2
+# Anomaly freeze: the four frozen Chicago anomalies (A1–A4) are recorded in the
+# manifest with their provenance/structure INTACT.  The freeze preserves the
+# record only — it makes NO claim that the affected mechanics are implemented or
+# behaviourally covered, and it never modifies or repairs the deck files.
+def test_chicago_known_anomalies_are_frozen_with_provenance_intact():
+    manifest = json.loads(CHICAGO_MANIFEST.read_text(encoding="utf-8"))
+    anomalies = manifest["known_anomalies"]
+    by_id = {a["id"]: a for a in anomalies}
+    # exactly the four frozen anomalies, each with its id/file/description intact
+    assert set(by_id) == {"A1", "A2", "A3", "A4"}
+    for a in anomalies:
+        assert set(a) == {"id", "file", "description"}
+        assert a["file"], "each anomaly records the deck file it applies to"
+        assert a["description"], "each anomaly carries a provenance description"
+    # frozen provenance is preserved verbatim (structure — not mechanic coverage)
+    assert by_id["A1"]["file"] == "# R R G - phirip.deck"
+    assert by_id["A2"]["file"] == "B B G - Ryan Miles.deck"
+    assert by_id["A3"]["file"] == "# G G Y - PlusTwo_Keagan.deck"
+    assert by_id["A4"]["file"] == "# Y Y B - SumoTurnip.deck"
+
+
 # ----------------------------------------------------------------------- T-P2
 def test_verify_pool_metadata_reads_no_deck_bytes(monkeypatch):
     """The metadata half must verify the 27-deck pool WITHOUT ever touching the

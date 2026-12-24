@@ -7,6 +7,13 @@ without hitting a circular-import / AttributeError (the package is partially ini
 """
 from __future__ import annotations
 
+# The COVERAGE_FAILURE exceptions live in the engine error hierarchy (they are
+# engine-subsystem results, like AbilityNotImplementedError) and are re-exported
+# here so `from ctcg.optim import CoverageFailureError` works.  Imported before
+# `from .optimiser import ...` like the package-defined exceptions above — no
+# ordering problem: engine.errors has no dependency on the optim package.
+from ..engine.errors import CoverageFailureError, AllUnevaluableError        # noqa: F401
+
 
 class InfeasibleDeckError(RuntimeError):
     """Raised when a mandatory-Legend configuration cannot produce a legal deck.
@@ -45,4 +52,5 @@ class CheckpointIdentityError(RuntimeError):
 from .optimiser import Config, Optimiser        # noqa: F401  (public re-export)
 from . import genome                             # noqa: F401  (mutate/crossover/repair/key for tests)
 
-__all__ = ["Config", "Optimiser", "InfeasibleDeckError", "CheckpointIdentityError"]
+__all__ = ["Config", "Optimiser", "InfeasibleDeckError", "CheckpointIdentityError",
+           "CoverageFailureError", "AllUnevaluableError"]

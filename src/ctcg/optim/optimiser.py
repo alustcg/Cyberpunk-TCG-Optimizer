@@ -22,7 +22,7 @@ from ..cards import Card, CardType, CardDB, Deck, load_cards, validate_deck
 from ..cards.deck import LEGEND_COUNT, MAIN_MAX, MAX_COPIES
 from ..cards.deckgen import legal_pool, random_deck
 from ..cards.deckio import deck_from_dict, deck_to_dict, load_decks
-from ..engine.errors import AbilityNotImplementedError
+from ..engine.errors import AbilityNotImplementedError, AllUnevaluableError, CoverageFailureError
 from ..runs import build_run_record, resolve_run_context, validate_run_record
 from ..sim.match import play_match
 from ..sim.tournament import wilson
@@ -93,7 +93,8 @@ def evaluate_task(task: tuple) -> dict:
         _gate_deck(run_context, db, cand)
         _gate_deck(run_context, db, opp)
     pol = TableSideboard(MatchupTable.from_dict(table_dict))
-    points, records, disclosures = 0.0, [], []
+    points, records = 0.0, []
+    n_before = len(coverage_ctx.disclosures) if coverage_ctx is not None else 0
     for m in range(matches):
         if run_identity is not None:
             # Stage 5 (R28): identity threaded to the match and stamped onto the
@@ -106,15 +107,18 @@ def evaluate_task(task: tuple) -> dict:
                            coverage_ctx=coverage_ctx)
         points += r.points
         records += r.records
-        if coverage_ctx is not None:
-            disclosures.extend(coverage_ctx.disclosures)
     result = {"ci": ci, "oi": oi, "points": points, "matches": matches, "records": records}
     if coverage_ctx is not None:
         # Stage 5 (R28): the F14 disclosures this task produced (casual mode)
         # ride back to the parent, where the run record lists them.  The key
         # exists ONLY when a coverage gate is in play — a gate-less task
         # returns exactly the historical five keys (test_ability_coverage.py).
-        result["disclosures"] = disclosures
+        # Step 2 (COVERAGE_FAILURE): per-task attribution — only the
+        # (card, state) pairs appended while THIS task's matches ran, not the
+        # shared context's cumulative backlog (which spans every task in the
+        # process).  A candidate is un-evaluable only on the strength of its
+        # OWN disclosures.
+        result["disclosures"] = list(coverage_ctx.disclosures[n_before:])
     return result
 
 
@@ -584,7 +588,10 @@ class Optimiser:
         return list(self.pool.map(evaluate_task, tasks)) if self.pool else [evaluate_task(t) for t in tasks]
 
     def play(self, cands: list[Deck], opps: list[Deck], matches: int, seed: int, learn: bool = True):
-        """Fitness of every candidate against every opponent. Returns (fitness list, per-opponent points)."""
+        """Fitness of every candidate against every opponent.
+
+        Returns (fitness list, per-opponent points, per-candidate disclosures).
+        """
         table = self.table.to_dict()
         tasks = [(str(self.cfg.data_dir), ci, oi, c, o, matches, seed + 101 * oi, self.cfg.fmt, self.cfg.agent, table)
                  for ci, c in enumerate(cands) for oi, o in enumerate(opps)]
@@ -607,13 +614,16 @@ class Optimiser:
             else:
                 tasks = [t + (None, None, self.run_identity) for t in tasks]
         pts = [[0.0] * len(opps) for _ in cands]
+        cand_disclosures: list[list] = [[] for _ in cands]
         for r in self._run(tasks):
             pts[r["ci"]][r["oi"]] = r["points"] / r["matches"]
             if learn:
                 for rec in r["records"]:
                     self.table.add_game(rec)
             self.records.append((cands[r["ci"]], r["records"]))
-        return [sum(p) / len(p) for p in pts], pts
+            if "disclosures" in r:
+                cand_disclosures[r["ci"]] += r["disclosures"]
+        return [sum(p) / len(p) for p in pts], pts, cand_disclosures
 
     def gauntlet(self, gen: int) -> list[Deck]:
         c = self.cfg
@@ -820,17 +830,48 @@ class Optimiser:
             self.fitness = [0.0] * len(self.population)
         kids = self._breed() if gen > 1 or self.fitness else []
         cands = self.population + [k for k, _ in kids]
-        fit, _ = self.play(cands, opps, c.matches, c.seed * 1_000_003 + gen * 10_007)
+        fit, _, cand_disclosures = self.play(cands, opps, c.matches, c.seed * 1_000_003 + gen * 10_007)
+        # Step 2 (Milestone 3 / v3.2, COVERAGE_FAILURE): a candidate that
+        # disclosed an unverified target ability while it was evaluated (casual
+        # F14 — the gate proceeded and disclosed) is UN-evaluable under the
+        # coverage policy: its fitness is ``None`` — no loss, no penalty, no
+        # zero, no substitute score — and it is excluded from ranking,
+        # selection and the hall of fame.  Rules/simulation errors and
+        # competitive blocked plays NEVER arrive here: they are fatal
+        # infrastructure errors that propagate out of ``play`` (the gate
+        # raises / the match raises) — only the disclosed casual path lands in
+        # ``cand_disclosures``.
+        for i, disc in enumerate(cand_disclosures):
+            if disc:
+                fit[i] = None
+        if all(f is None for f in fit):
+            # Step 2: an all-unevaluable generation is a typed HARD failure —
+            # the run FAILS (never a silent skip, never a zero score).  Every
+            # candidate's identity and its offending (card, state) pairs ride
+            # on the exception so the failed run record lists them.
+            raise AllUnevaluableError(
+                [CoverageFailureError(cands[i], cand_disclosures[i])
+                 for i in range(len(cands)) if fit[i] is None])
         n_par = len(self.population)
-        parent_fit = {key(d): f for d, f in zip(cands[:n_par], fit[:n_par])}
-        improved = sum(1 for (k, p), f in zip(kids, fit[n_par:]) if f > parent_fit[key(p)])
+        # Unevaluable candidates (fitness ``None``) are excluded from every
+        # comparison: a child is "beating its parent" only when BOTH are
+        # evaluable, and only evaluable candidates enter the ranking.
+        parent_fit = {key(cands[i]): f for i, f in enumerate(fit[:n_par]) if f is not None}
+        improved = sum(1 for (k, p), f in zip(kids, fit[n_par:])
+                       if f is not None and parent_fit.get(key(p)) is not None
+                       and f > parent_fit[key(p)])
         ranked, seen = [], set()
-        for d, f in sorted(zip(cands, fit), key=lambda t: -t[1]):
+        for d, f in sorted(((d, f) for d, f in zip(cands, fit) if f is not None),
+                           key=lambda t: -t[1]):
             if key(d) not in seen:
                 seen.add(key(d))
                 ranked.append((d, f))
         prev_best = self.population[0] if self.population and self.fitness and gen > 1 else None
         self.population = [d for d, _ in ranked[:c.population]]
+        # Invariant: after step() the population/fitness hold SURVIVORS only —
+        # every fitness value is a float (``None`` never persists into
+        # ``self.fitness``, so selection's ``max(..., key=...)`` in ``_breed``
+        # and every comparison below stays total-ordered).
         self.fitness = [f for _, f in ranked[:c.population]]
         best = self.population[0]
         if not self.hof or key(self.hof[-1]) != key(best):
@@ -840,7 +881,7 @@ class Optimiser:
                "children_beating_parent": improved, "gauntlet": len(opps),
                "matchup_games": self.table.games, "seconds": round(time.time() - t0, 1)}
         if gen == 1 or gen % c.holdout_every == 0 or gen == c.generations:
-            h, _ = self.play([best], self.holdout, c.holdout_matches, c.seed * 31 + gen, learn=False)
+            h, _, _ = self.play([best], self.holdout, c.holdout_matches, c.seed * 31 + gen, learn=False)
             row["holdout"] = round(h[0], 4)
         self.history.append(row)
         self._save_generation(gen, row, best, prev_best)
@@ -881,6 +922,16 @@ class Optimiser:
             # on this exception).
             self._write_failed_record(exc)
             raise
+        except AllUnevaluableError as exc:
+            # Step 2 (Milestone 3 / v3.2, COVERAGE_FAILURE): every candidate
+            # in the generation was un-evaluable — the run is a typed HARD
+            # failure.  A failed run is still a run: record its identity, the
+            # unevaluable candidates and their offending (card, state) pairs,
+            # and retain the casual disclosure backlog, then re-raise the
+            # ORIGINAL exception (same object — never swallowed, never
+            # downgraded to a score or a skipped generation).
+            self._write_all_unevaluable_record(exc)
+            raise
         if self.pool:
             self.pool.shutdown()
         return final
@@ -903,18 +954,42 @@ class Optimiser:
         (self.out / "run_record.json").write_text(json.dumps(record, indent=1, ensure_ascii=False),
                                                   encoding="utf-8")
 
+    def _write_all_unevaluable_record(self, exc: AllUnevaluableError) -> None:
+        """Step 2 (Milestone 3 / v3.2): write ``run_record.json`` for a
+        hard-failed run — every candidate un-evaluable (COVERAGE_FAILURE).
+
+        The failed record lists the generation, the identity of EVERY
+        unevaluable candidate (its deck) and the offending ``(card, state)``
+        pairs, and retains the casual disclosure backlog (``disclosures``) —
+        the S4 missing-card/coverage-frequency record is unchanged.  Re-raising
+        is the caller's job (the original exception is never swallowed).
+        """
+        record = build_run_record(
+            self.run_identity,
+            failure={"type": "AllUnevaluableError",
+                     "generation": self.generation,
+                     "candidates": [
+                         {"deck": deck_to_dict(f.candidate),
+                          "offending": [list(pair) for pair in f.offending]}
+                         for f in exc.failures]},
+            disclosures=list(self.coverage_ctx.disclosures)
+                         if self.coverage_ctx is not None else [],
+        )
+        (self.out / "run_record.json").write_text(json.dumps(record, indent=1, ensure_ascii=False),
+                                                  encoding="utf-8")
+
     # --------------------------------------------------------------- reporting
     def finish(self) -> dict:
         best = self.population[0]
         fin_matches = max(self.cfg.holdout_matches, 4)
-        h, per = self.play([best], self.holdout, fin_matches, self.cfg.seed * 977 + 5, learn=False)
+        h, per, _ = self.play([best], self.holdout, fin_matches, self.cfg.seed * 977 + 5, learn=False)
         n = len(self.holdout) * fin_matches
         out = {"best_deck": deck_to_dict(best), "holdout_winrate": round(h[0], 4),
                "holdout_ci95": round(wilson(h[0], n), 4), "holdout_matches": n,
                "generations": self.generation}
         if self.initial:                       # how did the starting decks do on the same held-out opponents?
             base_matches = max(2, fin_matches // 2)
-            bh, _ = self.play(self.initial, self.holdout, base_matches, self.cfg.seed * 977 + 6, learn=False)
+            bh, _, _ = self.play(self.initial, self.holdout, base_matches, self.cfg.seed * 977 + 6, learn=False)
             bn = len(self.initial) * len(self.holdout) * base_matches
             out["baseline_winrate"] = round(sum(bh) / len(bh), 4)
             out["baseline_ci95"] = round(wilson(out["baseline_winrate"], bn), 4)

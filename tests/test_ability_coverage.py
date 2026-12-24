@@ -580,19 +580,27 @@ from types import SimpleNamespace
 from ctcg.cards import CardType
 from ctcg.cards.deckgen import random_deck
 from ctcg.engine import Attack, Block, EddieSlot, Game, Mulligan, Payment, PlayLegend, Phase, RollGig, Target
-from ctcg.engine.errors import AbilityNotImplementedError, EngineError
+from ctcg.engine.errors import (
+    AbilityNotImplementedError,
+    AllUnevaluableError,
+    CoverageFailureError,
+    EngineError,
+)
 from ctcg.coverage.ability_coverage import (
     CoverageContext,
     GateView,
+    UNREGISTERED,
     gate,
 )
 from ctcg.optim import optimiser as optimiser_mod
 from ctcg.optim.optimiser import Config, Optimiser, evaluate_task
+from ctcg.optim.genome import key
 from ctcg.optim.matchup import MatchupTable
 from ctcg.engine.abilities import ABILITIES, KEYWORD_GRANTS
 from helpers import end_react, get_db, gig, legend, mk, play, real, rival_turn, table, unit
 
 VCE = "V - Corporate Exile"
+HANAKO = "Hanako Arasaka - Daughter of the Emperor"
 GORO = "Goro Takemura - Hands Unclean"
 DMT = "Deadman Transmitter"
 MANTIS = "Mantis Blades"
@@ -892,6 +900,194 @@ def test_optimiser_play_threads_coverage_ctx_in_fixed_12th_slot(tmp_path, monkey
     assert len(task) == 12
     assert task[10] is None          # no run-context → None occupies the 11th slot
     assert task[11] is ctx           # coverage context in the 12th slot
+
+
+# ---------------------------------------------------------------------------
+# Step 2 (Milestone 3 / v3.2) — COVERAGE_FAILURE and all-unevaluable semantics
+# ---------------------------------------------------------------------------
+# A casual candidate that *discloses* an unverified target while evaluated is
+# UN-evaluable: ``fitness = None`` (no loss / penalty / zero / substitute),
+# excluded from ranking, selection and the hall of fame.  An all-unevaluable
+# generation is a typed HARD failure (``AllUnevaluableError``).  Rules/sim
+# errors and the competitive blocked play are NEVER converted into either.
+
+def _goro_deck(seed=11):
+    """A 40-card deck that CARRIES the UNREGISTERED Legend (GORO) but — unless
+    the gate says otherwise — may never play it."""
+    return random_deck(get_db(), random.Random(seed), 40, 7, legends=[VCE, HANAKO, GORO])
+
+
+def _primed_step(tmp_path, monkeypatch, population, disclosures=None, fitness=None,
+                 ctx=None):
+    """An Optimiser primed to drive a single, deterministic ``step()``.
+
+    ``disclosures`` maps candidate index → its ``(card, state)`` pairs (the
+    casual gate fired for that candidate); ``fitness`` the raw per-candidate
+    score the (fake) evaluation produced.  Breeding is suppressed (``_breed``
+    no-opped) and file writes are no-opped, so only the Step-2 semantics under
+    test are exercised.
+    """
+    opt = Optimiser(_small_cfg(tmp_path), coverage_ctx=ctx)
+    n = len(population)
+    fit = list(fitness) if fitness is not None else [0.5] * n
+    disc = [None] * n
+    for i, pairs in (disclosures or {}).items():
+        disc[i] = list(pairs)
+
+    def fake_play(cands, opps, matches, seed, learn=True):
+        return (list(fit), [0.0] * len(opps), list(disc))
+
+    opt.population = list(population)
+    opt.fitness = []
+    opt.generation = 0
+    opt.hof = []
+    opt.initial = list(population)
+    monkeypatch.setattr(opt, "play", fake_play)
+    monkeypatch.setattr(opt, "gauntlet", lambda gen: [random_deck(opt.db, random.Random(9), 40, 7)])
+    monkeypatch.setattr(opt, "_breed", lambda: [])        # suppress offspring → candidate set == population
+    monkeypatch.setattr(opt, "_save_generation", lambda *a, **k: None)
+    return opt
+
+
+def test_disclosed_casual_candidate_receives_no_score_of_any_kind(tmp_path, monkeypatch):
+    a, b = _decks(1)
+    # ``a`` is evaluable (even at a 0.0 score — a legitimate outcome); ``b``
+    # disclosed an unverified target → UN-evaluable: no loss, no penalty, no
+    # zero, no substitute score — it is EXCLUDED, not scored.
+    opt = _primed_step(tmp_path, monkeypatch, [a, b],
+                       disclosures={1: [[GORO, UNREGISTERED]]},
+                       fitness=[0.0, 0.0],
+                       ctx=CoverageContext("casual", {GORO: UNREGISTERED}))
+    opt.step()
+    pop_keys = {key(d) for d in opt.population}
+    assert key(a) in pop_keys         # a's 0.0 is a real (evaluable) score → retained
+    assert key(b) not in pop_keys     # b got no score of any kind → excluded
+    assert opt.fitness == [0.0]       # only a's score persists; no None, no substitute
+    assert all(isinstance(f, float) for f in opt.fitness)
+
+
+def test_disclosed_candidate_excluded_from_ranking_selection_and_hof(tmp_path, monkeypatch):
+    a, b = _decks(1)
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    # b carries the HIGHEST raw fitness but disclosed → it must NOT be ranked,
+    # selected or admitted to the hall of fame; a (lower, evaluable) wins.
+    opt = _primed_step(tmp_path, monkeypatch, [a, b],
+                       disclosures={1: [[GORO, UNREGISTERED]]},
+                       fitness=[0.3, 0.9],
+                       ctx=ctx)
+    row = opt.step()
+    pop_keys = {key(d) for d in opt.population}
+    assert key(b) not in pop_keys
+    assert opt.population == [a]                 # a is selected as the survivor
+    assert opt.fitness == [0.3]
+    assert opt.hof == [a]                        # best (a) enters the HOF
+    assert key(b) not in {key(d) for d in opt.hof}
+    assert row["best"] == 0.3                    # the generation row never scores b
+
+
+def test_anomaly_card_presence_alone_does_not_invalidate_candidate(tmp_path, monkeypatch):
+    goro_a, goro_b = _goro_deck(11), _goro_deck(13)
+    # Both CARRY the UNREGISTERED GORO Legend but neither plays it (no
+    # disclosure): presence alone must not invalidate — both remain ordinary,
+    # evaluable candidates under the coverage policy.
+    opt = _primed_step(tmp_path, monkeypatch, [goro_a, goro_b])
+    opt.step()
+    pop_keys = {key(d) for d in opt.population}
+    assert key(goro_a) in pop_keys and key(goro_b) in pop_keys
+    assert len(opt.population) == 2
+
+
+def test_anomaly_card_touched_and_unverified_makes_candidate_unevaluable(tmp_path, monkeypatch):
+    goro, other = _decks(2)
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    # ``other`` (which may carry the card) did not play it → evaluable; a
+    # candidate that BOTH carries and PLAYED the unverified card is unevaluable.
+    touched = _goro_deck(15)
+    opt = _primed_step(tmp_path, monkeypatch, [touched, other],
+                       disclosures={0: [[GORO, UNREGISTERED]]},
+                       ctx=ctx)
+    opt.step()
+    pop_keys = {key(d) for d in opt.population}
+    assert key(touched) not in pop_keys          # touched-but-unverified → unevaluable
+    assert key(other) in pop_keys                # present-but-untouched → evaluable
+
+
+def test_all_unevaluable_generation_raises_typed_hard_failure(tmp_path, monkeypatch):
+    a, b = _decks(1)
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    opt = _primed_step(tmp_path, monkeypatch, [a, b],
+                       disclosures={0: [[GORO, UNREGISTERED]],
+                                    1: [[GORO, UNREGISTERED]]},
+                       ctx=ctx)
+    with pytest.raises(AllUnevaluableError) as ei:
+        opt.step()
+    exc = ei.value
+    # a typed HARD failure, never a silent skip / zero / substitute
+    assert isinstance(exc, EngineError)
+    assert not isinstance(exc, (CoverageFailureError,))
+    # every unevaluable candidate is recorded with its identity + offending pairs
+    assert len(exc.failures) == 2
+    by_candidate = {key(f.candidate): f for f in exc.failures}
+    assert set(by_candidate) == {key(a), key(b)}
+    for deck, f in ((a, by_candidate[key(a)]), (b, by_candidate[key(b)])):
+        assert f.candidate is deck
+        assert f.offending == [[GORO, UNREGISTERED]]
+        assert isinstance(f, CoverageFailureError)
+    # the run-level disclosure backlog retention (never dropped on an
+    # all-unevaluable failure) is asserted in test_run_record.py — this unit
+    # test's fake ``play`` deliberately bypasses the gate so no disclosure is
+    # appended here.
+
+
+def test_all_unevaluable_error_payload_is_attributable():
+    # CoverageFailureError carries the candidate identity and offending pairs;
+    # AllUnevaluableError aggregates one per candidate and is an EngineError.
+    cand, other = _decks(1)
+    cfe = CoverageFailureError(cand, [(GORO, UNREGISTERED), (DMT, "STUB")])
+    assert cfe.candidate is cand
+    assert cfe.offending == [(GORO, UNREGISTERED), (DMT, "STUB")]
+    assert isinstance(cfe, EngineError)
+
+    aue = AllUnevaluableError([cfe, CoverageFailureError(other, [(GORO, UNREGISTERED)])])
+    assert len(aue.failures) == 2
+    assert isinstance(aue, EngineError)
+    # the per-candidate identity + offending survive the aggregate
+    assert {key(f.candidate) for f in aue.failures} == {key(cand), key(other)}
+
+
+def test_rules_error_propagates_unconverted_to_coverage_failure(monkeypatch):
+    cand, opp = _decks()
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    raised = EngineError("simulation crash (rules/sim error — never a coverage failure)")
+    def boom(*a, **k):
+        raise raised
+    monkeypatch.setattr(optimiser_mod, "play_match", boom)
+    task = _base_task(cand, opp) + (None, ctx)   # 12-element task (casual ctx)
+    with pytest.raises(EngineError) as ei:
+        evaluate_task(task)
+    assert ei.value is raised                    # same object — propagated, not converted
+    assert type(ei.value) is EngineError
+    assert not isinstance(ei.value, (CoverageFailureError, AllUnevaluableError,
+                                     AbilityNotImplementedError))
+    assert ctx.disclosures == []                 # a rules error is never a disclosure
+
+
+def test_competitive_blocked_play_propagates_unmodified(monkeypatch):
+    cand, opp = _decks()
+    ctx = CoverageContext("competitive", {GORO: UNREGISTERED})
+    raised = AbilityNotImplementedError(GORO, UNREGISTERED,
+                                        "no ability is registered for this card")
+    def block(*a, **k):
+        raise raised
+    monkeypatch.setattr(optimiser_mod, "play_match", block)
+    task = _base_task(cand, opp) + (None, ctx)   # 12-element task (competitive ctx)
+    with pytest.raises(AbilityNotImplementedError) as ei:
+        evaluate_task(task)
+    assert ei.value is raised                    # same object — unmodified through the pipeline
+    assert type(ei.value) is AbilityNotImplementedError
+    assert ei.value.card == GORO and ei.value.state == UNREGISTERED
+    assert not isinstance(ei.value, (CoverageFailureError, AllUnevaluableError))
+    assert ctx.disclosures == []                 # competitive never discloses
 
 
 # ---------------------------------------------------------------------------

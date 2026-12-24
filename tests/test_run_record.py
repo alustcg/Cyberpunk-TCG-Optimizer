@@ -32,7 +32,11 @@ import pytest
 from ctcg.cards.deckgen import random_deck
 from ctcg.cards.deckio import deck_to_dict
 from ctcg.coverage.ability_coverage import CoverageContext, UNREGISTERED
-from ctcg.engine.errors import AbilityNotImplementedError
+from ctcg.engine.errors import (
+    AbilityNotImplementedError,
+    AllUnevaluableError,
+    EngineError,
+)
 from ctcg.legality.service import CASUAL_UNRESTRICTED, LegalityService
 from ctcg.optim import optimiser as optimiser_mod
 from ctcg.optim.optimiser import Config, Optimiser
@@ -299,15 +303,27 @@ def test_matchresult_identity_defaults_to_none_for_direct_plays():
 def test_casual_gate_discloses_and_the_record_lists_card_and_state(tmp_path):
     gate = CoverageContext(mode="casual", states={GORO: UNREGISTERED})
     opt = Optimiser(small_config(tmp_path, seed_decks=[pinned_deck()]), coverage_ctx=gate)
-    opt.run(progress=False)
+    out = opt.run(progress=False)
 
     rec = read_record(tmp_path)
     validate_run_record(rec)
     assert rec["status"] == "completed"
     assert rec["coverage_mode"] == "casual"
+    # Step 2 (v3.2): a disclosed (casual) candidate is UN-evaluable — the run
+    # still SUCCEEDS (completed) and carries no failure; the unevaluability is
+    # a coverage RESULT, never an infrastructure failure.
+    assert rec["failure"] is None
     # the pinned UNREGISTERED Legend was played ⇒ the casual gate disclosed it
     assert rec["disclosures"], "a casual run with an unverified target must disclose"
     assert all(d == [GORO, UNREGISTERED] for d in rec["disclosures"])
+
+    # Step 2 (v3.2): the disclosed pinned deck receives no score of any kind and
+    # is EXCLUDED from ranking, selection and the hall of fame — it is never the
+    # reported best, never a surviving population member, never admitted to HOF.
+    pinned = deck_to_dict(pinned_deck())
+    assert out["best_deck"] != pinned
+    assert pinned not in [deck_to_dict(d) for d in opt.population]
+    assert all(deck_to_dict(h) != pinned for h in opt.hof)
 
 
 def test_competitive_gate_blocks_writes_failed_record_and_reraises(tmp_path):
@@ -335,6 +351,46 @@ def test_competitive_gate_blocks_writes_failed_record_and_reraises(tmp_path):
     }
     assert rec["disclosures"] == []
     validate_run_record(rec)   # even a failed record passes full validation
+
+
+def test_all_unevaluable_generation_fails_hard_and_records_every_candidate(tmp_path):
+    gate = CoverageContext(mode="casual", states={GORO: UNREGISTERED})
+    # Both seeds carry the UNREGISTERED GORO Legend and offspring=0, so the
+    # ENTIRE generation is un-evaluable (COVERAGE_FAILURE) — a typed HARD
+    # failure, never a silent skip / zero / substitute score.
+    opt = Optimiser(
+        small_config(tmp_path, seed_decks=[pinned_deck(), pinned_deck()], offspring=0),
+        coverage_ctx=gate)
+
+    with pytest.raises(AllUnevaluableError) as exc_info:
+        opt.run(progress=False)
+    exc = exc_info.value
+    assert isinstance(exc, EngineError)      # a typed engine error, not a bare Exception
+    assert len(exc.failures) == 2            # every unevaluable candidate is attributed
+    for f in exc.failures:
+        assert f.offending, "each unevaluable candidate names its offending pair"
+
+    # a failed run is still a run: the identity was resolved BEFORE the failure
+    assert opt.run_identity is not None
+    rec = read_record(tmp_path)
+    validate_run_record(rec)                 # even a failed record passes full validation
+    assert rec["status"] == "failed"
+    assert rec["coverage_mode"] == "casual"
+    assert rec["failure"]["type"] == "AllUnevaluableError"
+    assert rec["failure"]["generation"] == 1
+    # every unevaluable candidate is listed with its identity + offending pairs
+    cands = rec["failure"]["candidates"]
+    assert len(cands) == 2
+    pinned = deck_to_dict(pinned_deck())
+    for c in cands:
+        assert c["deck"] == pinned
+        # offending = one (card, state) pair per opponent the card was played
+        # against (2 gauntlet opponents) — every entry is the unverified target
+        assert c["offending"], "each candidate names its offending pair(s)"
+        assert all(d == [GORO, UNREGISTERED] for d in c["offending"])
+    # the S4 disclosure backlog is RETAINED (2 candidates x 2 gauntlet opponents)
+    assert rec["disclosures"], "the disclosure backlog must survive the hard failure"
+    assert all(d == [GORO, UNREGISTERED] for d in rec["disclosures"])
 
 
 # ---------------------------------------------------------------------------

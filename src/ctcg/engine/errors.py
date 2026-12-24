@@ -12,8 +12,22 @@ competitive/tournament evaluation.  It is *never* a silent no-op — the play is
 blocked with the card identity and the missing behaviour made explicit (R24:
 carry the card identity and the missing behaviour; F14: a competitive context
 never silently scores an unimplemented ability).
+
+Milestone 3, Package 2 (Step 2) adds the COVERAGE_FAILURE pair
+:class:`CoverageFailureError` / :class:`AllUnevaluableError`: a candidate that
+disclosed an unverified target card under casual evaluation is UN-evaluable —
+no score of any kind (no loss, no penalty, no zero, no substitute), excluded
+from ranking, selection and the hall of fame — and if every candidate in the
+generation is un-evaluable the run is a typed hard failure.  These are
+coverage *results*, not rules/simulation failures: rules errors, crashes and
+invalid states remain fatal infrastructure errors and are never converted
+into a ``CoverageFailureError`` (nor is one ever swallowed or scored).
 """
 from __future__ import annotations
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # typing only — no runtime import (the deck payload is opaque data)
+    from ..cards import Deck
 
 
 class EngineError(Exception):
@@ -47,3 +61,52 @@ class AbilityNotImplementedError(EngineError):
         — not just the formatted message — must survive to the parent process,
         where the failed-run record is built from it."""
         return (AbilityNotImplementedError, (self.card, self.state, self.missing))
+
+
+class CoverageFailureError(EngineError):
+    """COVERAGE_FAILURE (Milestone 3, Package 2, Step 2): a candidate
+    disclosed one or more unverified target cards while it was evaluated
+    (casual context — the gate proceeded and disclosed instead of blocking).
+
+    The candidate is UN-evaluable: it receives no score of any kind (no
+    loss, no penalty, no zero, no substitute) and is excluded from ranking,
+    selection and the hall of fame.  This is a coverage *result*, never an
+    infrastructure failure — rules errors, simulation crashes and invalid
+    states remain fatal and are never converted into this error, nor is one
+    ever swallowed, scored or substituted.
+
+    Carries the candidate identity (``candidate`` — the deck) and the
+    offending ``(card, state)`` pairs (``offending``), so the unevaluability
+    is attributable to the exact candidate and the exact unverified cards.
+    Raised in the parent process after task aggregation (it never crosses
+    the worker boundary), so a plain ``Exception`` payload is sufficient.
+    """
+
+    def __init__(self, candidate: "Deck", offending) -> None:
+        self.candidate = candidate
+        self.offending = list(offending)
+        cards = ", ".join(f"{card!r} ({state})" for card, state in self.offending)
+        super().__init__(
+            f"COVERAGE_FAILURE: candidate disclosed unverified target card(s): {cards}"
+        )
+
+
+class AllUnevaluableError(EngineError):
+    """Step 2 hard failure: EVERY candidate in the generation was
+    un-evaluable — each one disclosed an unverified target card, so no
+    candidate could be scored, ranked, selected or admitted to the hall of
+    fame.  The run FAILS with this typed error (a run record is written and
+    the error re-raised); it is never downgraded to a zero score, a skipped
+    generation, or a substitute evaluation.
+
+    Carries one :class:`CoverageFailureError` per candidate (``failures``),
+    each holding that candidate's identity and offending ``(card, state)``
+    pairs.  Raised in the parent process by ``Optimiser.step``.
+    """
+
+    def __init__(self, failures) -> None:
+        self.failures = list(failures)
+        super().__init__(
+            f"all {len(self.failures)} candidate(s) un-evaluable (COVERAGE_FAILURE): "
+            f"{sum(len(f.offending) for f in self.failures)} disclosure(s)"
+        )
