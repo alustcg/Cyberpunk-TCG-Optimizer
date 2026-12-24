@@ -521,10 +521,13 @@ class CoverageContext:
       (block with a typed error);
     - ``states``: card name → coverage-state token, for the target cards only.
       A card absent from this mapping is not a target and is always allowed;
-    - ``disclosures``: accumulates ``(card, state)`` pairs for casual-mode
-      plays of unverified targets.  Because this list lives on the shared
-      context object, disclosures written by the *main* game's play paths
-      reach the caller even though agent clones carry their own deepcopy.
+    - ``disclosures``: accumulates ``(card, state, player)`` triples for
+      casual-mode plays of unverified targets.  ``player`` identifies the
+      acting side (0 = candidate, 1 = opponent) so the parent can attribute
+      unevaluable-ness to the candidate's own disclosures only.  Because this
+      list lives on the shared context object, disclosures written by the
+      *main* game's play paths reach the caller even though agent clones
+      carry their own deepcopy.
     """
     mode: str = "casual"
     states: dict = field(default_factory=dict)
@@ -539,16 +542,21 @@ class CoverageContext:
                     f"unknown coverage state {state!r} for {card!r}")
 
 
-def gate(ctx: CoverageContext, card: str) -> GateView:
+def gate(ctx: CoverageContext, card: str, player: int = 0) -> GateView:
     """Enforce the fail-loud gate for ``card`` under ``ctx`` (R24/F14).
+
+    ``player`` identifies the acting side (0 = candidate, 1 = opponent) and
+    is recorded on the disclosure so the parent can attribute unevaluable-ness
+    to the candidate's own disclosures only.
 
     - non-target (absent from ``ctx.states``) or ``VERIFIED`` → ``"allow"``
       (a no-op — no error, no disclosure);
     - unverified target under ``"competitive"`` → raise
       :class:`~ctcg.engine.errors.AbilityNotImplementedError` (carrying the
       card identity and the missing behaviour — never a silent no-op);
-    - unverified target under ``"casual"`` → record a ``(card, state)``
-      disclosure on ``ctx`` and return ``"disclose"`` (the play proceeds).
+    - unverified target under ``"casual"`` → record a ``(card, state,
+      player)`` disclosure on ``ctx`` and return ``"disclose"`` (the play
+      proceeds).
 
     The decision is a pure function of ``(ctx.mode, ctx.states.get(card))``, so
     it is deterministic and identical on every clone of the game.
@@ -558,7 +566,7 @@ def gate(ctx: CoverageContext, card: str) -> GateView:
         return GateView(card, state, "allow")
     if ctx.mode == "competitive":
         raise AbilityNotImplementedError(card, state, _missing_for(state))
-    ctx.disclosures.append((card, state))
+    ctx.disclosures.append((card, state, player))
     return GateView(card, state, "disclose")
 
 

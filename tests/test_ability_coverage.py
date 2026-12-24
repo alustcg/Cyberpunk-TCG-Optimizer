@@ -592,8 +592,10 @@ from ctcg.coverage.ability_coverage import (
     UNREGISTERED,
     gate,
 )
+from ctcg.agents import RandomAgent
 from ctcg.optim import optimiser as optimiser_mod
 from ctcg.optim.optimiser import Config, Optimiser, evaluate_task
+import ctcg.sim.match as match_mod
 from ctcg.optim.genome import key
 from ctcg.optim.matchup import MatchupTable
 from ctcg.engine.abilities import ABILITIES, KEYWORD_GRANTS
@@ -655,7 +657,7 @@ def test_gate_casual_proceeds_and_records_one_disclosure_per_card():
         view = gate(ctx, card)
         assert view.decision == "disclose"
         assert view.state == state
-    assert ctx.disclosures == sorted(full_states().items())
+    assert ctx.disclosures == [(card, state, 0) for card, state in sorted(full_states().items())]
 
 
 def test_gate_decision_is_pure_in_mode_and_state():
@@ -686,11 +688,11 @@ def test_coverage_context_rejects_unknown_state():
 
 
 def test_coverage_context_is_pickle_and_deepcopy_safe():
-    ctx = CoverageContext("competitive", full_states(), disclosures=[(VCE, STUB)])
+    ctx = CoverageContext("competitive", full_states(), disclosures=[(VCE, STUB, 0)])
     for clone in (pickle.loads(pickle.dumps(ctx)), copy.deepcopy(ctx)):
         assert clone.mode == "competitive"
         assert clone.states == full_states()
-        assert clone.disclosures == [(VCE, STUB)]
+        assert clone.disclosures == [(VCE, STUB, 0)]
         with pytest.raises(AbilityNotImplementedError) as excinfo:
             gate(clone, VCE)
         assert excinfo.value.card == VCE
@@ -744,7 +746,7 @@ def test_engine_casual_gate_proceeds_and_records_disclosure():
     fu = ps.field[-1]
     assert fu.is_legend and fu.attack_override and not fu.spent
     assert sum(1 for e in ps.eddies if e.spent) == 5
-    assert ctx.disclosures == [(VCE, UNREGISTERED)]
+    assert ctx.disclosures == [(VCE, UNREGISTERED, 0)]
 
 
 def test_engine_gate_blocks_gear_play_before_equipping():
@@ -768,7 +770,7 @@ def test_engine_casual_gate_allows_gear_play_and_discloses():
     g.play_gear(0, inst, ("unit", u.inst.uid))
     assert u.gear[0].card.full_name == MANTIS
     assert g.unit_power(u) == 4
-    assert ctx.disclosures == [(MANTIS, STUB)]
+    assert ctx.disclosures == [(MANTIS, STUB, 0)]
 
 
 def test_engine_gate_allows_verified_target_in_competitive_mode():
@@ -921,11 +923,11 @@ def _primed_step(tmp_path, monkeypatch, population, disclosures=None, fitness=No
                  ctx=None):
     """An Optimiser primed to drive a single, deterministic ``step()``.
 
-    ``disclosures`` maps candidate index → its ``(card, state)`` pairs (the
-    casual gate fired for that candidate); ``fitness`` the raw per-candidate
-    score the (fake) evaluation produced.  Breeding is suppressed (``_breed``
-    no-opped) and file writes are no-opped, so only the Step-2 semantics under
-    test are exercised.
+    ``disclosures`` maps candidate index → its ``(card, state, player)``
+    triples (the casual gate fired for that candidate); ``fitness`` the raw
+    per-candidate score the (fake) evaluation produced.  Breeding is
+    suppressed (``_breed`` no-opped) and file writes are no-opped, so only the
+    Step-2 semantics under test are exercised.
     """
     opt = Optimiser(_small_cfg(tmp_path), coverage_ctx=ctx)
     n = len(population)
@@ -955,7 +957,7 @@ def test_disclosed_casual_candidate_receives_no_score_of_any_kind(tmp_path, monk
     # disclosed an unverified target → UN-evaluable: no loss, no penalty, no
     # zero, no substitute score — it is EXCLUDED, not scored.
     opt = _primed_step(tmp_path, monkeypatch, [a, b],
-                       disclosures={1: [[GORO, UNREGISTERED]]},
+                       disclosures={1: [[GORO, UNREGISTERED, 0]]},
                        fitness=[0.0, 0.0],
                        ctx=CoverageContext("casual", {GORO: UNREGISTERED}))
     opt.step()
@@ -972,7 +974,7 @@ def test_disclosed_candidate_excluded_from_ranking_selection_and_hof(tmp_path, m
     # b carries the HIGHEST raw fitness but disclosed → it must NOT be ranked,
     # selected or admitted to the hall of fame; a (lower, evaluable) wins.
     opt = _primed_step(tmp_path, monkeypatch, [a, b],
-                       disclosures={1: [[GORO, UNREGISTERED]]},
+                       disclosures={1: [[GORO, UNREGISTERED, 0]]},
                        fitness=[0.3, 0.9],
                        ctx=ctx)
     row = opt.step()
@@ -1004,7 +1006,7 @@ def test_anomaly_card_touched_and_unverified_makes_candidate_unevaluable(tmp_pat
     # candidate that BOTH carries and PLAYED the unverified card is unevaluable.
     touched = _goro_deck(15)
     opt = _primed_step(tmp_path, monkeypatch, [touched, other],
-                       disclosures={0: [[GORO, UNREGISTERED]]},
+                       disclosures={0: [[GORO, UNREGISTERED, 0]]},
                        ctx=ctx)
     opt.step()
     pop_keys = {key(d) for d in opt.population}
@@ -1016,8 +1018,8 @@ def test_all_unevaluable_generation_raises_typed_hard_failure(tmp_path, monkeypa
     a, b = _decks(1)
     ctx = CoverageContext("casual", {GORO: UNREGISTERED})
     opt = _primed_step(tmp_path, monkeypatch, [a, b],
-                       disclosures={0: [[GORO, UNREGISTERED]],
-                                    1: [[GORO, UNREGISTERED]]},
+                       disclosures={0: [[GORO, UNREGISTERED, 0]],
+                                    1: [[GORO, UNREGISTERED, 0]]},
                        ctx=ctx)
     with pytest.raises(AllUnevaluableError) as ei:
         opt.step()
@@ -1031,7 +1033,7 @@ def test_all_unevaluable_generation_raises_typed_hard_failure(tmp_path, monkeypa
     assert set(by_candidate) == {key(a), key(b)}
     for deck, f in ((a, by_candidate[key(a)]), (b, by_candidate[key(b)])):
         assert f.candidate is deck
-        assert f.offending == [[GORO, UNREGISTERED]]
+        assert f.offending == [[GORO, UNREGISTERED, 0]]
         assert isinstance(f, CoverageFailureError)
     # the run-level disclosure backlog retention (never dropped on an
     # all-unevaluable failure) is asserted in test_run_record.py — this unit
@@ -1088,6 +1090,263 @@ def test_competitive_blocked_play_propagates_unmodified(monkeypatch):
     assert ei.value.card == GORO and ei.value.state == UNREGISTERED
     assert not isinstance(ei.value, (CoverageFailureError, AllUnevaluableError))
     assert ctx.disclosures == []                 # competitive never discloses
+
+
+# ---------------------------------------------------------------------------
+# Step 2 (Fix 1) — disclosure ownership through the REAL pipeline
+# ---------------------------------------------------------------------------
+# These drive the real pipeline: ``step → play → _run → evaluate_task →
+# play_match → play_game``.  Only the agent-loop layer (``play_game``) is
+# replaced: the engine drives a real Main phase and then executes the forced
+# play, so ``Game._gate_card`` and ``CoverageContext.gate`` — including the
+# player-attributed disclosure recording — run as production code.  The
+# ``_primed_step`` fake ``play`` bypasses exactly the code under test here, so
+# it is deliberately not used.
+#
+# Spawn isolation: the ``match_mod.play_game`` monkeypatch applies to the main
+# process only, so these run serial (``workers=1``); the multiprocessing path
+# is covered by the pool-lifecycle tests below.
+
+def _forced_play_game(monkeypatch, plays):
+    """Patch ``match_mod.play_game`` to force ``plays`` through the real
+    engine.  ``plays`` is an ordered list of ``(player, legend_full_name)``
+    and the forced side must CARRY that Legend.  Everything below the agent
+    loop — deck build, ``Game``, ``_gate_card``, ``gate`` — is unchanged
+    production code."""
+    def fake_play_game(game, agents, max_steps=20000, check=False):
+        game.validate = False
+        # Drive the REAL engine to a Main phase.
+        game.step(Mulligan(False))
+        game.step(Mulligan(False))
+        if game.phase == Phase.ROLLIN:
+            game.step(RollGig(4))
+        for p, target in plays:
+            # Make the forced player the acting player.
+            game._set_base(Phase.MAIN, p)
+            ps = game.players[p]
+            # Inject Eddies so the Legend payment can be made.
+            ps.eddies = [EddieSlot(game._inst(mk("Eddie"), p)) for _ in range(10)]
+            slot = next((i for i, lg in enumerate(ps.legends)
+                         if lg.inst.card.full_name == target), None)
+            assert slot is not None, (
+                f"{target} not in player {p} legends: "
+                + str([lg.inst.card.full_name for lg in ps.legends]))
+            cost = game.cost_of(p, ps.legends[slot].inst) or 0
+            game.step(PlayLegend(slot, Payment(eddies=cost)))
+        return game
+    monkeypatch.setattr(match_mod, "play_game", fake_play_game)
+
+
+def _real_step(tmp_path, monkeypatch, population, opp, ctx=None, holdout=None):
+    """An Optimiser wired to drive one REAL ``step()`` — the full evaluation
+    path (``play → _run → evaluate_task → play_match``) against the single
+    opponent ``opp`` — with breeding and file writes no-oped.  ``holdout``
+    overrides the holdout deck when the forced play needs the OPPONENT side
+    of the holdout game to carry a target Legend."""
+    cfg = Config(data_dir=DATA_DIR, fmt="bo1", agent="random",
+                 population=len(population), offspring=0, generations=1,
+                 gauntlet=1, matches=1, holdout=1, holdout_matches=1,
+                 holdout_every=1, workers=1, seed=3, out=str(tmp_path / "o"))
+    opt = Optimiser(cfg, coverage_ctx=ctx)
+    opt.population = list(population)
+    opt.fitness = []
+    opt.generation = 0
+    opt.hof = []
+    opt.initial = list(population)
+    if holdout is not None:
+        opt.holdout = list(holdout)
+    monkeypatch.setattr(opt, "gauntlet", lambda gen: [opp])
+    monkeypatch.setattr(opt, "_breed", lambda: [])
+    monkeypatch.setattr(opt, "_save_generation", lambda *a, **k: None)
+    return opt
+
+
+def test_real_pipeline_candidate_own_casual_disclosure_is_unevaluable(tmp_path, monkeypatch):
+    """T1: the candidate (player 0) plays the unverified target under casual
+    evaluation → the real gate records the disclosure attributed to player 0
+    → ``fitness = None`` (no loss) → an all-unevaluable generation is a typed
+    HARD failure carrying the candidate's OWN disclosure."""
+    cand = _goro_deck(11)
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    _forced_play_game(monkeypatch, [(0, GORO)])
+    opt = _real_step(tmp_path, monkeypatch, [cand], _decks(2)[1], ctx=ctx)
+    with pytest.raises(AllUnevaluableError) as ei:
+        opt.step()
+    exc = ei.value
+    assert isinstance(exc, EngineError)
+    assert not isinstance(exc, AbilityNotImplementedError)
+    assert len(exc.failures) == 1
+    f = exc.failures[0]
+    assert isinstance(f, CoverageFailureError)
+    assert f.candidate is cand
+    # attribution: the candidate's OWN (player 0) disclosure — exactly one
+    assert f.offending == [(GORO, UNREGISTERED, 0)]
+    # the disclosure backlog retained on the shared context (run-record input)
+    assert ctx.disclosures == [(GORO, UNREGISTERED, 0)]
+
+
+def test_real_pipeline_opponent_casual_disclosure_does_not_invalidate(tmp_path, monkeypatch):
+    """T2: only the OPPONENT (player 1) plays the unverified target under
+    casual evaluation → the gate records it attributed to player 1 → the
+    candidate is fully evaluable; the opponent's disclosure is retained in
+    the backlog for reporting but never invalidates."""
+    cand = _decks(2)[1]                    # plain candidate; does not carry GORO
+    opp = _goro_deck(22)                   # the opponent carries the target
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    _forced_play_game(monkeypatch, [(1, GORO)])
+    opt = _real_step(tmp_path, monkeypatch, [cand], opp, ctx=ctx,
+                     holdout=[_goro_deck(53)])
+    row = opt.step()
+    assert key(cand) in {key(d) for d in opt.population}
+    assert all(isinstance(f, float) for f in opt.fitness)
+    assert opt.hof and key(opt.hof[-1]) == key(cand)
+    # the opponent's disclosure is RETAINED (gauntlet game + holdout game)…
+    assert ctx.disclosures == [(GORO, UNREGISTERED, 1), (GORO, UNREGISTERED, 1)]
+    # …yet never attributed to the candidate: the row scores normally.
+    assert isinstance(row["best"], float)
+
+
+def test_real_pipeline_both_sides_disclose_only_candidate_own_counts(tmp_path, monkeypatch):
+    """T3: BOTH sides play the unverified target (casual) → both disclosures
+    are recorded with their acting player → the candidate's unevaluability is
+    attributable to its OWN (player 0) disclosure only, never to the
+    opponent's (player 1) one."""
+    cand, opp = _goro_deck(11), _goro_deck(22)
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    _forced_play_game(monkeypatch, [(0, GORO), (1, GORO)])
+    opt = _real_step(tmp_path, monkeypatch, [cand], opp, ctx=ctx)
+    with pytest.raises(AllUnevaluableError) as ei:
+        opt.step()
+    assert len(ei.value.failures) == 1
+    f = ei.value.failures[0]
+    assert f.candidate is cand
+    # the opponent's (player 1) disclosure IS present in the backlog…
+    assert ctx.disclosures == [(GORO, UNREGISTERED, 0), (GORO, UNREGISTERED, 1)]
+    # …but ONLY the candidate's own (player 0) disclosure invalidates it.
+    assert f.offending == [(GORO, UNREGISTERED, 0)]
+    assert not any(d[2] == 1 for d in f.offending)
+
+
+def test_real_pipeline_presence_of_unverified_target_alone_stays_evaluable(tmp_path, monkeypatch):
+    """T4: the candidate CARRIES the unverified target but plays a different
+    (non-target) Legend → the gate never fires → no disclosure → the
+    candidate remains fully evaluable (presence alone never invalidates)."""
+    cand = _goro_deck(11)
+    ctx = CoverageContext("casual", {GORO: UNREGISTERED})
+    _forced_play_game(monkeypatch, [(0, HANAKO)])
+    opt = _real_step(tmp_path, monkeypatch, [cand], _decks(2)[1], ctx=ctx)
+    row = opt.step()
+    assert key(cand) in {key(d) for d in opt.population}
+    assert all(isinstance(f, float) for f in opt.fitness)
+    assert opt.hof and key(opt.hof[-1]) == key(cand)
+    assert ctx.disclosures == []            # a non-target play never discloses
+    assert isinstance(row["best"], float)
+
+
+def test_real_pipeline_competitive_blocked_play_stays_fatal(tmp_path, monkeypatch):
+    """T5: the candidate plays the unverified target under COMPETITIVE
+    evaluation → the real gate raises ``AbilityNotImplementedError`` → fatal
+    (never converted to COVERAGE_FAILURE / AllUnevaluable, never scored,
+    never disclosed)."""
+    cand = _goro_deck(11)
+    ctx = CoverageContext("competitive", {GORO: UNREGISTERED})
+    _forced_play_game(monkeypatch, [(0, GORO)])
+    opt = _real_step(tmp_path, monkeypatch, [cand], _decks(2)[1], ctx=ctx)
+    with pytest.raises(AbilityNotImplementedError) as ei:
+        opt.step()
+    assert isinstance(ei.value, EngineError)
+    assert ei.value.card == GORO and ei.value.state == UNREGISTERED
+    assert not isinstance(ei.value, (CoverageFailureError, AllUnevaluableError))
+    assert ctx.disclosures == []            # a block never records a disclosure
+
+
+# ---------------------------------------------------------------------------
+# Step 2 (Fix 2) — pool shutdown on every exit path of Optimiser.run()
+# ---------------------------------------------------------------------------
+# ``workers=2`` gives a real ``ProcessPoolExecutor`` (``self.pool``); its
+# ``shutdown`` is spied so the lifecycle is asserted without masking
+# semantics.  On the failure paths ``step`` is stubbed to raise (``step`` is
+# where every one of the three exit paths' exceptions surfaces), so the tests
+# isolate run()'s except/finally behaviour — the real pool round-trip is
+# exercised end-to-end by the success smoke below.
+
+def _pool_optimiser(tmp_path, monkeypatch, steps_exc=None):
+    """An Optimiser with a real worker pool (``workers=2``); ``step`` raises
+    ``steps_exc`` (or no-ops).  Returns (optimiser, shutdown-spy calls)."""
+    cfg = Config(data_dir=DATA_DIR, fmt="bo1", agent="random",
+                 population=1, offspring=0, generations=1, gauntlet=1,
+                 matches=1, holdout=1, holdout_matches=1, holdout_every=1,
+                 workers=2, seed=3, out=str(tmp_path / "o"))
+    opt = Optimiser(cfg)
+    assert opt.pool is not None
+    calls = []
+    monkeypatch.setattr(opt.pool, "shutdown", lambda *a, **k: calls.append(True))
+    if steps_exc is not None:
+        def boom():
+            raise steps_exc
+        monkeypatch.setattr(opt, "step", boom)
+    return opt, calls
+
+
+def test_run_success_shuts_pool_down(tmp_path, monkeypatch):
+    """End-to-end multiprocessing smoke (``workers=2``): the pool is created,
+    used by the real evaluation path, and shut down EXACTLY ONCE on the
+    success exit path."""
+    cfg = Config(data_dir=DATA_DIR, fmt="bo1", agent="random",
+                 population=1, offspring=0, generations=1, gauntlet=1,
+                 matches=1, holdout=1, holdout_matches=1, holdout_every=1,
+                 workers=2, seed=3, out=str(tmp_path / "o"))
+    opt = Optimiser(cfg)
+    assert opt.pool is not None
+    calls = []
+    monkeypatch.setattr(opt.pool, "shutdown", lambda *a, **k: calls.append(True))
+    res = opt.run(progress=False)
+    assert isinstance(res, dict)
+    assert calls == [True]                    # exactly one shutdown
+
+
+def test_run_all_unevaluable_shuts_pool_down_preserving_exception(tmp_path, monkeypatch):
+    """AllUnevaluableError exit path: the pool is still shut down AND the
+    ORIGINAL exception object propagates unchanged (cleanup never masks it)."""
+    raised = AllUnevaluableError(
+        [CoverageFailureError(_decks(1)[0], [(GORO, UNREGISTERED, 0)])])
+    opt, calls = _pool_optimiser(tmp_path, monkeypatch, steps_exc=raised)
+    with pytest.raises(AllUnevaluableError) as ei:
+        opt.run(progress=False)
+    assert ei.value is raised                 # same object — never swallowed/masked
+    assert calls == [True]
+
+
+def test_run_competitive_block_shuts_pool_down_preserving_exception(tmp_path, monkeypatch):
+    """AbilityNotImplementedError exit path: the pool is still shut down, the
+    failed run is recorded, and the ORIGINAL exception propagates unchanged."""
+    raised = AbilityNotImplementedError(GORO, UNREGISTERED,
+                                        "no registered behaviour for this card")
+    opt, calls = _pool_optimiser(tmp_path, monkeypatch, steps_exc=raised)
+    with pytest.raises(AbilityNotImplementedError) as ei:
+        opt.run(progress=False)
+    assert ei.value is raised
+    assert ei.value.card == GORO and ei.value.state == UNREGISTERED
+    assert calls == [True]
+    # a failed run is still a run: the failure record was written
+    rec = json.loads(Path(tmp_path / "o" / "run_record.json").read_text(encoding="utf-8"))
+    assert rec["status"] == "failed"
+    assert rec["failure"]["type"] == "AbilityNotImplementedError"
+    assert rec["failure"]["card"] == GORO
+
+
+def test_run_propagated_error_shuts_pool_down_preserving_exception(tmp_path, monkeypatch):
+    """Any other propagated exception: the pool is still shut down and the
+    ORIGINAL exception (type AND message) survives cleanup — a no-raise
+    shutdown in ``finally`` must never mask it."""
+    raised = ValueError("simulated infrastructure failure (must survive cleanup)")
+    opt, calls = _pool_optimiser(tmp_path, monkeypatch, steps_exc=raised)
+    with pytest.raises(ValueError) as ei:
+        opt.run(progress=False)
+    assert ei.value is raised
+    assert type(ei.value) is ValueError
+    assert str(ei.value) == "simulated infrastructure failure (must survive cleanup)"
+    assert calls == [True]
 
 
 # ---------------------------------------------------------------------------

@@ -422,9 +422,10 @@ def build_run_record(ctx: RunContext, evaluation: dict | None = None,
     """Assemble the run record (R28) from the resolved identity.
 
     ``evaluation`` holds the results (holdout win rate, baseline, ...);
-    ``disclosures`` the (card, state) pairs disclosed where F14 fired in casual
-    mode; ``failure`` the blocked-play detail (type, card, state, missing,
-    generation) for a failed run.  ``executed_at`` is provenance-only and is
+    ``disclosures`` the (card, state, player) triples disclosed where F14
+    fired in casual mode (player 0 = candidate, 1 = opponent); ``failure`` the
+    blocked-play detail (type, card, state, missing, generation) for a failed
+    run.  ``executed_at`` is provenance-only and is
     excluded from the stamp.
     """
     return {

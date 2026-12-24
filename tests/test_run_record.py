@@ -313,9 +313,15 @@ def test_casual_gate_discloses_and_the_record_lists_card_and_state(tmp_path):
     # still SUCCEEDS (completed) and carries no failure; the unevaluability is
     # a coverage RESULT, never an infrastructure failure.
     assert rec["failure"] is None
-    # the pinned UNREGISTERED Legend was played ⇒ the casual gate disclosed it
+    # the pinned UNREGISTERED Legend was played ⇒ the casual gate disclosed it.
+    # Every disclosure names the unverified target and at least one is the
+    # candidate's OWN (player 0) disclosure — the unevaluable-ness below is
+    # attributable to it.  Opponent (player 1) disclosures of the same target
+    # may also appear: the backlog RETAINS both (reporting), only the
+    # candidate's own invalidate.
     assert rec["disclosures"], "a casual run with an unverified target must disclose"
-    assert all(d == [GORO, UNREGISTERED] for d in rec["disclosures"])
+    assert all(d[:2] == [GORO, UNREGISTERED] for d in rec["disclosures"])
+    assert any(d == [GORO, UNREGISTERED, 0] for d in rec["disclosures"])
 
     # Step 2 (v3.2): the disclosed pinned deck receives no score of any kind and
     # is EXCLUDED from ranking, selection and the hall of fame — it is never the
@@ -387,10 +393,14 @@ def test_all_unevaluable_generation_fails_hard_and_records_every_candidate(tmp_p
         # offending = one (card, state) pair per opponent the card was played
         # against (2 gauntlet opponents) — every entry is the unverified target
         assert c["offending"], "each candidate names its offending pair(s)"
-        assert all(d == [GORO, UNREGISTERED] for d in c["offending"])
-    # the S4 disclosure backlog is RETAINED (2 candidates x 2 gauntlet opponents)
+        assert all(d == [GORO, UNREGISTERED, 0] for d in c["offending"])
+    # the S4 disclosure backlog is RETAINED (2 candidates x 2 gauntlet opponents);
+    # it may also hold the OPPONENTS' own (player 1) disclosures of the same
+    # target — the backlog retains both, while the per-candidate offending
+    # entries above attribute only each candidate's OWN (player 0) ones.
     assert rec["disclosures"], "the disclosure backlog must survive the hard failure"
-    assert all(d == [GORO, UNREGISTERED] for d in rec["disclosures"])
+    assert all(d[:2] == [GORO, UNREGISTERED] for d in rec["disclosures"])
+    assert any(d == [GORO, UNREGISTERED, 0] for d in rec["disclosures"])
 
 
 # ---------------------------------------------------------------------------

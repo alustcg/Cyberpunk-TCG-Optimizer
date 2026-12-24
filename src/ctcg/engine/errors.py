@@ -76,8 +76,9 @@ class CoverageFailureError(EngineError):
     ever swallowed, scored or substituted.
 
     Carries the candidate identity (``candidate`` — the deck) and the
-    offending ``(card, state)`` pairs (``offending``), so the unevaluability
-    is attributable to the exact candidate and the exact unverified cards.
+    offending entries (``offending`` — each ``(card, state)`` or
+    ``(card, state, player)``), so the unevaluability is attributable to the
+    exact candidate and the exact unverified cards.
     Raised in the parent process after task aggregation (it never crosses
     the worker boundary), so a plain ``Exception`` payload is sufficient.
     """
@@ -85,7 +86,7 @@ class CoverageFailureError(EngineError):
     def __init__(self, candidate: "Deck", offending) -> None:
         self.candidate = candidate
         self.offending = list(offending)
-        cards = ", ".join(f"{card!r} ({state})" for card, state in self.offending)
+        cards = ", ".join(f"{d[0]!r} ({d[1]})" for d in self.offending)
         super().__init__(
             f"COVERAGE_FAILURE: candidate disclosed unverified target card(s): {cards}"
         )

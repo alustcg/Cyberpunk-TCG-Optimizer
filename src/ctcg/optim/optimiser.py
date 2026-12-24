@@ -114,11 +114,13 @@ def evaluate_task(task: tuple) -> dict:
         # exists ONLY when a coverage gate is in play — a gate-less task
         # returns exactly the historical five keys (test_ability_coverage.py).
         # Step 2 (COVERAGE_FAILURE): per-task attribution — only the
-        # (card, state) pairs appended while THIS task's matches ran, not the
-        # shared context's cumulative backlog (which spans every task in the
-        # process).  A candidate is un-evaluable only on the strength of its
-        # OWN disclosures.
-        result["disclosures"] = list(coverage_ctx.disclosures[n_before:])
+        # (card, state, player) triples appended while THIS task's matches
+        # ran, not the shared context's cumulative backlog (which spans every
+        # task in the process).  A candidate is un-evaluable only on the
+        # strength of its OWN disclosures (player 0); opponent (player 1)
+        # disclosures are retained in the context for reporting but never
+        # invalidate the candidate.
+        result["disclosures"] = [d for d in coverage_ctx.disclosures[n_before:] if d[2] == 0]
     return result
 
 
@@ -847,8 +849,10 @@ class Optimiser:
         if all(f is None for f in fit):
             # Step 2: an all-unevaluable generation is a typed HARD failure —
             # the run FAILS (never a silent skip, never a zero score).  Every
-            # candidate's identity and its offending (card, state) pairs ride
-            # on the exception so the failed run record lists them.
+            # candidate's identity and its offending (card, state, player)
+            # entries ride on the exception so the failed run record lists
+            # them (the filter to the candidate's OWN disclosures happened in
+            # ``evaluate_task`` — opponent disclosures never invalidate here).
             raise AllUnevaluableError(
                 [CoverageFailureError(cands[i], cand_disclosures[i])
                  for i in range(len(cands)) if fit[i] is None])
@@ -917,9 +921,7 @@ class Optimiser:
             # evaluation.  A failed run is still a run: record its identity and
             # the blocked play (card, state, missing behaviour), then re-raise
             # the ORIGINAL exception (same object — never swallowed, never
-            # downgraded).  Runs before pool shutdown; no partially completed
-            # record is ever handed to workers (the workers already terminated
-            # on this exception).
+            # downgraded).
             self._write_failed_record(exc)
             raise
         except AllUnevaluableError as exc:
@@ -932,8 +934,13 @@ class Optimiser:
             # downgraded to a score or a skipped generation).
             self._write_all_unevaluable_record(exc)
             raise
-        if self.pool:
-            self.pool.shutdown()
+        finally:
+            # Step 2 (Fix 2): guarantee pool shutdown on EVERY exit path —
+            # success, AllUnevaluableError, AbilityNotImplementedError, and
+            # any other propagated exception.  The finally block never masks
+            # the original exception (pool.shutdown() is a no-raise signal).
+            if self.pool:
+                self.pool.shutdown()
         return final
 
     def _write_failed_record(self, exc: AbilityNotImplementedError) -> None:
@@ -959,9 +966,10 @@ class Optimiser:
         hard-failed run — every candidate un-evaluable (COVERAGE_FAILURE).
 
         The failed record lists the generation, the identity of EVERY
-        unevaluable candidate (its deck) and the offending ``(card, state)``
-        pairs, and retains the casual disclosure backlog (``disclosures``) —
-        the S4 missing-card/coverage-frequency record is unchanged.  Re-raising
+        unevaluable candidate (its deck) and the offending entries (the
+        candidate's OWN ``(card, state, player)`` disclosures), and retains the
+        casual disclosure backlog (``disclosures`` — candidate AND opponent,
+        the S4 missing-card/coverage-frequency record) unchanged.  Re-raising
         is the caller's job (the original exception is never swallowed).
         """
         record = build_run_record(
