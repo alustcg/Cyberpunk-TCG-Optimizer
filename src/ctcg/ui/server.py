@@ -24,7 +24,7 @@ from ..agents import make_agent
 from ..cards import CardDB, Deck, load_cards, ram_limits, validate_deck
 from ..cards.deckgen import legal_pool, random_deck
 from ..cards.deckio import deck_from_dict, deck_to_dict
-from .trace import play_traced
+from .trace import ExplanationError, play_traced
 
 STATIC = Path(__file__).parent / "static"
 SAFE = re.compile(r"[^A-Za-z0-9 _.\-]")
@@ -316,6 +316,8 @@ def make_handler(app: App):
                 if u.path in routes:
                     return self._json(routes[u.path]())
                 self._json({"error": "not found"}, 404)
+            except ExplanationError as e:
+                self._json({"error": str(e)}, 500)                # a failed explanation is a server error, not a bad request
             except Exception as e:
                 self._json({"error": str(e)}, 400)
     return Handler

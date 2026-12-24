@@ -11,8 +11,13 @@ from pathlib import Path
 
 import pytest
 
+from ctcg.agents import GreedyAgent
+from ctcg.agents.common import WeightedEval
+from ctcg.engine import Game
+from ctcg.ui.describe import describe_action, snapshot
 from ctcg.ui.server import App, make_handler, safe_name
-from helpers import DATA
+from ctcg.ui.trace import ExplanationError, explain_scores
+from helpers import DATA, table
 
 
 @pytest.fixture()
@@ -155,3 +160,111 @@ def test_browser_smoke_test_if_node_and_jsdom_are_available(app, server):
                        env={**os.environ, "NODE_PATH": path}, timeout=280)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "ALL UI CHECKS PASSED" in r.stdout
+
+
+# ------------------------------------------------- explanation safety (Step 3)
+
+def test_explanation_runs_on_a_copy_and_preserves_the_live_game():
+    g = table(3, 0)
+    agent = GreedyAgent(seed=11)
+    acts = g.legal_actions()
+    assert len(acts) > 1
+    choice = agent.choose(g, acts)
+    before = (snapshot(g), g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate())
+    out = explain_scores(agent, g, acts[:20], choice, 4)
+    after = (snapshot(g), g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate())
+    assert before == after                                            # the live game and the agent's luck are untouched
+    assert 1 <= len(out) <= 8
+    assert all({"action", "score", "chosen"} <= set(s) and isinstance(s["score"], float) for s in out)
+    assert any(s["chosen"] for s in out) or len(out) == 8          # the pick is shown unless it fell outside the top 8
+    # and the scores are exactly what the agent's own scoring gives on an equal copy, from equal streams
+    ref = GreedyAgent(seed=11)
+    ref.rng.setstate(before[2])
+    ref.policy.rng.setstate(before[3])
+    expected = sorted(ref.score_actions(g.clone(), acts[:20]), key=lambda t: -t[0])[:8]
+    assert [(s["score"], s["action"]) for s in out] == [(round(float(s), 2), describe_action(g, a)) for s, a in expected]
+
+
+def test_explanation_burns_no_live_rng():
+    g = table(3, 0)
+    agent = GreedyAgent(seed=11, n_det=2)
+    acts = g.legal_actions()
+    choice = agent.choose(g, acts)
+    before = (g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate())
+    for frame in (0, 1, 2):                                           # several frames' worth of explanations
+        out = explain_scores(agent, g, acts[:20], choice, frame)
+        assert out
+    assert (g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate()) == before
+
+
+def test_explanation_failure_is_typed_and_recorded_on_the_frame(monkeypatch):
+    g = table(3, 0)
+    agent = GreedyAgent(seed=11)
+    acts = g.legal_actions()
+    choice = agent.choose(g, acts)
+    before = (snapshot(g), g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate())
+
+    def boom(self, game, p):
+        raise RuntimeError("injected evaluator failure")
+    monkeypatch.setattr(WeightedEval, "score", boom)
+    with pytest.raises(ExplanationError) as ei:
+        explain_scores(agent, g, acts[:20], choice, 7)
+    assert ei.value.frame_index == 7                                  # recorded against the frame being built
+    assert isinstance(ei.value.__cause__, RuntimeError)
+    assert "frame 7" in str(ei.value)
+    assert (snapshot(g), g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate()) == before
+
+
+def test_explanation_copy_failure_raises_instead_of_falling_back(monkeypatch):
+    g = table(3, 0)
+    agent = GreedyAgent(seed=11)
+    acts = g.legal_actions()
+    choice = agent.choose(g, acts)
+    before = (snapshot(g), agent.rng.getstate(), agent.policy.rng.getstate())
+
+    def no_clone(self):
+        raise RuntimeError("injected deepcopy failure")
+    monkeypatch.setattr(Game, "clone", no_clone)
+    with pytest.raises(ExplanationError) as ei:
+        explain_scores(agent, g, acts[:20], choice, 2)
+    assert ei.value.frame_index == 2
+    assert (snapshot(g), agent.rng.getstate(), agent.policy.rng.getstate()) == before
+
+
+def test_explanation_restores_rng_when_scoring_fails_midway(monkeypatch):
+    g = table(3, 0)
+    agent = GreedyAgent(seed=11, n_det=2)
+    acts = g.legal_actions()
+    choice = agent.choose(g, acts)
+    before = (g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate())
+    real = WeightedEval.score
+    calls = {"n": 0}
+
+    def flaky(self, game, p):
+        calls["n"] += 1
+        if calls["n"] >= 3:                                           # fail after some real scoring work
+            raise RuntimeError("injected mid-generation failure")
+        return real(self, game, p)
+    monkeypatch.setattr(WeightedEval, "score", flaky)
+    with pytest.raises(ExplanationError) as ei:
+        explain_scores(agent, g, acts[:20], choice, 3)
+    assert calls["n"] >= 3                                            # it really got partway through scoring
+    assert ei.value.frame_index == 3
+    assert (g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate()) == before
+
+
+def test_http_explanation_failure_returns_500(server, monkeypatch):
+    real = GreedyAgent.score_actions
+    calls = {"n": 0}
+
+    def flaky(self, game, actions, worlds=None):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("injected explanation failure")
+        return real(self, game, actions, worlds)
+    monkeypatch.setattr(GreedyAgent, "score_actions", flaky)
+    code, body = error_of(lambda: post(server, "/api/game/play",
+                                      {"deck0": "random:1", "deck1": "random:2", "agent0": "greedy",
+                                       "agent1": "random", "seed": 3, "explain": True}))
+    assert code == 500
+    assert "explanation failed on frame" in body["error"]
