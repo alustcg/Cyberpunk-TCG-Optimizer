@@ -148,10 +148,10 @@ class App:
 
     # ----------------------------------------------------------------- agents
     def agents(self) -> list[str]:
-        out = ["random", "greedy", "greedy:2", "mc:4:1:5"]
+        out = ["random", "greedy", "greedy:2", "mc:4:1:5", "abdw:2"]
         if self.models_dir.exists():
             for p in sorted(self.models_dir.glob("*.json")):
-                out += [f"greedy@{p}", f"mc:4:1:5@{p}"]
+                out += [f"greedy@{p}", f"mc:4:1:5@{p}", f"abdw:2@{p}"]
         return out
 
     # ------------------------------------------------------------------- game

@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from ctcg.agents import GreedyAgent
+from ctcg.agents import GreedyAgent, make_agent
 from ctcg.agents.common import WeightedEval
 from ctcg.engine import Game
 from ctcg.ui.describe import describe_action, snapshot
@@ -251,6 +252,41 @@ def test_explanation_restores_rng_when_scoring_fails_midway(monkeypatch):
     assert calls["n"] >= 3                                            # it really got partway through scoring
     assert ei.value.frame_index == 3
     assert (g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate()) == before
+
+
+# ---------------------------------------- explanation safety for the ABDW search (Step 4, C5)
+# The depth-2+ agent has its own explanation path (genuine search values). It must keep the same
+# guarantees as the greedy path (net-zero live game and RNG) and must never present the inherited
+# Greedy scores as if they were ABDW scores.
+
+def test_abdw_depth2_explanation_preserves_live_game_and_rng():
+    g = table(3, 0)
+    agent = make_agent("abdw:2", 11)
+    acts = g.legal_actions()
+    assert len(acts) > 1
+    choice = agent.choose(g, acts)
+    before = (snapshot(g), g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate())
+    out = explain_scores(agent, g, acts[:20], choice, 4)
+    after = (snapshot(g), g.rng.getstate(), agent.rng.getstate(), agent.policy.rng.getstate())
+    assert before == after                                            # the live game and the agent's luck are untouched
+    assert 1 <= len(out) <= 8
+    assert all({"action", "score", "chosen"} <= set(s) and isinstance(s["score"], float) for s in out)
+    assert any(s["chosen"] for s in out) or len(out) == 8
+
+
+def test_abdw_depth2_explanation_is_genuine_search_not_inherited_greedy(monkeypatch):
+    g = table(3, 0)
+    agent = make_agent("abdw:2", 11)
+    acts = g.legal_actions()
+    assert len(acts) > 1
+    sentinel = -987654.0
+
+    def sentinel_score(self, game, actions, worlds=None):
+        return [(sentinel, a) for a in actions]                       # if the depth-2 path routed through
+    monkeypatch.setattr(GreedyAgent, "score_actions", sentinel_score)  # the inherited Greedy scorer, we'd see this
+    out = agent.score_actions(g.clone(), acts)
+    assert out and all(s != sentinel for s, _ in out), "depth-2 ABDW scores leaked the inherited Greedy scorer"
+    assert all(math.isfinite(s) for s, _ in out), "ABDW depth-2 explanation scores must be genuine finite search values"
 
 
 def test_http_explanation_failure_returns_500(server, monkeypatch):
