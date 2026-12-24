@@ -1,0 +1,79 @@
+{
+ "manifest_version": 1,
+ "event": {
+  "name": "competitive_holdout_v1",
+  "year": null,
+  "city": null,
+  "provenance": "Reserved competitive holdout pool (Milestone 3, Package 2, Step 1).  No decks are assigned yet; it is populated only by explicit user decision, after development work is complete.  Until then it is empty by construction."
+ },
+ "pool": {
+  "directory": "training_data/competitive_holdout_v1",
+  "relative_to": "the card-database directory (the four CSVs)"
+ },
+ "holdout_status": "competitive_holdout",
+ "holdout_note": "Competitive holdout pool.  Excluded from optimiser seeds, benchmarks, training, tuning and benchmark-driven selection for the duration of the project; it is used for competitive evaluation only.  The optimiser must not see these decks through any other pathway.",
+ "used": false,
+ "ruleset": {
+  "file": "rulesets/ruleset_versions.json",
+  "sha256": "eb122866a8dd5021866000ce0640d34043aea3bc7c0aa6e2df96ae94d945286d",
+  "ruleset_id": "current-ruleset",
+  "version": "current",
+  "effective_date": "2026-12-10",
+  "source_document": "docs/RULES_SPEC.md",
+  "verification_status": "unverified",
+  "note": "The record is fixture-labelled ('unverified') by the versioning subsystem; it identifies the ruleset text the engine and the structural deck rules below were implemented from.  This manifest does not assert any official ruleset version publication."
+ },
+ "card_database": [
+  {
+   "file": "Gear.csv",
+   "sha256": "9b5750dc56d373365b9822dd4ba04f50a78c51d5416707756a9a54a96fb19421",
+   "cards": 17
+  },
+  {
+   "file": "Legend.csv",
+   "sha256": "709476dd63579631434158f33ef1ed539aafdd4b54b36b77e3f39e36df9b9b88",
+   "cards": 26
+  },
+  {
+   "file": "Program.csv",
+   "sha256": "c7fef27a8a71a24a3d9d3c0de12374a177dd544156a0b2d74e55a7b2ed503a8a",
+   "cards": 34
+  },
+  {
+   "file": "Unit.csv",
+   "sha256": "b30f8437c21bd12cd630a977231a94b72f806b99b1ebc484eec923609b363854",
+   "cards": 73
+  }
+ ],
+ "structural_rules": {
+  "legends": 3,
+  "main_min": 40,
+  "main_max": 50,
+  "sideboard_max": 7,
+  "max_copies": 3,
+  "source": "Tournament Rules App. D.1 / 2.1.3 / 3.4.4 and Comprehensive Rules 3.20 (enforced by ctcg.cards.validate_deck)"
+ },
+ "decks": [],
+ "pool_stats": {
+  "decks": 0,
+  "format_a": 0,
+  "format_b": 0,
+  "distinct_cards_non_legend": 0,
+  "distinct_legends": 0,
+  "main_sizes": {},
+  "sideboard_sizes": {},
+  "resolution_totals": {}
+ },
+ "known_anomalies": [],
+ "importer": {
+  "module": "hand-authored (Milestone 3, Package 2, Step 1)",
+  "resolution_ladder": [
+   "exact",
+   "exact2",
+   "canon"
+  ],
+  "policy": "typed errors (DeckFormatError / UnresolvedCardError); no fuzzy matching, no silent repair; originals read in place and never rewritten"
+ },
+ "created": "2026-12-24",
+ "created_by": "Milestone 3, Package 2, Step 1 — manual manifest: build_pool_manifest requires a non-empty pool and cannot emit this one."
+}

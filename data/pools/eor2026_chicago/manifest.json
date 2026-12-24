@@ -10,8 +10,8 @@
   "directory": "training_data/eor2026/chicago",
   "relative_to": "the card-database directory (the four CSVs)"
  },
- "holdout_status": "independent",
- "holdout_note": "Independent holdout pool.  Excluded from optimiser seeds, benchmarks, training, tuning and benchmark-driven selection during Milestone 3 Package 1; it is used for evaluation only.  The optimiser must not see these decks through any other pathway.",
+ "holdout_status": "development_benchmark",
+ "holdout_note": "Development benchmark pool.  The optimiser may use these decks as seeds, benchmarks and tuning input during Milestone 3; they are NOT reserved for competitive evaluation.  Final competitive claims must be made against a competitive_holdout pool.",
  "ruleset": {
   "file": "rulesets/ruleset_versions.json",
   "sha256": "eb122866a8dd5021866000ce0640d34043aea3bc7c0aa6e2df96ae94d945286d",

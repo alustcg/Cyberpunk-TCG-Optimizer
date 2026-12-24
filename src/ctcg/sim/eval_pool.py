@@ -18,9 +18,14 @@ Three passes (each a separate set of matches):
             cross-deck: in same-deck play every matchup delta is exactly zero (the only deck
              holding a card IS that deck), so ``TableSideboard`` can never swap.
 
-Holdout integrity: the pool is an **independent** holdout.  These results are
-evidence *about the agents*, never about the optimiser — the optimiser must not
-see these decks through any pathway.  The manifest is verified (hashes,
+Pool integrity: the pool status vocabulary is two-valued —
+``development_benchmark`` (the optimiser may learn from the pool) or
+``competitive_holdout`` (the pool is reserved for competitive evaluation and
+must never inform development).  This harness declares its intended usage
+(``--usage``, default ``development``) and the two-direction vocabulary gate
+refuses any run whose declared usage does not match the pool's manifest status
+(a development run never on a ``competitive_holdout`` pool, a competitive run
+never on a ``development_benchmark`` pool).  The manifest is verified (hashes,
 composition, legality, statistics) before any match is played, and every match
 record carries the manifest path, SHA-256, holdout status and ruleset identity.
 
@@ -48,7 +53,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from ..cards import CardDB, Deck, load_cards
-from ..cards.textdeck import load_pool, verify_pool_manifest
+from ..cards.textdeck import check_pool_usage, load_pool, verify_pool_manifest
 from ..optim.matchup import MatchupTable
 from .tournament import wilson
 
@@ -266,6 +271,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--manifest", default=None, help="pool manifest (default: data/pools/eor2026_chicago/manifest.json)")
     ap.add_argument("--model", default=None, help="model file for the two @-agents (default: data/models/value_v4.json)")
     ap.add_argument("--reference", default="greedy", help="fixed reference agent spec (default: greedy)")
+    ap.add_argument("--usage", choices=["development", "competitive"], default="development",
+                    help="declared use of the pool (default: development) — must match the "
+                         "manifest's holdout_status vocabulary or the run is refused")
     ap.add_argument("--passes", nargs="+", default=list(PASSES), choices=list(PASSES))
     ap.add_argument("--decks", type=int, default=None, help="evaluate only the first N pool decks (smoke runs)")
     ap.add_argument("--repeats", type=int, default=3, help="matches per (agent, pair, seat) (default: 3)")
@@ -300,6 +308,12 @@ def main(argv: list[str] | None = None) -> None:
     problems = verify_pool_manifest(manifest_path, data_dir, pool_dir)
     if problems:
         raise SystemExit("pool manifest verification FAILED (holdout integrity gate):\n  " + "\n  ".join(problems))
+    # -- two-direction vocabulary gate (M3-P2 Step 1): declared usage must match
+    #    the pool's status; a mismatch (incl. the retired "independent" label)
+    #    is a hard error, never silently reclassified.
+    usage_problems = check_pool_usage(manifest, a.usage)
+    if usage_problems:
+        raise SystemExit("pool status vocabulary gate FAILED:\n  " + "\n  ".join(usage_problems))
 
     agents = [s.replace("MODEL", model) for s in BASE_AGENTS]
     manifest_block = {
@@ -307,6 +321,7 @@ def main(argv: list[str] | None = None) -> None:
         "sha256": _sha256(manifest_path),
         "event": manifest["event"]["name"],
         "holdout_status": manifest["holdout_status"],
+        "usage_mode": a.usage,
         "ruleset_id": manifest["ruleset"]["ruleset_id"],
         "ruleset_version": manifest["ruleset"]["version"],
     }

@@ -341,12 +341,24 @@ DEFAULT_PROVENANCE = (
     "never renamed, copied or rewritten by the importer."
 )
 
-HOLDOUT_STATUS = "independent"
+#: Two-value pool-status vocabulary (Milestone 3, Package 2, Step 1).
+#:
+#: ``development_benchmark`` — the pool is a development asset: it may be used for
+#: optimiser seeds, benchmarks, training, tuning and benchmark-driven selection.
+#: ``competitive_holdout`` — the pool is reserved for competitive evaluation only and
+#: must never inform development through any other pathway.
+DEVELOPMENT_BENCHMARK = "development_benchmark"
+COMPETITIVE_HOLDOUT = "competitive_holdout"
+POOL_STATUSES = (DEVELOPMENT_BENCHMARK, COMPETITIVE_HOLDOUT)
 
-HOLDOUT_NOTE = (
-    "Independent holdout pool.  Excluded from optimiser seeds, benchmarks, training, "
-    "tuning and benchmark-driven selection during Milestone 3 Package 1; it is used for "
-    "evaluation only.  The optimiser must not see these decks through any other pathway."
+#: The two usage modes a run may declare against a pool (the vocabulary gate).
+POOL_USAGE_MODES = ("development", "competitive")
+
+DEVELOPMENT_BENCHMARK_NOTE = (
+    "Development benchmark pool.  The optimiser may use these decks as seeds, "
+    "benchmarks and tuning input during Milestone 3; they are NOT reserved for "
+    "competitive evaluation.  Final competitive claims must be made against a "
+    "competitive_holdout pool."
 )
 
 
@@ -464,8 +476,8 @@ def build_pool_manifest(pool_dir: str | Path, data_dir: str | Path, *,
             "provenance": provenance,
         },
         "pool": {"directory": pool_rel, "relative_to": "the card-database directory (the four CSVs)"},
-        "holdout_status": HOLDOUT_STATUS,
-        "holdout_note": HOLDOUT_NOTE,
+        "holdout_status": DEVELOPMENT_BENCHMARK,
+        "holdout_note": DEVELOPMENT_BENCHMARK_NOTE,
         "ruleset": _ruleset_block(data_dir),
         "card_database": card_db,
         "structural_rules": {
@@ -513,28 +525,42 @@ def write_pool_manifest(manifest: dict, out_path: str | Path) -> Path:
     return out
 
 
-def verify_pool_manifest(manifest_path: str | Path, data_dir: str | Path,
-                         pool_dir: str | Path | None = None) -> list[str]:
-    """Re-derive every claim in the manifest from the files on disk.
+def _manifest_pool_dir(manifest: dict, data_dir: Path,
+                       pool_dir: str | Path | None) -> Path:
+    """The pool directory for a verification pass: the explicit override, else the
+    location recorded in the manifest itself (relative to the data directory)."""
+    if pool_dir:
+        return Path(pool_dir)
+    return data_dir / manifest.get("pool", {}).get("directory", "")
 
-    Returns a list of human-readable mismatches; an empty list means the manifest is
-    fully reproducible (file hashes, CSV hashes, composition, sizes, legality,
-    resolution statistics and holdout status all match).  The pool directory defaults
-    to the location recorded in the manifest itself (relative to the data directory).
+
+def verify_pool_metadata(manifest_path: str | Path, data_dir: str | Path,
+                         pool_dir: str | Path | None = None) -> list[str]:
+    """Verify the manifest's metadata WITHOUT reading any deck bytes.
+
+    Checks the manifest JSON structure: the pool status vocabulary, the
+    card-database file hashes, the ruleset-version file hash, and the deck
+    *filename set* (a directory listing only).  This path never calls
+    ``load_cards`` or ``parse_deck_file`` — it must stay fast, safe on large
+    pools, and usable before any deck could be parsed.
+
+    Returns a list of human-readable mismatches; an empty list means the
+    metadata is verified.  The pool directory defaults to the location recorded
+    in the manifest itself (relative to the data directory).
     """
     manifest_path = Path(manifest_path)
     data_dir = Path(data_dir)
-    problems: list[str] = []
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    pool_dir = Path(pool_dir) if pool_dir else data_dir / manifest.get("pool", {}).get("directory", "")
+    pool_dir = _manifest_pool_dir(manifest, data_dir, pool_dir)
     if not pool_dir.is_dir():
         return [f"pool directory not found: {pool_dir}"]
 
-    if manifest.get("holdout_status") != HOLDOUT_STATUS:
-        problems.append(f"holdout_status is {manifest.get('holdout_status')!r}, expected {HOLDOUT_STATUS!r}")
+    problems: list[str] = []
+    status = manifest.get("holdout_status")
+    if status not in POOL_STATUSES:
+        problems.append(
+            f"holdout_status is {status!r}; expected one of {list(POOL_STATUSES)!r}")
 
-    from .loader import load_cards
-    db = load_cards(data_dir)
     for entry in manifest.get("card_database", []):
         path = data_dir / entry["file"]
         if not path.is_file() or _sha256_file(path) != entry["sha256"]:
@@ -544,12 +570,38 @@ def verify_pool_manifest(manifest_path: str | Path, data_dir: str | Path,
     if not rp.is_file() or _sha256_file(rp) != manifest.get("ruleset", {}).get("sha256"):
         problems.append("ruleset-version file hash mismatch or missing")
 
-    files = {p.name: p for p in pool_dir.iterdir() if p.is_file()}
+    files = {p.name for p in pool_dir.iterdir() if p.is_file()}
     entries = manifest.get("decks", [])
     if set(files) != {e["filename"] for e in entries}:
         problems.append(f"deck file set mismatch: pool has {sorted(files)}, manifest has "
                         f"{sorted(e['filename'] for e in entries)}")
-    for e in entries:
+    return problems
+
+
+def verify_pool_manifest_content(manifest_path: str | Path, data_dir: str | Path,
+                                 pool_dir: str | Path | None = None) -> list[str]:
+    """Verify the manifest's per-deck claims by reading and parsing every deck.
+
+    Recomputes each deck's SHA-256, parses it through the strict ladder, and
+    checks format, main/sideboard composition, sizes, resolution statistics and
+    legality against the manifest entry.  Use :func:`verify_pool_metadata` for
+    the cheap structural checks; this is the byte-reading half.
+
+    Returns a list of human-readable mismatches; an empty list means every
+    deck's content claims reproduce.
+    """
+    manifest_path = Path(manifest_path)
+    data_dir = Path(data_dir)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    pool_dir = _manifest_pool_dir(manifest, data_dir, pool_dir)
+    if not pool_dir.is_dir():
+        return [f"pool directory not found: {pool_dir}"]
+
+    from .loader import load_cards
+    db = load_cards(data_dir)
+    files = {p.name: p for p in pool_dir.iterdir() if p.is_file()}
+    problems: list[str] = []
+    for e in manifest.get("decks", []):
         name = e["filename"]
         if name not in files:
             continue
@@ -580,6 +632,44 @@ def verify_pool_manifest(manifest_path: str | Path, data_dir: str | Path,
             problems.append(f"{name}: legality differs from manifest")
 
     return problems
+
+
+def verify_pool_manifest(manifest_path: str | Path, data_dir: str | Path,
+                         pool_dir: str | Path | None = None) -> list[str]:
+    """Full manifest verification: metadata (no deck reads) plus per-deck content.
+
+    Composition wrapper for existing callers (CLI ``verify``, pool evaluation);
+    the two halves are exposed separately as :func:`verify_pool_metadata` and
+    :func:`verify_pool_manifest_content`.  Returns a list of human-readable
+    mismatches; an empty list means the manifest is fully reproducible.
+    """
+    problems = verify_pool_metadata(manifest_path, data_dir, pool_dir=pool_dir)
+    if problems and problems[0].startswith("pool directory not found"):
+        return problems  # the content half could not even find the pool
+    return problems + verify_pool_manifest_content(manifest_path, data_dir, pool_dir=pool_dir)
+
+
+def check_pool_usage(manifest: dict, mode: str) -> list[str]:
+    """Two-direction pool-status vocabulary gate (Milestone 3, Package 2, Step 1).
+
+    ``mode`` is the run's intended use of the pool:
+
+    * ``"development"`` — tuning, benchmarking or training: the pool must be
+      a ``development_benchmark`` pool.
+    * ``"competitive"`` — competitive evaluation: the pool must be a
+      ``competitive_holdout`` pool.
+
+    Any mismatch — including the retired ``"independent"`` label — is a hard
+    error, never silently repaired or reclassified.
+    """
+    if mode not in POOL_USAGE_MODES:
+        return [f"unknown pool usage mode {mode!r}; expected one of {list(POOL_USAGE_MODES)!r}"]
+    expected = DEVELOPMENT_BENCHMARK if mode == "development" else COMPETITIVE_HOLDOUT
+    status = manifest.get("holdout_status") if isinstance(manifest, dict) else None
+    if status != expected:
+        return [f"pool status {status!r} cannot be used for {mode!r} runs; "
+                f"a {mode!r} run requires holdout_status {expected!r}"]
+    return []
 
 
 # ---------------------------------------------------------------------------

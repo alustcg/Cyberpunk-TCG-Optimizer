@@ -50,6 +50,7 @@ from ..cards import load_cards
 from ..cards.deckio import deck_to_dict
 from ..cards.deckgen import random_deck
 from ..cards.loader import FILES
+from ..cards.textdeck import POOL_STATUSES
 from ..versioning.policy import LegalityList, load_policy_file
 from ..versioning.ruleset import RulesetRegistry, load_ruleset_file
 
@@ -162,6 +163,12 @@ class RunContext:
     opponent_sets: dict
     python_hash_seed: str | None
     stamp: str
+    #: Pool provenance (Milestone 3, Package 2, Step 1): the pool a run is
+    #: evaluated against and its manifest status vocabulary
+    #: (``development_benchmark`` / ``competitive_holdout``).  Provenance
+    #: metadata only — deliberately NOT part of the run stamp.
+    pool_name: str | None = None
+    pool_status: str | None = None
 
     def to_dict(self) -> dict:
         return dataclasses.asdict(self)
@@ -437,6 +444,8 @@ def build_run_record(ctx: RunContext, evaluation: dict | None = None,
         "config": ctx.config,
         "opponent_sets": ctx.opponent_sets,
         "python_hash_seed": ctx.python_hash_seed,
+        "pool_name": ctx.pool_name,
+        "pool_status": ctx.pool_status,
         "evaluation": evaluation,
         "disclosures": [list(d) for d in disclosures],
         "failure": failure,
@@ -475,6 +484,19 @@ def validate_run_record(record) -> None:
     ed = record["evaluation_date"]
     if not isinstance(ed, str) or not _ISO_DATE_RE.match(ed):
         raise RunRecordValidationError(f"evaluation_date must be an ISO date (got {ed!r})")
+
+    # Pool provenance (Milestone 3, Package 2, Step 1): additive, optional
+    # fields — historical records read missing ones as null.  When present,
+    # pool_status must sit in the two-value vocabulary; never silently repaired.
+    if "pool_status" in record and record["pool_status"] is not None \
+            and record["pool_status"] not in POOL_STATUSES:
+        raise RunRecordValidationError(
+            f"pool_status must be one of {list(POOL_STATUSES)!r} or null "
+            f"(got {record['pool_status']!r})")
+    if "pool_name" in record and record["pool_name"] is not None \
+            and not isinstance(record["pool_name"], str):
+        raise RunRecordValidationError(
+            f"pool_name must be a string or null (got {record['pool_name']!r})")
 
     for block_name in ("ruleset", "legality_policy"):
         block = record[block_name]

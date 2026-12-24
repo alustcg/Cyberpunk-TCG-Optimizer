@@ -252,7 +252,7 @@ def test_pool_loader_sorts_and_skips_nothing(synth_db, db, pool_decks):
 # -------------------------------------------------------------------- manifest
 def test_manifest_builds_and_verifies(db, tmp_path):
     manifest = build_pool_manifest(POOL, DATA)
-    assert manifest["holdout_status"] == "independent"
+    assert manifest["holdout_status"] == "development_benchmark"
     assert manifest["pool_stats"]["decks"] == 27
     assert manifest["pool_stats"]["format_a"] == 20
     assert manifest["pool_stats"]["format_b"] == 7
