@@ -28,6 +28,21 @@ The finished application should allow the user to:
 
 **The application is intended for AI-versus-AI simulation and competitive deck optimization. A human-versus-AI or human-play mode is not required.**
 
+## Status of this document
+
+This brief is a living document. It records the full set of requirements for the project, and it now also records the implementation status of those requirements as of **2026-12-25**, after delivery of **Step 5 (Milestone 3)** — the measured sideboarding package (`SideboardPlanner` + reference suite) and the Ryan Miles filename correction — committed as `97bfcbe` (`97bfcbef7333b2570019a7a13286257e488cc2c1`).
+
+Every original requirement, section, decision and detail in this brief remains in force. Status annotations explain where an area stands; they do not replace, summarise away or rescind any requirement. Where a decision has been superseded, the superseded decision is explained and preserved, not erased.
+
+The following status labels are used throughout this brief and in the final status summary (Section 20):
+
+- **IMPLEMENTED AND VERIFIED** — the feature exists in code, is covered by passing tests, and has been verified against the committed state (commit hash, test counts and verification dates are recorded where relevant).
+- **DESIGNED AND APPROVED — NOT YET IMPLEMENTED** — the design has been agreed and is specified in this brief, but no code implements it yet. It remains a requirement of the finished product.
+- **PLANNED** — the area is intended for a future milestone and is not yet part of an approved design package.
+- **KNOWN LIMITATION** — a conscious, documented gap or debt in the current implementation, with its intended remediation noted.
+
+No area is labelled IMPLEMENTED AND VERIFIED on the basis of commit messages, test names or plan documents alone; each such label in this brief is supported by code, test evidence and (where applicable) a named commit. Details that could not be verified at the time of writing are marked "requires verification".
+
 ---
 
 # 2. Accurate Game Rules and Simulation Engine
@@ -540,6 +555,76 @@ Requirements:
 
 JSON may be used internally, but the human-readable simulator-compatible format is the canonical user-facing interchange format.
 
+## 4.1 Import purposes, pool classification, provenance and review workflow
+
+Three separate concepts must be kept distinct in the finished product; none of them may stand in for another:
+
+**A. Import purpose.** Every imported deck must support an explicit import purpose, and a single deck may serve more than one purpose when the user explicitly selects it:
+
+1. **User-created deck for optimisation** — the user's own deck, imported for building, optimization, comparison and sideboarding.
+2. **Competitive reference deck for strategic learning** — tournament and organised-play deck lists imported as development and learning data: seeds, benchmarks and tuning input for the optimizer.
+3. **Both purposes simultaneously** — a deck that is both the user's own optimisation target and a competitive reference deck for strategic learning. This is an explicit selection, not a default; the system must preserve both roles for the one deck.
+
+Import purpose is a property of the deck record as imported, and is separate from the pool classification below: a deck imported for strategic learning can sit in a development-benchmark pool, while a user-created deck imported for optimisation can sit in no pool at all.
+
+**B. Pool classification.** Pool classification is a separate axis from import purpose. Classifications include:
+
+- Development benchmark (seeds, benchmarks and tuning input during development — the EOR 2026 Chicago pool, §4.2).
+- Competitive learning pool (reference decks used for strategic learning).
+- Independent validation / holdout pool (deck lists reserved for final competitive evaluation and claims).
+- Other explicitly defined classifications where appropriate.
+
+The EOR 2026 Chicago pool is a development benchmark and a learning source, and is **not** an independent holdout (§4.2). Any future independent holdout pool must remain genuinely separate from the development and learning pools, and must be untouched by development, training, tuning or architecture decisions.
+
+**C. Ownership.** Ownership and control of an imported deck is independent of both its import purpose and its pool classification; the governing rule is stated under "Ownership versus pool membership" below.
+
+**Status of the purpose and pool machinery: DESIGNED AND APPROVED — NOT YET IMPLEMENTED.** Pool-level usage modes are declared in code (`POOL_USAGE_MODES = ("development", "competitive")` in `src/ctcg/cards/textdeck.py`, line 355), and the Chicago pool's manifest records its classification (§4.2). However, as of 2026-12-25 there is no per-deck review workflow in the repository: a repo-wide search found no implementation of a `PENDING_REVIEW` state. The workflow below is therefore a design requirement, not a present feature.
+
+Every imported deck pool must record its provenance: where the list came from, the event or format, the date, and whether its authenticity has been confirmed by the user. Provenance is a property of the pool as imported, not of individual decks in isolation.
+
+**Provenance of the EOR 2026 Chicago pool — IMPLEMENTED AND VERIFIED:** `data/pools/eor2026_chicago/manifest.json` records `event.provenance` identifying these decks as genuine EOR 2026 Chicago submissions, user-confirmed, with the original files immutable. Verified against the committed state at `97bfcbe` on 2026-12-25.
+
+**PENDING_REVIEW workflow (DESIGNED AND APPROVED — NOT YET IMPLEMENTED):**
+
+- Imported decks whose card identity cannot be resolved, whose provenance has not been confirmed, or whose internal consistency (header versus legends, sideboard convention) cannot be validated must be marked **PENDING_REVIEW**.
+- A PENDING_REVIEW deck must not be used in competitive claims, and must not be used as optimizer seed material until a review pass resolves it.
+- Resolving a PENDING_REVIEW deck must record what was reviewed, what changed, and when.
+- As of 2026-12-25, no code in the repository implements a PENDING_REVIEW state (repo-wide search found no matches); the mechanism above is a requirement of the finished product, not a present feature.
+
+**Ownership versus pool membership (DESIGNED AND APPROVED — NOT YET IMPLEMENTED):**
+
+- A deck file being present on the user's machine (owned or imported) is not the same thing as that deck being a member of a classified pool.
+- Removing a deck from a development or competitive learning pool must not automatically delete the original user-owned deck file, and must not remove that deck's eligibility for optimisation.
+- Pool membership (development versus competitive holdout) — not file ownership — determines which performance claims a deck may support.
+- A deck may be owned and locally importable without ever being a member of either pool.
+
+## 4.2 Deck pool classification — EOR 2026 Chicago
+
+**Status: IMPLEMENTED AND VERIFIED** (recorded in the pool manifest and suite data; verified against the committed state at `97bfcbe` on 2026-12-25).
+
+The EOR 2026 Chicago pool — 27 imported deck files covering 18 legend-trio keys — is classified as a **development benchmark pool** and is explicitly **not** an independent competitive holdout:
+
+- `data/pools/eor2026_chicago/manifest.json` records `holdout_status: development_benchmark`.
+- The manifest's `holdout_note` (the `DEVELOPMENT_BENCHMARK_NOTE` constant at `src/ctcg/cards/textdeck.py`, line 357) states that the optimiser may use these decks as seeds, benchmarks and tuning input during Milestone 3; they are **not** reserved for competitive evaluation, and final competitive claims must be made against a `competitive_holdout` pool.
+- `event.provenance` records that the submissions are genuine EOR 2026 Chicago lists, user-confirmed, with the original files immutable.
+- The suite identity that carries this provenance is verified in code: `ReferenceSuite.verify_identity()` re-hashes the suite's 12 pinned files against their stored SHA-256 hashes and passes for all 18 keys (verified directly on 2026-12-25), and the Step 5 planner's report carries the suite provenance (test: `test_planner_report_carries_suite_provenance`, passing at delivery).
+
+Consequences for the finished product:
+
+- Any win-rate, sideboard or synergy claim derived from the Chicago pool is a development-benchmark claim and must be labelled as such in reports.
+- An independent validation / holdout pool (concept B in §4.1) remains a requirement of the finished product; no such pool is supplied by any data in the repository as of 2026-12-25, and any future such pool must remain genuinely separate and untouched by development, training, tuning or architecture decisions.
+
+## 4.3 Imported deck record — Ryan Miles filename correction (EOR 2026 Chicago)
+
+**Status: IMPLEMENTED AND VERIFIED** (verified on-disk on 2026-12-25; the filename correction is part of Step 5, commit `97bfcbe`).
+
+- The EOR 2026 Chicago pool originally contained a deck file whose filename lacked the `# ` prefix carried by the other 26 files. This was recorded as pool anomaly **A2** in `data/pools/eor2026_chicago/manifest.json` and in the importer's `known_anomalies` table in `src/ctcg/cards/textdeck.py`.
+- Step 5 corrected the on-disk filename to **`# B B G - Ryan Miles.deck`**. The file contents are byte-for-byte unchanged: SHA-256 `b12a968b218e53029864910a145ffbe7f28afb159c39ad87d0783d09c93db4ff` (re-verified against the on-disk file on 2026-12-25).
+- The `.deck` file remains excluded from version control by the `.gitignore` rule `*.deck` and is therefore local-only; it is **not** part of any commit, including `97bfcbe`. What Step 5 committed for this deck is the suite and manifest record that references the corrected filename.
+- All 18 suite keys resolve, and the reference suite's `verify_identity()` passes (verified directly on 2026-12-25).
+
+**KNOWN LIMITATION:** the A2 anomaly description at `src/ctcg/cards/textdeck.py` line 504 (the `known_anomalies` table) and the corresponding manifest entry still describe the file as lacking the `# ` prefix — that is, the anomaly record is stale relative to the corrected on-disk filename. This was intentionally left untouched in Step 5. Re-baselining the anomaly record (`textdeck.py` + manifest) is a deferred, approval-gated item and is tracked here as a known limitation, not a silent change.
+
 ---
 
 # 5. Automatic Deck Generation
@@ -839,6 +924,19 @@ Training data and learned models must be associated with the ruleset and card-te
 
 When relevant mechanics change, the system must assess whether existing training data and models remain applicable or require retraining, fine-tuning or validation.
 
+## Reversible learning and retraction
+
+Learned data must be reversible without destroying the record of what was learned.
+
+When a training-data batch, a learned model, or a derived strategic finding must be withdrawn — for example because it was generated under the wrong ruleset or card-text version, or because evaluation data leaked into training — the system must:
+
+- Move the affected record to **RETRACTION_PENDING** rather than deleting it, so that the withdrawal is explicit and auditable.
+- Release a RETRACTION_PENDING record to final retraction only after an audit pass has confirmed the reason and recorded the decision.
+- Leave a permanent **audit tombstone** for every retracted record: what was retracted, when, by whom or by which process, why, and what depended on it. A tombstone must never be deleted or overwritten.
+- Distinguish retraction of a record from deletion of a file: file deletion is a storage action, retraction is a knowledge action, and the two must not be conflated.
+
+**Status: PLANNED.** As of 2026-12-25, no code in the repository implements RETRACTION_PENDING or an audit-tombstone mechanism (a repo-wide search found no implementation matches); this is a design requirement for the finished product, not a present feature.
+
 ## Agent comparison
 
 The application must allow the agents to compete against one another and produce comparative performance reports.
@@ -954,6 +1052,40 @@ Report win-rate differences and confidence intervals.
 
 Do not confuse a sideboard-enabled result with evidence that the sideboard itself caused the improvement unless the comparison isolates that variable.
 
+## 10.6 Measured sideboarding — Step 5 (Milestone 3) architecture
+
+**Status: IMPLEMENTED AND VERIFIED.** Delivered in Step 5 (Milestone 3) as commit `97bfcbe` (`97bfcbef7333b2570019a7a13286257e488cc2c1`, parent `0179cf05557a2fad352af635c642cc548970fe4c`); 12 files changed (+1,326/−22). Full test suite at delivery: 950 collected — 948 passed, 2 skipped, 0 failed, exit 0 (run 2026-12-24). Every code fact below was verified directly against the committed sources on 2026-12-25. This section extends the §10 requirements above; it does not replace any of them.
+
+### Sideboarding policy classes (`src/ctcg/optim/matchup.py`)
+
+- **NoSideboard** — never swaps; always plays the registered main deck. Its `pick_first` implements Tournament Rule 3.4.1 for a player with no strategy. Behaviour is identical for BO1 and for every BO3 game.
+- **TableSideboard** — matchup-table-driven sideboarding. `MatchupTable` tracks per-card statistics against opponent legends using `card||legend` keys with a prior of 12.0 (`prior=12.0`), and supports `add_side`, `add_game`, `delta`, `score`, `to_dict`, `from_dict`. **A TableSideboard must never silently fall back to FastSideboard:** when the table has no usable data for a matchup, the decision must be explicit (no-swap, or an explicit error), not an implicit substitution of the heuristic policy.
+- **FastSideboard** — a fast heuristic policy for use when measured data is unavailable. It is a distinct, explicitly-selected policy, never a silent fallback.
+
+### Measured SideboardPlanner (`src/ctcg/optim/sideboard_plan.py`)
+
+- A **Move** is a frozen dataclass (`card`, `to`, `copies`, `order=True`) with direction constants `TO_SIDE="side"` and `TO_MAIN="main"`.
+- **`_enumerate_moves`** enumerates the full space of legal single moves deterministically, bounded by zone sizes: main deck 40–50 cards (Rule 3.4.4, via `MAIN_MAX`) and sideboard 0–7 cards (via `SIDEBOARD_MAX`).
+- **`apply_move`** returns a new `Deck` (the input is not mutated) and asserts Rule 3.4.4 zone legality of the result — unreachable for moves produced by `_enumerate_moves`, whose exhaustiveness is the guarantee.
+- **Probe:** for each enumerated candidate move, the planner runs paired BO1 simulations — greedy versus greedy, `HAND_EVAL` evaluation, opponent policy `NoSideboard` — for **both seats**, using deterministic per-seat seeds derived from the suite key index and seat (disjoint seed bands per seat; verified by `test_seed_formula_and_disjoint_bands`), measuring each candidate against the unmodified-deck baseline. A probe consumes `2 + 2 × (number of candidates)` games.
+- **Selection** is partial-exclusion then ordering: every candidate below the gain gate (default 0.5) is dropped; survivors are ranked by measured gain descending, then canonical move order ascending. If nothing survives the gate, the planner reports NO_IMPROVEMENT and keeps the deck unchanged rather than forcing a move (`test_planner_no_improvement_keeps_deck_and_reports_none`).
+- **Budget:** the planner takes an explicit game budget. Exhausting the budget is **fail-loud**: it raises `SideboardBudgetError` (defined in `src/ctcg/optim/__init__.py`, imported by `sideboard_plan.py`) rather than returning a partial or best-effort plan (`test_planner_budget_exhaustion_raises_explicitly`, `test_scripted_rng_fail_loud_exhaustion`). A candidate set with no legal swaps consumes zero games (`test_planner_no_legal_swaps_consumes_zero_games`).
+- **Round 2:** a second planning round is **opt-in only**; the default is a single round (`test_planner_round2_default_off_single_round`, `test_planner_round2_opt_in_second_round_runs_on_updated_deck`). The `max_moves` parameter is a source-compatibility limit, not a claim of optimality (`test_planner_max_moves_is_source_compatibility_only`).
+- **Provenance and identity:** the planner's report carries the reference-suite provenance (suite id, version, canonical rule; `test_planner_report_carries_suite_provenance`), and the planner **refuses to plan on a stale or changed suite identity** (`test_planner_refuses_to_plan_on_stale_identity`).
+
+### Reference suite (`src/ctcg/optim/reference_suite.py`, `data/pools/eor2026_chicago/reference_suite_v1.json`)
+
+- **`key_from_legends`:** a suite key is the three sorted full legend names joined by `|` (example: `Alt Cunningham - Soulkiller Architect|Hanako Arasaka - Daughter of the Emperor|Jackie Welles - Pour One Out For Me`).
+- The EOR 2026 Chicago suite contains **18 legend-trio keys covering the 27 imported decks, with 12 pinned representative files** whose on-disk SHA-256 hashes are stored in the suite and actually verified against disk (`test_reference_suite_pinned_files_actually_hashed`).
+- **`canonical_rule`** is `"lexicographically first matching filename"`: for the B B G key this selects the Jan Moy deck (SHA-256 `51f48fc1c778df01d946a9b04168e295acc548c0f69dcc0ff2a762eca5211a48`) as the canonical deck, with the Ryan Miles deck (see §4.3) and the Tyguy deck as same-key variants.
+- **Fail-closed:** a missing suite file raises `ReferenceSuiteError` (default suite path `data/pools/eor2026_chicago/reference_suite_v1.json`); an unknown key, a changed identity, or a missing pool file each fail closed rather than degrading to a guess (`test_reference_suite_fail_closed_unknown_key`, `test_reference_suite_fail_closed_identity_change`, `test_reference_suite_fail_closed_missing_pool_file`).
+- `verify_identity()` re-hashes the pinned files against the stored suite identity and passes for all 18 keys (verified directly on 2026-12-25).
+- The suite is generated idempotently by `scripts/make_reference_suite.py` (`SUITE_ID: eor2026_chicago`, `SUITE_VERSION: 1`).
+
+### Step 5 test evidence (`tests/test_optim.py`, lines 1222–1493)
+
+All of the following tests were passing at delivery (948 passed / 2 skipped / 0 failed, exit 0, 2026-12-24): `test_reference_suite_pinned_files_actually_hashed`; `test_reference_suite_fail_closed_unknown_key`; `test_reference_suite_fail_closed_identity_change`; `test_reference_suite_fail_closed_missing_pool_file`; `test_seed_formula_and_disjoint_bands`; `test_select_partial_exclusion_gate_and_ordering`; `test_planner_planned_applies_single_best_gated_move`; `test_planner_no_improvement_keeps_deck_and_reports_none`; `test_planner_no_legal_swaps_consumes_zero_games`; `test_planner_budget_exhaustion_raises_explicitly`; `test_planner_round2_opt_in_second_round_runs_on_updated_deck`; `test_planner_round2_default_off_single_round`; `test_planner_max_moves_is_source_compatibility_only`; `test_planner_report_carries_suite_provenance`; `test_planner_refuses_to_plan_on_stale_identity`; `test_scripted_rng_fail_loud_exhaustion`.
+
 ---
 
 # 11. Strategy and Synergy Analysis
@@ -985,6 +1117,17 @@ The system must distinguish:
 - Hypotheses that still require testing.
 
 It must not invent card abilities or claim that a combination works without evidence.
+
+To make that distinction operational, the system must label card interactions with one of three graduated evidence tiers plus a hypothesis state, explicitly, in every report that mentions an interaction:
+
+- **CO-OCCURRENCE** — the cards appear together in a deck or pool. Co-occurrence alone is not evidence that the cards interact.
+- **IMPLEMENTED INTERACTION** — the interaction is implemented in the rules engine and can be verified mechanically from the implemented card text and engine resolution.
+- **DEMONSTRATED SYNERGY** — the interaction has been measured: paired simulations, under a stated seed, agent and evaluation configuration, show a positive contribution beyond what the cards achieve separately.
+- **HYPOTHESIS** — a proposed interaction or synergy that has not yet been implemented or measured. Hypotheses must be reported as hypotheses and queued for testing; they must never be presented as findings.
+
+A report may upgrade a HYPOTHESIS to DEMONSTRATED SYNERGY only by recording the measurement evidence that supports the upgrade; a DEMONSTRATED SYNERGY must be demoted — not deleted — when a later ruleset or card-text change invalidates it (see §11.1–11.2).
+
+**Status: PLANNED.** As of 2026-12-25, no code in the repository implements or labels these evidence tiers (a repo-wide search for the tier names found no implementation matches); the tier scheme above is a design requirement for the finished product.
 
 ## 11.1 Version-aware strategic knowledge
 
@@ -1459,6 +1602,11 @@ GPU acceleration should be used where it genuinely improves performance, particu
 
 Do not force GPU usage into tasks where CPU execution is more efficient.
 
+**Status note (as of 2026-12-25):**
+
+- The hardware list above (Intel Core Ultra 7 265K; NVIDIA RTX 4090 24 GB — the target workstation's card is the RTX 4090 Strix 24 GB; 64 GB system RAM) is a **target development-workstation specification**, not a statement of implemented functionality. It records the machine the project is developed and benchmarked on.
+- The GPU-acceleration requirement (the two preceding paragraphs) is **PLANNED — NOT YET IMPLEMENTED**. As of 2026-12-25 no code path in the repository uses the GPU. Verified evidence: the results documentation states "GPU | RTX 4090 24 GB (not used — all simulation is CPU)" and "No GPU acceleration (CPU-only)"; `requirements.txt` marks the neural-network-evaluator GPU dependency as "not yet used by the code"; and the only other GPU mentions in source are documentation comments (`src/ctcg/agents/learned.py` line 7: "The same data format can be used to train a neural network on a GPU later"; `docs/AI.md` line 45: next steps that would use the GPU). The implemented execution model is CPU parallelism via the process pool.
+
 ---
 
 # 16. Testing, Validation and Reliability
@@ -1645,3 +1793,27 @@ The project is considered complete when it can reliably:
 36. Provide an interactive, accurate two-player playmat-style Game Viewer using the agreed horizontal layout, with both players' cards readable from the same viewing position, clearly defined game zones, live visualisation of the actual simulation state, card inspection, action history, pause, replay and step-through playback. The viewer must accurately represent the underlying rules engine and must not be merely a decorative playmat or static representation.
 
 **The ultimate objective is a complete competitive Cyberpunk TCG deck-building and optimization platform that understands the game as it exists, preserves how it existed, adapts as it changes, discovers strong strategies, builds legal decks, tests them rigorously, improves them iteratively and explains the reasoning behind its results.**
+
+---
+
+# 20. Implementation Status Summary (as of 2026-12-25)
+
+This section consolidates the status of the areas added or clarified in this revision of the brief. It does not replace any requirement above: where this summary and an earlier section differ, the earlier section governs and this summary is a status annotation, not an amendment.
+
+| # | Area | Brief location | Status as of 2026-12-25 |
+|---|------|----------------|-------------------------|
+| A | Import purposes (three, including simultaneous selection), pool classification, provenance, PENDING_REVIEW workflow, ownership vs. pool membership | §4.1 | DESIGNED AND APPROVED — NOT YET IMPLEMENTED (pool-level provenance and the `development`/`competitive` usage modes for the Chicago pool are recorded in the manifest; repo-wide search found no `PENDING_REVIEW` implementation) |
+| B | Reversible learning and retraction (RETRACTION_PENDING, audit tombstone) | §8 | PLANNED (repo-wide search found no `RETRACTION_PENDING` implementation) |
+| C | Evidence tiers: CO-OCCURRENCE / IMPLEMENTED INTERACTION / DEMONSTRATED SYNERGY, plus HYPOTHESIS | §11 | PLANNED (repo-wide search found no implementation or tier labelling) |
+| D | EOR 2026 Chicago pool classification: development benchmark, not an independent competitive holdout | §4.2 | IMPLEMENTED AND VERIFIED (manifest `holdout_status: development_benchmark`; user-confirmed provenance; suite identity verified) |
+| E | Step 5 measured sideboarding: SideboardPlanner, NoSideboard/TableSideboard/FastSideboard, reference suite, deterministic seeds, both seats, budgets, fail-loud exhaustion, opt-in round 2 | §10.6 | IMPLEMENTED AND VERIFIED (commit `97bfcbe`; 948 passed / 2 skipped / 0 failed, exit 0, 2026-12-24; code verified 2026-12-25) |
+| F | Ryan Miles filename correction; SHA-256 preservation; stale A2 anomaly record | §4.3 | IMPLEMENTED AND VERIFIED (on-disk filename and SHA-256 verified); KNOWN LIMITATION (stale A2 description at `src/ctcg/cards/textdeck.py` line 504 + manifest; deferred re-baseline) |
+| G | GPU requirements vs. target hardware | §15 | GPU: PLANNED — NOT YET IMPLEMENTED (CPU-only, verified in results docs and code search); hardware list: target specification, not implemented functionality |
+
+Cross-cutting facts:
+
+- Reference commit for every IMPLEMENTED AND VERIFIED label in this revision: `97bfcbe` (`97bfcbef7333b2570019a7a13286257e488cc2c1`), 12 files, +1,326/−22, parent `0179cf05557a2fad352af635c642cc548970fe4c`.
+- Full test suite at Step 5 delivery: 950 collected — 948 passed, 2 skipped, 0 failed, exit 0 (run 2026-12-24).
+- The 27 Chicago decks are a development benchmark pool: usable as seeds, benchmarks and tuning input (Milestone 3), **not** an independent competitive holdout (§4.2).
+- Deferred, approval-gated open items: push `main` to the remote (1 commit ahead); re-baseline the stale A2 anomaly description (`src/ctcg/cards/textdeck.py` line 504 + manifest); disposition of the untracked `data/coverage/last_run.xml`.
+- No status in this brief was assigned on the basis of commit messages, test names or plan documents alone; each IMPLEMENTED AND VERIFIED label is supported by the code, tests and verification dates cited in the relevant section. No detail in this revision remains marked "requires verification".
