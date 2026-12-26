@@ -11,9 +11,19 @@ so we can assert on who actually started each subsequent game without depending 
 """
 import random
 
+import pytest
+
 from ctcg.cards.deckgen import random_deck
-from ctcg.optim.matchup import NoSideboard
-from ctcg.sim.match import play_match
+from ctcg.optim.genome import copy_deck
+from ctcg.optim.matchup import (
+    ID,
+    MatchupTable,
+    NoSideboard,
+    StateAwareSideboard,
+    TableSideboard,
+    _canonical_deck,
+)
+from ctcg.sim.match import IllegalSideboarding, play_match
 from helpers import get_db
 
 
@@ -362,3 +372,141 @@ def test_illegal_sideboard_raises_no_fallback():
     a, b = decks(2, 12)
     with pytest.raises(IllegalSideboarding):
         play_match(get_db(), a, b, "bo1", "random", seed=5, policy0=_IllegalPolicy(), policy1=_IllegalPolicy())
+
+
+# =============================================================================
+# E7 state-aware sideboard harness (v1) — T1, T2, T3, T4, T8
+# (T5, T6', T7, T9, T10, T11, T12 live in tests/test_optim.py)
+#
+# Scope: the identity wrapper is a *behaviourally transparent* non-interference
+# construct. These tests prove it delegates unchanged, preserves pick_first,
+# stays state-free without an auditor, propagates exceptions, and produces the
+# MatchResult fields the identity gate compares. They do NOT assert that the
+# wrapper makes state-aware decisions (that is the T6-blocked v2 increment,
+# specs/E7.md §11) and do NOT complete brief §10.3.
+# =============================================================================
+
+def _base(t=4):
+    return TableSideboard(MatchupTable(prior=t), min_gain=0.0, max_moves=7)
+
+
+def _sideless(d):
+    """A copy of ``d`` with an empty sideboard (no-op control, matchup.py:116-117)."""
+    d2 = copy_deck(d)
+    d2.sideboard = {}
+    return d2
+
+
+def test_e7_t1_wrapper_transparency():
+    """T1 — StateAwareSideboard(rule=ID).plan ≡ base.plan, with and without match_state.
+
+    Non-interference: the identity wrapper adds no behaviour. Both a
+    sideboard-bearing deck and an empty-sideboard deck are covered; both the
+    state-capable and the historical three-arg call paths are checked.
+    """
+    db = get_db()
+    d = decks(1, 5)[0]
+    base = _base()
+    w = StateAwareSideboard(base, rule=ID)
+    ms = {"game_no": 2, "my_score": 1, "opp_score": 0, "opp_legends_known": True}
+    assert _canonical_deck(w.plan(db, d, d.legends, match_state=ms)) == \
+        _canonical_deck(base.plan(db, d, d.legends, match_state=ms))
+    assert _canonical_deck(w.plan(db, d, d.legends)) == \
+        _canonical_deck(base.plan(db, d, d.legends))
+    # empty-sideboard control: plan() is a no-op (returns the registered deck)
+    d0 = _sideless(d)
+    assert _canonical_deck(w.plan(db, d0, d0.legends, match_state=ms)) == \
+        _canonical_deck(base.plan(db, d0, d0.legends, match_state=ms))
+
+
+def test_e7_t2_pick_first_delegation():
+    """T2 — pick_first delegates to the base policy; a base without it falls back to 0.
+
+    The wrapper preserves whatever starter strategy the base carries, unmodified.
+    """
+    base = _base()
+    assert base.pick_first(2, 1, 0) == 0
+    assert StateAwareSideboard(base, rule=ID).pick_first(2, 1, 0) == base.pick_first(2, 1, 0) == 0
+
+    class _NoPF:
+        def plan(self, db, deck, opp, *, match_state=None):
+            return deck
+
+    # a base without pick_first -> the wrapper falls back to the loser starting
+    assert StateAwareSideboard(_NoPF(), rule=ID).pick_first(2, 1, 0) == 0
+
+    class _Opp:
+        def plan(self, db, deck, opp, *, match_state=None):
+            return deck
+        def pick_first(self, g, my, op):
+            return 1  # "opponent starts"
+
+    # a base with a non-default pick_first is preserved verbatim
+    assert StateAwareSideboard(_Opp(), rule=ID).pick_first(2, 1, 0) == 1
+
+
+def test_e7_t3_no_state_when_auditor_none():
+    """T3 — the default wrapper carries no auditor and allocates no per-call state.
+
+    ``plan`` behaves identically to the base; no record collector is created or
+    accumulated by the wrapper itself (zero-overhead path, specs/E7.md §3).
+    """
+    db = get_db()
+    d = decks(1, 6)[0]
+    base = _base()
+    w = StateAwareSideboard(base, rule=ID)
+    assert w.auditor is None
+    assert not hasattr(w, "records")
+    assert _canonical_deck(w.plan(db, d, d.legends)) == _canonical_deck(base.plan(db, d, d.legends))
+    # still state-free after a call
+    assert not hasattr(w, "records") and w.auditor is None
+
+
+def test_e7_t4_exception_propagates_no_fallback():
+    """T4 — a base exception propagates unmodified; illegal output raises, no fallback.
+
+    Fail-loud (brief L1072; no silent fallback, L1062). The wrapper neither catches
+    nor falls back to the registered deck.
+    """
+    db = get_db()
+    d = decks(1, 7)[0]
+
+    class _Boom:
+        def plan(self, db, deck, opp, *, match_state=None):
+            raise RuntimeError("base boom")
+
+    w = StateAwareSideboard(_Boom(), rule=ID)
+    with pytest.raises(RuntimeError) as exc:
+        w.plan(db, d, d.legends)
+    assert "base boom" in str(exc.value)
+
+    # an illegal base output raises IllegalSideboarding in the match loop; the
+    # wrapper does not mask it or fall back to the registered deck
+    a, b = decks(2, 12)
+    with pytest.raises(IllegalSideboarding):
+        play_match(get_db(), a, b, "bo1", "random", seed=5,
+                   policy0=StateAwareSideboard(_IllegalPolicy(), rule=ID),
+                   policy1=StateAwareSideboard(_IllegalPolicy(), rule=ID))
+
+
+def test_e7_t8_match_result_fields_present():
+    """T8 — a BO3 match under a state-capable policy exposes the compared fields.
+
+    The identity gate (specs/E7.md §6) compares, per game: winner, score, and the
+    per-game records' decks/legends/winner/first/played_a/played_b plus the
+    per-game sideboarded flags. This test asserts those fields are present and
+    well-formed (the gate compares values; here we check the structure).
+    """
+    pol = StateAwareSideboard(_base(), rule=ID)
+    a, b = decks(2, 20)
+    r = play_match(get_db(), a, b, "bo3", "random", seed=3, policy0=pol, policy1=NoSideboard())
+    assert len(r.records) >= 1
+    for i, rec in enumerate(r.records):
+        for key in ("a", "la", "b", "lb", "winner", "first", "turns", "played_a", "played_b"):
+            assert key in rec, f"record {i} missing {key!r}"
+        assert isinstance(rec["played_a"], tuple)
+        assert isinstance(rec["played_b"], tuple)
+    assert len(r.sideboarded) == len(r.records)
+    for s0, s1 in r.sideboarded:
+        assert isinstance(s0, bool) and isinstance(s1, bool)
+    assert r.score is not None

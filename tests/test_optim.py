@@ -16,7 +16,16 @@ from ctcg.cards.models import Card, Colour
 from ctcg.engine import Game
 from ctcg.optim import InfeasibleDeckError
 from ctcg.optim.genome import copy_deck, crossover, diff, key, mutate, repair
-from ctcg.optim.matchup import FastSideboard, MatchupTable, NoSideboard, TableSideboard
+from ctcg.optim.matchup import (
+    DecisionRecord,
+    FastSideboard,
+    ID,
+    MatchupTable,
+    NoSideboard,
+    StateAwareSideboard,
+    TableSideboard,
+    _canonical_deck,
+)
 from ctcg.optim.optimiser import Config, Optimiser, crossover_constrained, mutate_constrained
 from ctcg.sim.match import play_match
 from helpers import get_db
@@ -2615,3 +2624,206 @@ def test_stage3_refuses_non_empty_out_dir(tmp_path):
     with pytest.raises(FileExistsError, match="not empty"):
         bh.stage3(s3dir, 1, 4, 1, [VCE])
     assert [p.name for p in s3dir.iterdir()] == ["junk"]   # nothing new was created or modified
+
+
+# =============================================================================
+# E7 state-aware sideboard harness (v1) — T5, T6', T7, T9, T10, T11, T12
+# (T1, T2, T3, T4, T8 live in tests/test_match.py)
+#
+# Scope: the frozen DecisionRecord value object (canonical serialisation) and
+# the StateAwareSideboard wrapper's audit + provenance surface. These tests do
+# NOT assert that the wrapper makes state-aware decisions (that is the
+# T6-blocked v2 increment, specs/E7.md §11) and do NOT complete brief §10.3.
+# =============================================================================
+class _Auditor:
+    """A minimal caller-owned auditor: appends records in call order."""
+    def __init__(self):
+        self.recs = []
+    def record(self, r):
+        self.recs.append(r)
+
+
+def _e7_base(table=None):
+    return TableSideboard(table or MatchupTable(prior=4), min_gain=0.0, max_moves=7)
+
+
+def _e7_deck(seed=901):
+    return decks(1, seed)[0]
+
+
+def test_e7_t5_decision_record_frozen_and_value_equal():
+    """T5 — DecisionRecord is frozen (reassignment/deletion raise) and value-equal for equal inputs."""
+    db = get_db()
+    d = _e7_deck()
+    base = _e7_base()
+    ms = {"game_no": 2, "my_score": 1, "opp_score": 0, "opp_legends_known": True}
+    col = _Auditor()
+    StateAwareSideboard(base, rule=ID, auditor=col).plan(db, d, d.legends, match_state=ms)
+    r = col.recs[0]
+    for field in ("game_no", "my_score", "opp_score", "opp_legends",
+                  "opp_legends_known", "base_decision", "rule", "reason", "final_deck"):
+        with pytest.raises(AttributeError):
+            setattr(r, field, "X")
+    with pytest.raises(AttributeError):
+        del r.rule
+    # value equality: a second, independently built record with the same inputs is equal
+    col2 = _Auditor()
+    StateAwareSideboard(base, rule=ID, auditor=col2).plan(db, d, d.legends, match_state=ms)
+    assert col2.recs[0].canonical() == r.canonical()
+    assert col2.recs[0] == r
+    assert hash(col2.recs[0]) == hash(r)
+
+
+def test_e7_t6p_canonical_serialisation_order_insensitive_pure():
+    """T6' — canonical() is order-insensitive and a pure function of the record's inputs."""
+    main = {"Card A": 3, "Card B": 2, "Card C": 1}
+    side = {"Side X": 1, "Side Y": 1}
+    legends = ["L1", "L2", "L3"]
+    deck_a = Deck(legends=legends, main=dict(main), sideboard=dict(side))
+    deck_b = Deck(legends=list(reversed(legends)),
+                  main={k: main[k] for k in reversed(list(main))},
+                  sideboard={k: side[k] for k in reversed(list(side))})
+    # the canonical deck form is identical regardless of insertion order
+    assert _canonical_deck(deck_a) == _canonical_deck(deck_b)
+
+    def _mk(base_deck, legends_in):
+        return DecisionRecord(game_no=1, my_score=0, opp_score=0, opp_legends=legends_in,
+                              opp_legends_known=True, base_decision=base_deck, rule=ID,
+                              reason="identity: delegated", final_deck=base_deck)
+
+    rec_a = _mk(deck_a, ["L3", "L1", "L2"])
+    rec_b = _mk(deck_b, list(legends))
+    assert rec_a.canonical() == rec_b.canonical()
+    assert rec_a == rec_b
+    # pure: repeated calls are stable and independent of any external state
+    assert rec_a.canonical() == rec_a.canonical() == rec_b.key()
+
+
+def test_e7_t7_auditor_one_record_per_call_none_on_failure():
+    """T7 — the caller-owned auditor gets exactly one record per successful plan() call;
+    a raising base propagates unmodified and produces no record."""
+    db = get_db()
+    d = _e7_deck(902)
+    base = _e7_base()
+    ms = {"game_no": 3, "my_score": 1, "opp_score": 1, "opp_legends_known": True}
+    col = _Auditor()
+    w = StateAwareSideboard(base, rule=ID, auditor=col)
+    w.plan(db, d, d.legends, match_state=ms)
+    w.plan(db, d, d.legends)                        # historical three-arg path
+    assert len(col.recs) == 2
+    assert all(isinstance(r, DecisionRecord) for r in col.recs)
+    # without an auditor the wrapper creates no collector of its own (zero-overhead path)
+    w_plain = StateAwareSideboard(base, rule=ID)
+    w_plain.plan(db, d, d.legends, match_state=ms)
+    assert w_plain.auditor is None and not hasattr(w_plain, "records")
+
+    class _Boom:
+        def plan(self, db, deck, opp, *, match_state=None):
+            raise RuntimeError("base boom")
+
+    col2 = _Auditor()
+    with pytest.raises(RuntimeError):
+        StateAwareSideboard(_Boom(), rule=ID, auditor=col2).plan(db, d, d.legends, match_state=ms)
+    assert col2.recs == []                          # no decision was made -> nothing to record
+
+
+def test_e7_t9_identity_property_provenance():
+    """T9 — identity() reports wrapper name, rule, auditor-attached, base policy and
+    the base's own identity when the base exposes one. Provenance only."""
+    w = StateAwareSideboard(_e7_base(), rule=ID)
+    ident = w.identity
+    assert ident["policy"] == "StateAwareSideboard"
+    assert ident["rule"] == ID
+    assert ident["auditor_attached"] is False
+    assert ident["base_policy"] == "TableSideboard"
+    assert ident["base_identity"] is None           # TableSideboard carries no identity
+
+    assert StateAwareSideboard(_e7_base(), rule=ID, auditor=_Auditor()).identity["auditor_attached"] is True
+
+    # a base that exposes its own identity (FastSideboard) has it delegated through
+    fast = FastSideboard(MatchupTable(prior=2), min_gain=0.01, max_moves=3)
+    w3 = StateAwareSideboard(fast, rule=ID)
+    assert w3.identity["base_policy"] == "FastSideboard"
+    assert w3.identity["base_identity"] == fast.identity
+
+
+def test_e7_t10_record_fields_complete_and_canonical_expected():
+    """T10 — a record carries all four §10.3 inputs plus base decision, rule, reason, final
+    deck, and its canonical() form equals a manually constructed expected form."""
+    db = get_db()
+    d = _e7_deck(903)
+    base = _e7_base()
+    ms = {"game_no": 2, "my_score": 1, "opp_score": 0, "opp_legends_known": True}
+    col = _Auditor()
+    final = StateAwareSideboard(base, rule=ID, auditor=col).plan(db, d, d.legends, match_state=ms)
+    r = col.recs[0]
+    for field in ("game_no", "my_score", "opp_score", "opp_legends",
+                  "opp_legends_known", "base_decision", "rule", "reason", "final_deck"):
+        assert field in DecisionRecord.__slots__, f"missing field {field!r}"
+    expected = (
+        2,                                          # game_no
+        1,                                          # my_score
+        0,                                          # opp_score
+        tuple(sorted(d.legends)),                   # opp_legends (sorted)
+        True,                                       # opp_legends_known
+        r.base_decision,                            # base decision (canonicalised at construction)
+        "ID",                                       # rule
+        "identity: delegated to the base policy unchanged (E7 v1 non-interference rule)",
+        r.final_deck,                               # final deck (canonicalised at construction)
+    )
+    assert r.canonical() == expected
+    # identity rule: the final deck IS the base decision (no re-ranking, no extra move)
+    assert r.base_decision == r.final_deck
+    # and the canonical form really is the raw deck, order-insensitively:
+    assert r.final_deck == _canonical_deck(final)
+
+
+def test_e7_t11_fresh_vs_reused_audit_determinism():
+    """T11 — fresh vs reused wrapper instances (same table state, same inputs, deterministic
+    record order) produce identical canonical serialisations under independently controlled,
+    caller-owned auditors. Auditor lifecycle (accumulated records, instance identity, internal
+    order) must not create a false difference (specs/E7.md §0 clarification 2, load-bearing)."""
+    db = get_db()
+    d = _e7_deck(904)
+    table = MatchupTable(prior=4)                    # one shared table = "same table state"
+    ms = {"game_no": 2, "my_score": 1, "opp_score": 0, "opp_legends_known": True}
+
+    aud_fresh, aud_reused = _Auditor(), _Auditor()  # two independent caller-owned auditors
+    fresh = StateAwareSideboard(TableSideboard(table, min_gain=0.0, max_moves=7),
+                                rule=ID, auditor=aud_fresh)
+    reused = StateAwareSideboard(TableSideboard(table, min_gain=0.0, max_moves=7),
+                                 rule=ID, auditor=aud_reused)
+
+    # reused: the same inputs are planned twice -> two records, in deterministic call order
+    reused.plan(db, d, d.legends, match_state=ms)
+    reused.plan(db, d, d.legends, match_state=ms)
+    # fresh: one record
+    fresh.plan(db, d, d.legends, match_state=ms)
+
+    r_fresh = aud_fresh.recs[0]
+    r_reused_1, r_reused_2 = aud_reused.recs
+    assert r_fresh.canonical() == r_reused_1.canonical() == r_reused_2.canonical()
+    assert r_fresh == r_reused_1 == r_reused_2
+
+    # auditor lifecycle must not create a false difference: even after the reused
+    # auditor accumulates further records, its earlier records are unchanged
+    reused.plan(db, d, d.legends, match_state=ms)   # third accumulated record
+    assert len(aud_reused.recs) == 3 and len(aud_fresh.recs) == 1
+    assert aud_reused.recs[0].canonical() == r_fresh.canonical()
+    assert aud_reused.recs[0] == r_fresh
+
+
+def test_e7_t12_export_and_match_state_routing():
+    """T12 — package export works and the match loop routes the wrapper through the
+    state-capable path (its plan() signature carries match_state)."""
+    from ctcg.optim import StateAwareSideboard as S, DecisionRecord as D, ID as I
+    assert S is StateAwareSideboard and D is DecisionRecord and I == ID
+    from ctcg.sim.match import _plan_supports_match_state
+    assert _plan_supports_match_state(StateAwareSideboard(_e7_base(), rule=ID)) is True
+
+    # and a genuinely state-unaware base is still detected as such (no false positives)
+    class _Three:
+        def plan(self, db, deck, opp):
+            return deck
+
+    assert _plan_supports_match_state(_Three()) is False

@@ -15,7 +15,7 @@
 ## Match rules modelled (`sim/match.py`)
 - **Bo1:** both players' Legends are revealed before the game and each may sideboard (swap cards between main and the 7-card sideboard) with that knowledge.
 - **Bo3:** game 1 is played with the registered main decks and the Legends hidden. Sideboarding is only possible after game 1, and **each player reveals all their Legends at the end of game 1** (setting `reveal_legends_after_game1`). Players re-sideboard from their original decklist before game 3. The loser of a game chooses who goes first in the next. Decklists are always restored afterwards.
-- Not modelled: the round time limit (a match always finishes) and sideboard choices based on what was seen in game 1 beyond the revealed Legends.
+- Not modelled: the round time limit (a match always finishes) and sideboard choices based on what was seen in game 1 beyond the revealed Legends. (The E7 harness, `StateAwareSideboard` in `ctcg/optim/matchup.py`, is the scaffolding for that increment: it already receives the match score, game number and opponent-Legend knowledge via `match_state`, and the identity rule proves it does not alter base-policy behaviour. The state-aware decision logic itself remains unimplemented — `results/benchmark_v1/specs/E7.md` §11.)
 - Note: the written Tournament Rules text I was given only requires the Legend reveal at the end of the match; the game-1 reveal follows your description of the rules.
 
 ## How sideboarding is decided

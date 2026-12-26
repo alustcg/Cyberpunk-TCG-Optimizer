@@ -140,3 +140,68 @@ resolved by G2 authoring; no simulations, tests, or runs were performed.
   directory chosen at G3 execution (suggested: `outputs/e5a/` under
   `results/benchmark_v1/`, or alongside the champion artifact it references).
   Record the location in the run log.
+
+## U12 — Dangling `R1` / `DR-3` references in `specs/E6.md`
+
+- `specs/E6.md` references an item **"R1"** and deferred decision **"DR-3"** in
+  two places: §12 item 2 ("**BO3** (DR-3) — R1-dependent", L253) and the §1
+  scope text (L24, which defers BO3 under the same decision label). Neither
+  **R1** nor **DR-3** is defined anywhere in `specs/E6.md`, `unresolved.md`,
+  `seed_map.md`, `conventions.md`, or any other `results/benchmark_v1` file
+  (verified by grep at this authoring pass).
+- **What we know by cross-reference:** the project brief's BO3 sideboarding
+  requirement is §10.3 (`docs/reference/..._BRIEF.md` L1020-1028), and the
+  E7 work (this pass) is the state-aware BO3 harness. Its **non-identity v2
+  increment is split** (E7.md §11): **v2a** (rules over the four existing
+  §10.3 inputs) is **NOT blocked by T6** — infrastructure-ready,
+  evidence-pending — while **v2b** (rules requiring played-card history or
+  the opponent's revealed game-1 deck) **IS BLOCKED by T6** (played-card
+  observability). "R1" is most plausibly the shorthand for that
+  BO3/prerequisite item and "DR-3" the associated deferred decision, but
+  **neither label has a canonical definition in the repo**, so they are
+  treated here as **unresolved labels**.
+- **Action:** before any G3 execution of E6 §12-2 (BO3) or E7 §11, the
+  approval must name the concrete prerequisite for the *specific* increment:
+  for **v2a**, the evidence basis (first-pick / scoreline-conditioned card
+  outcomes) and the proposed rule; for **v2b**, the T6 observation contract
+  being established. Do not infer scope from the bare "R1"/"DR-3" labels.
+- This does **not** block E7 v1 authoring (which is spec/stub/seed-band only);
+  it blocks the *deferred* BO3/non-identity work that E6 §12 and E7 §11 point
+  at (v2a pending its evidence basis, v2b pending T6).
+- **Amended 2026-12-26 (M-1):** the v2a/v2b distinction above added per
+  E7.md §11; the earlier blanket "non-identity increment is BLOCKED by T6"
+  wording applied T6 to all non-identity logic and is superseded.
+
+## U13 — E2 × E3 12-exact-collision (seed overlap)
+
+- The E2 warm-up band (see §6 / U14) and the E3 band (`1,000,000 + 10,000*p +
+  1,000*o + 10*m`, §1) share **12 exact seed values** for the 12 deck pairs
+  where the E2 index tuple happens to line up on the E3 lattice. This is an
+  **observed overlap**, not a verified collision in outcomes: the two protocols
+  use the seed as an RNG input to *different* code paths (E2 `eval_pool.py`
+  `_seed(...)` vs E3 `tournament.py` `pair_seed`), so the same integer does not
+  by itself imply the same simulated match.
+- **Why it matters:** if E2 and E3 are later run in the same harness and their
+  results are pooled or diffed, a reader could mis-attribute a shared integer to
+  "same match". It is not.
+- **Action:** when E2 and E3 outputs are ever reconciled, treat the 12 shared
+  integers as **coincidental RNG seed overlap**, not shared provenance. No code
+  change is required by this note; it is a reconciliation caveat. (E7's band,
+  `50,000,002+`, is disjoint from both — see §8.)
+
+## U14 — E2 candidate-pass bands absent from `seed_map.md` §6
+
+- The **E2 candidate-pass / warm-up seed bands** (the per-candidate
+  candidate-pass seeds used by `eval_pool.py`, base `5,000,000` via
+  `_seed(5_000_000, i, j, 0, 0)`) are only partially captured in the §6
+  summary table: §6 lists "E2 warm-up (WU_BASE) 5,001,000 – 5,807,000" but does
+  **not** list the E2 **candidate-pass** sub-bands (the additional seed family
+  E2 uses for its candidate passes, distinct from the warm-up pair seeds).
+- **Impact:** a reader relying on §6 for a complete E2 seed map will miss the
+  candidate-pass family. This authoring pass does **not** derive or assert those
+  values (no file-inspection was performed for them in this pass); they remain
+  to be captured by direct inspection of `eval_pool.py` at G3.
+- **Action:** at G3, extend `seed_map.md` §6 with the full E2 candidate-pass
+  band table (formula + computed range + count + source line) derived from
+  `eval_pool.py`, and re-run the collision check of §8 to confirm the E7 band
+  (`50,000,002+`) stays disjoint once the E2 candidate-pass ranges are known.

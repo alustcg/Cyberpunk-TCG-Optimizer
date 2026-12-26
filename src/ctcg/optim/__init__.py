@@ -77,8 +77,10 @@ from .optimiser import Config, Optimiser        # noqa: F401  (public re-export)
 from . import genome                             # noqa: F401  (mutate/crossover/repair/key for tests)
 from . import sideboard_plan                     # noqa: F401  (Step 5: Move / _rank / SideboardPlanner)
 from . import reference_suite                    # noqa: F401  (Step 5: ReferenceSuite / selected(K))
-from .matchup import FastSideboard, MatchupTable, NoSideboard, TableSideboard   # noqa: F401  (named policies)
+from .matchup import DecisionRecord, FastSideboard, ID, MatchupTable, NoSideboard, \
+    StateAwareSideboard, TableSideboard                                       # noqa: F401  (named policies)
 
 __all__ = ["Config", "Optimiser", "InfeasibleDeckError", "CheckpointIdentityError",
            "SideboardBudgetError", "ReferenceSuiteError", "CoverageFailureError", "AllUnevaluableError",
-           "MatchupTable", "NoSideboard", "TableSideboard", "FastSideboard"]
+           "MatchupTable", "NoSideboard", "TableSideboard", "FastSideboard",
+           "StateAwareSideboard", "DecisionRecord", "ID"]

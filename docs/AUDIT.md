@@ -68,7 +68,7 @@ A learned correction (earlier experiment, `docs/AI.md`) also reached only parity
 1. **Rulings**: all six answered and implemented (1.3).
 2. **Run the weight tuner and the optimiser on your cores** (benchmark first); only then judge the new evaluation features.
 3. **Monte Carlo**: retire it or redesign it with a strong rollout policy; needs hundreds of games per comparison.
-4. **Optional engine work**: knowledge carried across the games of a Bo3 (cards seen in game 1), simulating the rival's replies with only what they could know.
+4. **Optional engine work**: knowledge carried across the games of a Bo3 (cards seen in game 1), simulating the rival's replies with only what they could know. (Harness-level groundwork exists: `StateAwareSideboard` (`ctcg/optim/matchup.py`) already receives per-game match state for Bo3 sideboarding; the played-card knowledge it still lacks is the open item tracked as T6 in `results/benchmark_v1/specs/E7.md` §11 and `unresolved.md`.)
 5. **Send the rest of the brief** (it ended mid-sentence in section 3).
 
 ## 5. Things the brief suggested that I left alone (and why)
