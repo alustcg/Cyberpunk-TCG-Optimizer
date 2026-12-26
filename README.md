@@ -69,6 +69,11 @@ print(
 - `docs/RULES_SPEC.md` — engine-oriented rules specification and modelling decisions.
 - `docs/reference/CYBERPUNK_TCG_OPTIMIZER_COMPLETE_PROJECT_BRIEF.md` — controlling project brief and functional requirements.
 - `milestone_2_plan_v1.md` — staged rule-correctness and data-integrity development plan.
+- `milestone_3_plan_v1.md` — approved Milestone 3 scope (2026-12-25): corrected sideboarding capability list (R1–R3), the `§10.4` GA-sideboarding determination, the `§10.6` `SideboardPlanner`/`ReferenceSuite` traceability table, and the accepted read-only R1 finding record (plan §5).
+- `milestone_3_r1_observation_programme_report_v1.md` — R1 statistical audit and proposed observation programme. **DRAFT, not approval-ready**: it approves, schedules, and records no simulation, bootstrap, or back-test.
+- `results/` — recorded outputs and benchmark infrastructure:
+  - `results/eor2026_chicago_baseline/` — EOR 2026 Chicago competitive holdout baseline and match records.
+  - `results/benchmark_v1/` — G2 Stage 1.5 benchmark infrastructure: experiment specs (E0–E6), shared 9-deck pool, provenance manifest, seed map, driver stubs and G3 execution conventions. **Authoring only** — no simulations, tests, training, timing runs, or benchmark executions were performed, and the driver stubs throw by design. See `results/benchmark_v1/README.md`, `results/benchmark_v1/conventions.md`, `results/benchmark_v1/seed_map.md` and `results/benchmark_v1/specs/` (including the specification-only `specs/E6.md`).
 
 ## Rules and Card Data
 
@@ -151,20 +156,35 @@ Implementation, verification, independent review and acceptance are distinct ste
 
 ## Current Development Status
 
+The statuses below deliberately distinguish implementation, verification, committed/pushed state and acceptance: a feature that is committed and whose tests pass is not thereby accepted.
+
 Milestone 1 — Original Optimiser Development:
 
 The original optimiser and its subsequent competitive optimisation work established the project's initial deck-generation, simulation and optimisation foundations.
 
 Milestone 2 — Rule-Correctness & Data-Integrity Foundation:
 
-- Stage 0 — Baseline and provenance: complete, accepted, committed and pushed.
-- Stage 1 — Eddie and sell-tag correctness: complete, accepted, committed and pushed.
-- Stage 2 — Card identity, printing, ruleset versioning and errata: complete, accepted, committed and pushed.
-- Stage 3 — Tournament legality and Night City's Most Wanted legality policy: complete, accepted, committed and pushed.
-- Stage 4 — Ability coverage and execution correctness (R23–R27): complete and committed.
-- Stage 5 — Simulation run records and version compatibility (R28–R29): complete and committed.
-- Stage 6 — Full integration and final acceptance: in progress.
+- Stages 0–5 — baseline and provenance; Eddie and sell-tag correctness; card identity, printing, ruleset versioning and errata; tournament legality and Night City's Most Wanted legality policy; ability coverage and execution correctness (R23–R27); simulation run records and version compatibility (R28–R29): implemented, verified against each stage's gates, committed and pushed.
+- Stage 6 — Full integration and regression: work complete and verified against all listed gates (`milestone_2_stage6_report.md`), committed and pushed (`390a96f`).
 
-Milestone 2 is **not yet accepted**. Stages 0–5 are implemented and committed; their committed state is not an acceptance of the Milestone 2 milestone as a whole. Acceptance is pending completion of Stage 6 and the full-milestone acceptance review described in the controlling project brief.
+Milestone 2 as a whole is **not yet accepted**. Implementation, verification, independent review and acceptance are distinct steps under the controlling project brief; the committed and verified state of Stages 0–6 is not an acceptance of the milestone. Acceptance is pending the full-milestone acceptance review, and no such acceptance is recorded in the repository.
+
+Milestone 3 — Sideboarding and competitive-evaluation infrastructure:
+
+Implemented and committed (all pushed to `main`):
+
+- Package 1 — EOR 2026 Chicago competitive holdout integration and agent baseline (`9e8dda1`); outputs under `results/eor2026_chicago_baseline/`.
+- Package 2 — pool status vocabulary with split/usage gating and run-record provenance (`1b688e8`); `COVERAGE_FAILURE` and all-unevaluable semantics (`24a0f5f`); candidate-attributed disclosure ownership and pool shutdown on every exit (`87ff1f1`); explanation safety with net-zero live RNG/state side effects (`7d6f025`); ABDW adversarial-search agent (`0179cf0`); `SideboardPlanner` and `ReferenceSuite` with their 15-test reference suite (`97bfcbe`).
+
+Approved scope and outstanding work (`milestone_3_plan_v1.md`, approved 2026-12-25, committed `513dcb2`):
+
+- **§10.4** (genome-level sideboarding by the GA): determination confirmed — satisfied by the GA's own search space and fitness; no work required.
+- **R1 — state-aware sideboarding (brief §10.3): unresolved finding.** The read-only investigation is complete; the final statistical audit is recorded in plan §5.4 and accepted as a **read-only finding** (2026-12-25), which is not implementation authorization. No source, schema, test, CSV, or benchmark change is authorised by R1. The R1 observation programme report (`milestone_3_r1_observation_programme_report_v1.md`, committed `dc7eef6`) is a **draft, not approval-ready**; no simulation, bootstrap, or back-test has been run, scheduled, or approved.
+- **R2 — extended sideboard-effect isolation experiments:** specified for G3 and **blocked on a separate G3 execution approval**. Cross-suite competitive validation of the `§10.6` architecture is not yet demonstrated for the same reason.
+- **R3 — making `SideboardPlanner` selectable in a competitive path** (protocol adapter): **not implemented** (by design); optional, unscheduled, and subject to a separate user decision. `TableSideboard` remains the standing competitive evaluation and reporting policy, and `SideboardPlanner` must not silently replace it.
+- **G2 — Stage 1.5 benchmark infrastructure:** complete as authored (the 17 files under `results/benchmark_v1/`, committed `b860d64`, pushed). **Authoring only** — no simulations, tests, training, timing runs, or benchmark executions were performed, and the driver stubs throw by design.
+- **E6 — specification only** (`results/benchmark_v1/specs/E6.md`); not executed. **G3 execution has not been authorised.**
+
+Milestone 3 has not been declared accepted; acceptance is a separate, explicit step.
 
 Stage completion and acceptance are tracked separately from implementation and test results. Future milestones and workstreams will address the remaining competitive intelligence, advanced AI, validation, user interface and reporting requirements defined by the controlling project brief.
