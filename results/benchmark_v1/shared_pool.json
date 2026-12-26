@@ -1,0 +1,270 @@
+[
+ {
+  "name": "pool_01",
+  "legends": [
+   "Dum Dum - Maelstrom Triggerman",
+   "River Ward - Detective on the Hunt",
+   "Royce - Psycho on the Edge"
+  ],
+  "main": {
+   "Secondhand Bombus": 3,
+   "Sketchy Ripper": 2,
+   "Augmented Negotiators": 2,
+   "Maelstrom Goons": 2,
+   "Swordwise Huscle": 2,
+   "Viktor Vektor - Drop Your Illusions": 1,
+   "Alt Cunningham - Mother of Daemons": 1,
+   "Kiroshi Optics": 2,
+   "Mandibular Upgrade": 2,
+   "Mantis Blades": 3,
+   "Adrenaline Converter": 1,
+   "Satori - Sword of Saburo": 3,
+   "Zetatech Faceplate": 3,
+   "Gorilla Arms": 2,
+   "The Relic - Experimental Biochip": 1,
+   "Afterparty at Lizzie's": 2,
+   "Safety Override": 2,
+   "The Heist": 2,
+   "Cyberpsychosis": 2,
+   "Bootleg Black Sapphire Show": 2
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_01_Red-Yellow.json",
+  "source_sha256": "e5b913f33e292a6aa10f064866b0ea587c6500f056112c7d56993ba73a1c7283"
+ },
+ {
+  "name": "pool_02",
+  "legends": [
+   "Saburo Arasaka - Stubborn Patriarch",
+   "Yorinobu Arasaka - Embracing Destruction",
+   "Goro Takemura - Hands Unclean"
+  ],
+  "main": {
+   "Field Operator": 3,
+   "La Llorona - Ghost of the Past": 2,
+   "Swordwise Huscle": 3,
+   "Goro Takemura - Losing His Way": 3,
+   "MaxTac AV": 2,
+   "Minotaur": 2,
+   "Sandayu Oda - Hanako's Guardian": 3,
+   "Arasaka Emergency Radioport": 3,
+   "Satori - Sword of Saburo": 3,
+   "Sandevistan": 3,
+   "Detonate": 3,
+   "Industrial Assembly": 3,
+   "Peace Offering": 3,
+   "Corporate Surveillance": 2,
+   "Wild in the Streets": 2
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_02_Green-Red.json",
+  "source_sha256": "8e5e725b75387fbca3baa48acfeabbe53bd8e8d8c3b85fd16d853c5c9ed38ad6"
+ },
+ {
+  "name": "pool_04",
+  "legends": [
+   "Alt Cunningham - Soulkiller Architect",
+   "Judy Álvarez - Braindance Maestro",
+   "V - Streetkid"
+  ],
+  "main": {
+   "Evelyn Parker - Scheming Siren": 2,
+   "Jacked-In Voodoo Boy": 3,
+   "Hacked Corpo": 3,
+   "Meredith Stout - Stone Cold Corpo": 3,
+   "Rita Wheeler - No Stupid Questions": 2,
+   "Lizzy Wizzy - Delicate Weapon": 2,
+   "Maman Brigitte - Spirit of Death": 2,
+   "Screw - Lovelorn Fool": 2,
+   "Placide - Voodoo Sentinel": 1,
+   "Dying Night - V's Pistol": 2,
+   "Industrial Assembly": 3,
+   "Trust No One": 3,
+   "Three Mouths, One Desire": 3,
+   "Chrome Reverie": 3,
+   "Pyramid Song": 3,
+   "Shattered Memories": 3
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_04_Blue-Red.json",
+  "source_sha256": "c6ec6bb7b8f5b56e242c3df7d7569c79c37a14382ec6907cf28b994b1f3a7188"
+ },
+ {
+  "name": "pool_06",
+  "legends": [
+   "Muamar Reyes - El Capitán",
+   "River Ward - Detective on the Hunt",
+   "Rogue Amendiares - Preem Solo"
+  ],
+  "main": {
+   "Secondhand Bombus": 3,
+   "Augmented Negotiators": 3,
+   "Dexter DeShawn - One Last Chance": 2,
+   "Hanako Arasaka - In a Gilded Cage": 2,
+   "Jackie Welles - Ride or Die Choom": 2,
+   "Trauma Team Operatives": 3,
+   "Adam Smasher - Metal Over Meat": 2,
+   "Mandibular Upgrade": 3,
+   "Adrenaline Converter": 3,
+   "Zetatech Faceplate": 3,
+   "Gorilla Arms": 2,
+   "Safety Override": 3,
+   "The Heist": 3,
+   "Live with the Aftermath": 3,
+   "Bootleg Black Sapphire Show": 3
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_06_Yellow.json",
+  "source_sha256": "2fc971818adb47f6572a357b7545bfa1e97dac6e0e23c50311e50e1001d537af"
+ },
+ {
+  "name": "pool_07",
+  "legends": [
+   "Dum Dum - Maelstrom Triggerman",
+   "Panam Palmer - Nomad Cavalry",
+   "River Ward - Detective on the Hunt"
+  ],
+  "main": {
+   "Corpo Security": 3,
+   "Augmented Negotiators": 3,
+   "Viktor Vektor - You Might Feel a Little Pinch": 3,
+   "Gilded Matón": 3,
+   "MaxTac AV": 3,
+   "Nadia - Fighting Through Grief": 3,
+   "Saul Bright - Stormrider": 3,
+   "Kiroshi Optics": 2,
+   "Adrenaline Converter": 2,
+   "Zetatech Faceplate": 2,
+   "The Relic - Experimental Biochip": 2,
+   "Peace Offering": 2,
+   "Synapse Burnout": 1,
+   "Corporate Surveillance": 2,
+   "Safety Override": 2,
+   "Cyberpsychosis": 2,
+   "Live with the Aftermath": 2
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_07_Green-Yellow.json",
+  "source_sha256": "8fc67a49d0365ce2bfe21f6747ed548bc2d3a7bbb2fb85a91b67cc50a74018bf"
+ },
+ {
+  "name": "pool_09",
+  "legends": [
+   "Panam Palmer - Nomad Cavalry",
+   "River Ward - Detective on the Hunt",
+   "Adam Smasher - Ender of Legends"
+  ],
+  "main": {
+   "Dexter DeShawn - One Last Chance": 2,
+   "Meredith Stout - Stone Cold Corpo": 3,
+   "Pepe Najarro - Working Doubles": 3,
+   "MaxTac AV": 3,
+   "Jackie Welles - Ride or Die Choom": 1,
+   "Johnny Silverhand - Never Stop Fighting": 2,
+   "Saul Bright - Stormrider": 2,
+   "Mandibular Upgrade": 2,
+   "Mantis Blades": 3,
+   "Riot Shield": 3,
+   "Satori - Sword of Saburo": 2,
+   "Zetatech Faceplate": 3,
+   "Detonate": 2,
+   "Synapse Burnout": 3,
+   "Corporate Surveillance": 3,
+   "Memory Relapse": 3
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_09_Green-Red-Yellow.json",
+  "source_sha256": "adc2e3c3b4c6be893e20183807a87206fc42f454f346be756086dd7c29f16c8b"
+ },
+ {
+  "name": "pool_10",
+  "legends": [
+   "Goro Takemura - Vengeful Bodyguard",
+   "Hanako Arasaka - Daughter of the Emperor",
+   "Padre - Man of the Cross"
+  ],
+  "main": {
+   "Corpo Security": 2,
+   "Tyger's Whisper": 3,
+   "Emergency Atlus": 2,
+   "Field Operator": 2,
+   "MaxTac Squadron": 3,
+   "Valentino Street Racer": 2,
+   "Goro Takemura - Losing His Way": 2,
+   "Maelstrom Zealots": 1,
+   "MaxTac AV": 2,
+   "Riding Nomad": 1,
+   "Nadia - Fighting Through Grief": 1,
+   "Riot Shield": 2,
+   "Sandevistan": 2,
+   "Overwatch - Panam's Gift": 1,
+   "Peace Offering": 3,
+   "Corporate Surveillance": 3,
+   "Fool on the Hill": 1,
+   "Take Control": 3,
+   "Memory Relapse": 2,
+   "We Gotta Live Together": 1,
+   "Wild in the Streets": 1
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_10_Green.json",
+  "source_sha256": "b81aed4d1dda1e21c1c8c5c3fae4deb47ce10b3d78ff5b5c87d38104fe4f4d0f"
+ },
+ {
+  "name": "pool_11",
+  "legends": [
+   "Dexter DeShawn - Off the Grid",
+   "Padre - Man of the Cross",
+   "Wakako Okada - Peace and Harmony"
+  ],
+  "main": {
+   "Valentino Street Racer": 3,
+   "6th Street Recruits": 2,
+   "Meredith Stout - Stone Cold Corpo": 3,
+   "Pepe Najarro - Working Doubles": 3,
+   "Psycho Squad": 3,
+   "Lizzy Wizzy - Delicate Weapon": 1,
+   "MaxTac AV": 2,
+   "Johnny Silverhand - Never Stop Fighting": 1,
+   "Mantis Blades": 3,
+   "Riot Shield": 2,
+   "Satori - Sword of Saburo": 3,
+   "Floor It": 2,
+   "Synapse Burnout": 3,
+   "Chrome Reverie": 3,
+   "Nocturne OP55 N1": 3,
+   "Memory Relapse": 3
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_11_Blue-Green-Red.json",
+  "source_sha256": "a256f5a5c6c1d7d418df134253997cef1045cd873401741829418dc93dbbcbae"
+ },
+ {
+  "name": "pool_13",
+  "legends": [
+   "Dexter DeShawn - Off the Grid",
+   "Muamar Reyes - El Capitán",
+   "Wakako Okada - Peace and Harmony"
+  ],
+  "main": {
+   "6th Street Recruits": 3,
+   "Meredith Stout - Stone Cold Corpo": 2,
+   "Psycho Squad": 3,
+   "Rockn' Rockerboy": 3,
+   "Johnny Silverhand - Never Stop Fighting": 2,
+   "Placide - Voodoo Sentinel": 2,
+   "Mantis Blades": 3,
+   "Satori - Sword of Saburo": 3,
+   "Zetatech Faceplate": 3,
+   "NetWatch Netdriver": 2,
+   "Floor It": 3,
+   "Industrial Assembly": 2,
+   "Trust No One": 3,
+   "Nocturne OP55 N1": 3,
+   "Over the Edge": 3
+  },
+  "sideboard": {},
+  "source_file": "results/phase6_competitive/benchmark_decks/deck_13_Blue-Red-Yellow.json",
+  "source_sha256": "b722fe74077d5a3ce61ae7330a5e1937fdc2516977208ca69611b0e9e3337757"
+ }
+]

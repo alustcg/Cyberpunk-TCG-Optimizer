@@ -1,0 +1,114 @@
+{
+  "manifest_version": "benchmark_v1",
+  "created": "2026-12-25",
+  "created_by": "G2 authoring pass (read-only inspection of both revisions; no simulations, tests, or benchmark executions performed)",
+  "scope_note": "This manifest pins the shared 9-deck benchmark pool, its provenance, and the two code revisions under comparison. It records identity facts only; it does not execute anything.",
+  "revisions": {
+    "head": {
+      "commit": "47fdd4ea3463393f3c14a6c9bca8631135959da9",
+      "branch": "main",
+      "worktree": "C:/source/CyberpunkTCGOptimizer",
+      "note": "Current development revision. Includes abdw agent, data/pools/eor2026_chicago, and the full paired_report module."
+    },
+    "base": {
+      "commit": "a632c6232f93fab0b3bef9842f13a3c942c06489",
+      "branch": "(detached HEAD)",
+      "worktree": "C:/source/CPTCG-a632c62",
+      "note": "Baseline revision. No abdw agent, no data/pools/eor2026_chicago, no --pool/--agent2 tournament flags."
+    }
+  },
+  "pool_file": "shared_pool.json",
+  "pool_load_api": "ctcg.cards.deckio.load_decks -> (decks, names); extra per-deck provenance keys (name, source_file, source_sha256) are ignored by the loader (verified by load check).",
+  "pool_deck_count": 9,
+  "pool": [
+    {
+      "pool_name": "pool_01",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_01_Red-Yellow.json",
+      "source_sha256": "e5b913f33e292a6aa10f064866b0ea587c6500f056112c7d56993ba73a1c7283",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_02",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_02_Green-Red.json",
+      "source_sha256": "8e5e725b75387fbca3baa48acfeabbe53bd8e8d8c3b85fd16d853c5c9ed38ad6",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_04",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_04_Blue-Red.json",
+      "source_sha256": "c6ec6bb7b8f5b56e242c3df7d7569c79c37a14382ec6907cf28b994b1f3a7188",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_06",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_06_Yellow.json",
+      "source_sha256": "2fc971818adb47f6572a357b7545bfa1e97dac6e0e23c50311e50e1001d537af",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_07",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_07_Green-Yellow.json",
+      "source_sha256": "8fc67a49d0365ce2bfe21f6747ed548bc2d3a7bbb2fb85a91b67cc50a74018bf",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_09",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_09_Green-Red-Yellow.json",
+      "source_sha256": "adc2e3c3b4c6be893e20183807a87206fc42f454f346be756086dd7c29f16c8b",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_10",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_10_Green.json",
+      "source_sha256": "b81aed4d1dda1e21c1c8c5c3fae4deb47ce10b3d78ff5b5c87d38104fe4f4d0f",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_11",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_11_Blue-Green-Red.json",
+      "source_sha256": "a256f5a5c6c1d7d418df134253997cef1045cd873401741829418dc93dbbcbae",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    },
+    {
+      "pool_name": "pool_13",
+      "source_file": "results/phase6_competitive/benchmark_decks/deck_13_Blue-Red-Yellow.json",
+      "source_sha256": "b722fe74077d5a3ce61ae7330a5e1937fdc2516977208ca69611b0e9e3337757",
+      "main_card_count": 40,
+      "sideboard_card_count": 0
+    }
+  ],
+  "identity_verification": {
+    "method": "SHA-256 of each source deck file, computed in both worktrees at G2 time",
+    "result": "All 9 source deck files are byte-identical between C:/source/CyberpunkTCGOptimizer and C:/source/CPTCG-a632c62; the hashes above were computed on both sides and match.",
+    "note": "The pool decks physically live under results/phase6_competitive/benchmark_decks/, not under data/decks/ (data/decks/ is empty). The shared pool is authored as results/benchmark_v1/shared_pool.json, an exact copy of each deck's legends/main content plus an empty sideboard."
+  },
+  "revision_differences_relevant_to_benchmark": {
+    "abdw_agent": "HEAD-only (src/ctcg/agents/abdw.py; registered in src/ctcg/agents/__init__.py). Absent in base; E5b is therefore HEAD-only.",
+    "data_pools_eor2026_chicago": "HEAD-only (data/pools/eor2026_chicago/{manifest.json, reference_suite_v1.json}). Absent in base; E5a inputs are not available at base.",
+    "tournament_cli": "HEAD run_tournament supports --pool and --agent2 (spec1) with per-pair seed seed + 1000*(i*n+j) (src/ctcg/sim/tournament.py L150). Base (a632) run_tournament main (L176-195) lacks --pool/--agent2/spec1; per-pair seed is seed + 1000*(i*n+j) at L140, CLI --seed default 1.",
+    "paired_report": "Module present in both revisions. paired_report.py differs between the revisions as a full file (revision drift, expected). HEAD constants: PAIRINGS=6, MATCHES_PER_PAIRING=4, TOTAL_ROUNDS=24, BOOTSTRAP_ITERATIONS=2000, BASE_SEED=20261213; _table_policy() plays 3 learning matches per pairing (6 pairings x 3 = 18 extra BO1 games)."
+  },
+  "output_directory_layout": {
+    "drivers": "results/benchmark_v1/drivers/ (stub scripts; approved drivers only, not yet approved/executed)",
+    "outputs": {
+      "e0_base": "results/benchmark_v1/outputs/e0_base",
+      "e0_head": "results/benchmark_v1/outputs/e0_head",
+      "e2_base": "results/benchmark_v1/outputs/e2_base",
+      "e2_head": "results/benchmark_v1/outputs/e2_head",
+      "e3_base": "results/benchmark_v1/outputs/e3_base",
+      "e3_head": "results/benchmark_v1/outputs/e3_head",
+      "e4_base": "results/benchmark_v1/outputs/e4_base",
+      "e4_head": "results/benchmark_v1/outputs/e4_head",
+      "e5b_head": "results/benchmark_v1/outputs/e5b_head"
+    },
+    "note": "No e5b_base directory exists (E5b is HEAD-only). e5a has no dedicated output directory in this layout; E5a input availability at base is an unresolved item (see unresolved.md)."
+  }
+}
